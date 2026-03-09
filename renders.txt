@@ -1,0 +1,138 @@
+                        res.render('index', { title, hotDeals, bestSellers, recentDeliveries, slideshow: slideshow || [], user: req.session.user, lang });
+                        res.render('index', { title, hotDeals, bestSellers, recentDeliveries, slideshow: slideshow || [], user: req.session.user, lang });
+                      res.render('index', { title, hotDeals, bestSellers, recentDeliveries, slideshow: slideshow || [], user: req.session.user, lang });
+                      res.render('index', { title, hotDeals, bestSellers, recentDeliveries, slideshow: slideshow || [], user: req.session.user, lang });
+                res.render('products', { title, products, user: res.locals.user });
+            res.render('products', {
+      res.render('products', {
+  res.render('register', { title, error: null });
+    return res.render('register', { title, error });
+    return res.render('register', { title, error });
+      return res.render('register', { title, error });
+        return res.render('register', { title, error });
+            return res.render('register', { title, error });
+  res.render('verify-email', { title, error: null, email: req.session.user.email });
+    return res.render('verify-email', { title, error, email: email || '' });
+      return res.render('verify-email', { title, error, email });
+        return res.render('verify-email', { title, error, email });
+      return res.render('verify-email', { title, error, email });
+        return res.render('verify-email', { title, error, email });
+  res.render('edit-email', { title, error: null, currentEmail, lang });
+    return res.render('edit-email', { title, error, currentEmail, lang });
+    return res.render('edit-email', { title, error, currentEmail, lang });
+          return res.render('edit-email', { title, error, currentEmail, lang });
+          return res.render('edit-email', { title, error, currentEmail, lang });
+          return res.render('edit-email', { title, error, currentEmail, lang });
+          return res.render('edit-email', { title, error, currentEmail, lang });
+        return res.render('edit-email', { title, error, currentEmail: req.session.user.email || '', lang });
+  res.render('login', { title, error: null });
+    return res.render('login', { title, error });
+      return res.render('login', { title, error });
+        return res.render('login', { title, error });
+        return res.render('login', { title, error });
+  res.render('account-promo', { title, lang, user: req.session.user });
+  res.render('delete-account', { title, lang });
+  res.render('forgot-password', { title, error: null, success: null });
+    return res.render('forgot-password', { title, error, success: null });
+      return res.render('forgot-password', { title, error: null, success });
+        return res.render('forgot-password', { title, error, success: null });
+          return res.render('forgot-password', { title, error: null, success });
+  res.render('reset-password', { title, error: null, email, success: null });
+    return res.render('reset-password', { title, error, email });
+    return res.render('reset-password', { title, error, email });
+      return res.render('reset-password', { title, error, email });
+        return res.render('reset-password', { title, error, email });
+            return res.render('reset-password', { title, error, email });
+      return res.render('reset-password', { title, error: null, email, success });
+        return res.render('reset-password', { title, error, email, success: null });
+          return res.render('reset-password', { title, error: null, email, success });
+        res.render('reset-password', { title, error: null, email, success });
+  res.render('cart', { title, cart, total, lang });
+        res.render('payment', {
+      res.render('payment', {
+          res.render('payment', {
+  res.render('order-success', { title });
+      res.render('order-summary', { title, order, lang, query });
+    res.render('my-orders', { title, orders: orders || [], lang });
+    res.render('my-games', { title, games: games || [], lang });
+              res.render('account', {
+  res.render('change-email', { title, lang, user: req.session.user, error: null });
+    return res.render('change-email', { title: lang === 'ar' ? 'تغيير البريد الإلكتروني' : 'Change Email', lang, user: req.session.user, error });
+      return res.render('change-email', { title: lang === 'ar' ? 'تغيير البريد الإلكتروني' : 'Change Email', lang, user: req.session.user, error });
+        return res.render('change-email', { title: lang === 'ar' ? 'تغيير البريد الإلكتروني' : 'Change Email', lang, user: req.session.user, error });
+          return res.render('change-email', { title: lang === 'ar' ? 'تغيير البريد الإلكتروني' : 'Change Email', lang, user: req.session.user, error });
+            return res.render('change-email', { title: lang === 'ar' ? 'تغيير البريد الإلكتروني' : 'Change Email', lang, user: req.session.user, error });
+  res.render('verify-email-otp', {
+    return res.render('verify-email-otp', {
+      return res.render('verify-email-otp', {
+        return res.render('verify-email-otp', {
+  res.render('change-password', { title, lang, user: req.session.user, error: null });
+    return res.render('change-password', { title: lang === 'ar' ? 'تغيير كلمة المرور' : 'Change Password', lang, user: req.session.user, error });
+      return res.render('change-password', { title: lang === 'ar' ? 'تغيير كلمة المرور' : 'Change Password', lang, user: req.session.user, error });
+        return res.render('change-password', { title: lang === 'ar' ? 'تغيير كلمة المرور' : 'Change Password', lang, user: req.session.user, error });
+          return res.render('change-password', { title: lang === 'ar' ? 'تغيير كلمة المرور' : 'Change Password', lang, user: req.session.user, error });
+            return res.render('change-password', { title: lang === 'ar' ? 'تغيير كلمة المرور' : 'Change Password', lang, user: req.session.user, error });
+  res.render('verify-password-otp', {
+    return res.render('verify-password-otp', {
+    return res.render('verify-password-otp', {
+      return res.render('verify-password-otp', {
+        return res.render('verify-password-otp', {
+          return res.render('verify-password-otp', {
+            return res.render('verify-password-otp', {
+  res.render('change-phone', { title, lang, user: req.session.user, error: null });
+    return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+    return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+      return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+        return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+          return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+            return res.render('change-phone', { title: lang === 'ar' ? 'تغيير رقم الهاتف' : 'Change Phone Number', lang, user: req.session.user, error });
+      res.render('wallet', { title, balance, transactions, lang });
+                  res.render('support', { title, tickets, error, success, user: req.session.user, activeTab });
+          res.render('support', { title, tickets: [], error, success, user: req.session.user, activeTab });
+    res.render('support', { title, tickets: [], error, success, user: null, activeTab });
+    return res.render('support', { title, tickets: [], error, user: req.session.user || null, activeTab: 'tickets' });
+    return res.render('support', { title, tickets: [], error, user: null, activeTab: 'tickets' });
+        return res.render('support', { title, tickets: [], error, user: req.session.user || null, activeTab: 'tickets' });
+    return res.render('support', { title, tickets: [], error, user: req.session.user || null, activeTab: 'email' });
+        return res.render('support', { title, tickets: [], error, user: req.session.user || null, activeTab: 'email' });
+    res.render('policy', {
+    res.render('about', { title, page, lang });
+  res.render('admin-login', { title, error: null });
+    return res.render('admin-login', { title, error });
+      return res.render('admin-login', { title, error });
+        return res.render('admin-login', { title, error });
+                  res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                    res.render('admin-dashboard', {
+                  res.render('admin-dashboard', {
+                          res.render('admin-dashboard', {
+                  res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+              res.render('admin-dashboard', {
+              res.render('admin-dashboard', {
+              res.render('admin-dashboard', {
+                res.render('admin-dashboard', {
+              res.render('product-detail', {
+      res.render('payment-proof', { title: lang === 'ar' ? 'إثبات الدفع' : 'Payment Proof', proof });
+    res.render('faq', { title, faqs });
+      res.render('order-summary', { title, order, lang, query });
+    res.render('admin-dashboard', {
+  res.render('feedback', {
+    return res.render('feedback', { title, lang, user: req.session.user || null, error: null, success });
+      return res.render('feedback', { title, lang, user: req.session.user || null, error, success: null });
+      return res.render('feedback', { title, lang, user: req.session.user || null, error, success: null });
+      return res.render('feedback', { title, lang, user: req.session.user || null, error, success: null });
+      return res.render('feedback', { title, lang, user: req.session.user || null, error, success: null });
+            return res.render('feedback', { title, lang, user: req.session.user || null, error, success: null });
+          res.render('feedback', { title, lang, user: req.session.user || null, error: null, success });
+  res.render('request-game', {
+    return res.render('request-game', { title, lang, user: req.session.user || null, error, success: null });
+    return res.render('request-game', { title, lang, user: req.session.user || null, error, success: null });
+        return res.render('request-game', { title, lang, user: req.session.user || null, error, success: null });
+      res.render('request-game', { title, lang, user: req.session.user || null, error: null, success });
+      res.render('admin-game-requests', {

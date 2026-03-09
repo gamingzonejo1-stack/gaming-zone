@@ -1,0 +1,158 @@
+<div class="product-add-view nexus-view-in" style="animation: fadeInUp 0.5s ease forwards;">
+    <div class="nexus-glass-header animate-fade-in">
+        <div class="header-content">
+            <div class="title-cluster">
+                <h1 class="premium-title"
+                    data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Add Product' : 'إضافة منتج' %>">
+                    <i class="fas fa-plus-circle"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Add Product' : 'إضافة منتج' %>
+                </h1>
+                <div class="title-underline"></div>
+            </div>
+            <p class="premium-subtitle">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Create a new digital asset in the system inventory.'
+                    : 'قم بإنشاء أصل رقمي جديد في مخزون النظام.' %>
+            </p>
+        </div>
+        <div class="header-controls">
+            <a href="/admin?view=products" class="nexus-btn-glow" style="text-decoration: none; color: white;">
+                <i class="fas fa-arrow-left"></i>
+                <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Back to Products' : 'الرجوع للمنتجات' %>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <div class="architect-nexus">
+        <form action="/admin/products/add" method="POST" enctype="multipart/form-data" class="architect-form"
+            style="background: rgba(15, 23, 42, 0.4); padding: 30px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="architect-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div class="grid-column" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Product Name (EN)' : 'اسم المنتج (EN)' %>
+                        </label>
+                        <input type="text" name="name_en" required placeholder="Asset Name"
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Product Name (AR)' : 'اسم المنتج (AR)' %>
+                        </label>
+                        <input type="text" name="name_ar" required placeholder="اسم المنتج"
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Platform' : 'المنصة' %>
+                        </label>
+                        <input type="text" name="platform" required placeholder="Steam, PS5, Global..."
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                    </div>
+                </div>
+
+                <div class="grid-column" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Category' : 'الفئة' %>
+                        </label>
+                        <select name="category_group" required
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                            <option value="Games">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Games' : 'ألعاب' %>
+                            </option>
+                            <option value="Gift Cards">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Gift Cards' : 'بطاقات هدايا' %>
+                            </option>
+                            <option value="Software">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Software' : 'برامج' %>
+                            </option>
+                            <option value="Subscriptions">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Subscriptions' : 'اشتراكات' %>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Type' : 'النوع' %>
+                        </label>
+                        <select name="type" required
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                            <option value="primary">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Primary' : 'أساسي' %>
+                            </option>
+                            <option value="secondary">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Secondary' : 'ثانوي' %>
+                            </option>
+                            <option value="code">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Activation Code' : 'كود تفعيل' %>
+                            </option>
+                            <option value="service">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Service' : 'خدمة' %>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="input-glass-group">
+                        <label
+                            style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Price (JD)' : 'السعر (JD)' %>
+                        </label>
+                        <input type="number" name="price_jd" step="0.01" required placeholder="0.00"
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="toggles-grid"
+                style="display: flex; gap: 30px; margin-top: 30px; margin-bottom: 30px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <label class="cc-inline-toggle" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" name="has_variations"
+                        style="width: 18px; height: 18px; accent-color: #00f2fe;">
+                    <span style="color: white; font-weight: 700; font-size: 0.9rem;">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Has Variations' : 'يحتوي على خيارات' %>
+                    </span>
+                </label>
+                <label class="cc-inline-toggle" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" name="hot_deal" style="width: 18px; height: 18px; accent-color: #f59e0b;">
+                    <span style="color: white; font-weight: 700; font-size: 0.9rem;">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Hot Deal' : 'عرض ساخن' %>
+                    </span>
+                </label>
+                <label class="cc-inline-toggle" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" name="active" checked
+                        style="width: 18px; height: 18px; accent-color: #10b981;">
+                    <span style="color: white; font-weight: 700; font-size: 0.9rem;">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Active Status' : 'حالة النشاط' %>
+                    </span>
+                </label>
+            </div>
+
+            <div class="file-drop-glass" style="margin-bottom: 30px;">
+                <label style="display:block; margin-bottom: 8px; font-weight: 700; color: #94a3b8; font-size: 0.85rem;">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Product Image' : 'صورة المنتج' %>
+                </label>
+                <input type="file" name="image" accept="image/*" id="architect-file"
+                    style="width: 100%; padding: 15px; border: 1px dashed rgba(255,255,255,0.2); border-radius: 8px; background: rgba(0,0,0,0.1); color: white; cursor: pointer;">
+            </div>
+
+            <button type="submit" class="cc-save-btn"
+                style="width: 100%; padding: 15px; border: none; border-radius: 10px; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #000; font-weight: 900; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <i class="fas fa-plus"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'ADD PRODUCT' : 'إضافة المنتج' %>
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .products-nexus .architect-nexus {
+        display: none;
+        /* Hide old inline architect if it's there */
+    }
+</style>

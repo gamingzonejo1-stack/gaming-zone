@@ -1,0 +1,447 @@
+<div class="support-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title">
+          <i class="fas fa-headset"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Support Tickets' : 'تذاكر الدعم' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Manage user inquiries and customer support.'
+          : 'إدارة استفسارات المستخدمين ودعم العملاء.' %>
+      </p>
+    </div>
+  </div>
+
+  <% if (typeof success !=='undefined' && success) { %>
+    <div class="nexus-alert neon-green">
+      <i class="fas fa-check-circle"></i>
+      <%= decodeURIComponent(success) %>
+    </div>
+    <% } %>
+      <% if (typeof error !=='undefined' && error) { %>
+        <div class="nexus-alert neon-red">
+          <i class="fas fa-exclamation-triangle"></i>
+          <%= decodeURIComponent(error) %>
+        </div>
+        <% } %>
+
+          <!-- Filter Hub -->
+          <div class="nexus-card filter-card">
+            <form method="GET" action="/admin" class="nexus-filter-grid">
+              <input type="hidden" name="view" value="tickets">
+              <div class="filter-group-main">
+                <i class="fas fa-ticket-alt search-icon"></i>
+                <select name="status" class="nexus-select">
+                  <option value="">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'All Tickets' : 'جميع التذاكر' %>
+                  </option>
+                  <option value="Open" <%=typeof statusFilter !=='undefined' && statusFilter==='Open' ? 'selected' : ''
+                    %>>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Open' : 'مفتوح' %>
+                  </option>
+                  <option value="In Progress" <%=typeof statusFilter !=='undefined' && statusFilter==='In Progress'
+                    ? 'selected' : '' %>>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'In Progress' : 'قيد المعالجة' %>
+                  </option>
+                  <option value="Closed" <%=typeof statusFilter !=='undefined' && statusFilter==='Closed' ? 'selected'
+                    : '' %>>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Closed' : 'مغلق' %>
+                  </option>
+                </select>
+              </div>
+              <button type="submit" class="admin-btn-primary">
+                <i class="fas fa-filter"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'FILTER' : 'تصفية' %>
+              </button>
+            </form>
+          </div>
+
+          <% if (typeof tickets !=='undefined' && tickets.length> 0) { %>
+            <div class="tickets-corridor">
+              <% tickets.forEach((ticket, index)=> { %>
+                <div
+                  class="ticket-transmission status-<%= ticket.status.toLowerCase().replace(/\s+/g, '-') %> animate-slide-up"
+                  style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+                  <div class="transmission-header">
+                    <div class="trans-meta">
+                      <span class="ticket-subject">
+                        <%= ticket.subject %>
+                      </span>
+                      <div class="user-intel">
+                        <span class="u-name">
+                          <%= ticket.user_name || 'Anonymous' %>
+                        </span>
+                        <span class="u-meta">
+                          <%= typeof ticket.contact_email !=='undefined' ? ticket.contact_email : ticket.user_email %>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="trans-status">
+                      <span class="status-chip">
+                        <%= ticket.status %>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="transmission-body">
+                    <!-- Message Thread -->
+                    <div class="decrypted-thread">
+                      <% if (typeof ticket.messages !=='undefined' && ticket.messages.length> 0) { %>
+                        <% ticket.messages.forEach(msg=> { %>
+                          <div
+                            class="message-burst <%= msg.sender_type === 'admin' ? 'admin-originated' : 'user-originated' %>">
+                            <div class="burst-meta">
+                              <strong>
+                                <%= msg.sender_name || (msg.sender_type==='admin' ? 'SUPPORT' : 'USER' ) %>
+                              </strong>
+                              <span>
+                                <%= new Date(msg.created_at).toLocaleString('en-GB', { hour12: true }) %>
+                              </span>
+                            </div>
+                            <div class="burst-content">
+                              <%= msg.message %>
+                            </div>
+                          </div>
+                          <% }); %>
+                            <% } else { %>
+                              <div class="empty-thread-notice">
+                                <i class="fas fa-comment-slash"></i>
+                                <span>
+                                  <%= typeof lang !=='undefined' && lang==='en' ? 'No messages yet.'
+                                    : 'لا توجد رسائل بعد.' %>
+                                </span>
+                              </div>
+                              <% } %>
+                    </div>
+
+                    <!-- Reply Area -->
+                    <div class="uplink-nexus">
+                      <form class="uplink-form" action="/admin/tickets/<%= ticket.id %>/reply" method="POST">
+                        <textarea name="message"
+                          placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Type your reply here...' : 'اكتب ردك هنا...' %>"
+                          rows="2" required></textarea>
+
+                        <div class="uplink-controls">
+                          <div class="control-group">
+                            <button type="submit" class="btn-uplink">
+                              <i class="fas fa-paper-plane"></i>
+                              <%= typeof lang !=='undefined' && lang==='en' ? 'SEND REPLY' : 'إرسال الرد' %>
+                            </button>
+                            <% if (ticket.status !=='Closed' ) { %>
+                              <button type="submit" formaction="/admin/tickets/<%= ticket.id %>/resolve"
+                                class="btn-resolve-nexus">
+                                <i class="fas fa-check"></i>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'MARK RESOLVED' : 'تحديد كمحلول' %>
+                              </button>
+                              <% } %>
+                          </div>
+                          <div class="control-status">
+                            <label>
+                              <%= typeof lang !=='undefined' && lang==='en' ? 'STATUS' : 'الحالة' %>
+                            </label>
+                            <select onchange="updateTicketStatus('<%= ticket.id %>', this.value)"
+                              class="nexus-mini-select">
+                              <option value="Open" <%=ticket.status==='Open' ? 'selected' : '' %>><%= typeof lang
+                                  !=='undefined' && lang==='en' ? 'OPEN' : 'مفتوح' %>
+                              </option>
+                              <option value="In Progress" <%=ticket.status==='In Progress' ? 'selected' : '' %>><%=
+                                  typeof lang !=='undefined' && lang==='en' ? 'IN PROGRESS' : 'قيد المعالجة' %>
+                              </option>
+                              <option value="Closed" <%=ticket.status==='Closed' ? 'selected' : '' %>><%= typeof lang
+                                  !=='undefined' && lang==='en' ? 'CLOSED' : 'مغلق' %>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div class="transmission-footer">
+                      <span class="foot-date">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'CREATED:' : 'تاريخ الإنشاء:' %>
+                          <%= new Date(ticket.created_at).toLocaleDateString() %>
+                      </span>
+                      <form action="/admin/tickets/<%= ticket.id %>/delete" method="POST" class="delete-form"
+                        data-confirm-msg="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Delete this ticket?' : 'هل أنت متأكد من حذف هذه التذكرة؟' %>"
+                        onsubmit="return confirm(this.dataset.confirmMsg);">
+                        <button type="submit" class="btn-purge">
+                          <i class="fas fa-trash-alt"></i>
+                          <%= typeof lang !=='undefined' && lang==='en' ? 'DELETE' : 'حذف' %>
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <% }); %>
+            </div>
+            <% } else { %>
+              <div class="nexus-empty-state">
+                <div class="empty-glow"></div>
+                <i class="fas fa-inbox"></i>
+                <h3>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'No Tickets Found' : 'لا توجد تذاكر' %>
+                </h3>
+                <p>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'There are no support tickets in this category.'
+                    : 'لا توجد تذاكر دعم في هذه الفئة.' %>
+                </p>
+              </div>
+              <% } %>
+</div>
+
+<style>
+  .tickets-corridor {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .ticket-transmission {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    overflow: hidden;
+    /* animation & blur removed for scroll performance */
+    transition: 0.3s;
+  }
+
+  .ticket-transmission:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .transmission-header {
+    padding: 20px 25px;
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .ticket-subject {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .user-intel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .u-name {
+    color: var(--admin-accent-cyan);
+    font-weight: 700;
+  }
+
+  .u-meta {
+    color: var(--admin-text-muted);
+  }
+
+  .status-chip {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .status-open .status-chip {
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    /* shadow removed */
+  }
+
+  .status-in-progress .status-chip {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    /* shadow removed */
+  }
+
+  .status-closed .status-chip {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--admin-text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .transmission-body {
+    padding: 25px;
+  }
+
+  .decrypted-thread {
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-right: 10px;
+    border-radius: 12px;
+  }
+
+  .decrypted-thread::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .decrypted-thread::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  .message-burst {
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    position: relative;
+  }
+
+  .admin-originated {
+    background: rgba(34, 211, 238, 0.05);
+    border-left: 3px solid var(--admin-accent-cyan);
+    align-self: flex-end;
+    width: 85%;
+  }
+
+  .user-originated {
+    background: rgba(168, 85, 247, 0.05);
+    border-right: 3px solid #a855f7;
+    align-self: flex-start;
+    width: 85%;
+  }
+
+  .burst-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    margin-bottom: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--admin-text-muted);
+  }
+
+  .burst-content {
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .uplink-nexus {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .uplink-form textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px;
+    color: #fff;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    resize: none;
+  }
+
+  .uplink-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .control-group {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-uplink,
+  .btn-resolve-nexus {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .btn-uplink {
+    background: var(--admin-accent-cyan);
+    color: #000;
+  }
+
+  .btn-uplink:hover {
+    transform: scale(1.05);
+    /* shadow removed */
+  }
+
+  .btn-resolve-nexus {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .btn-resolve-nexus:hover {
+    background: #10b981;
+    color: #fff;
+  }
+
+  .control-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .control-status label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+  }
+
+  .transmission-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .foot-date {
+    font-size: 0.75rem;
+    color: var(--admin-text-muted);
+    font-weight: 700;
+  }
+
+  .btn-purge {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-purge:hover {
+    background: #ef4444;
+    color: #fff;
+  }
+</style>

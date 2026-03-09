@@ -1,0 +1,104 @@
+<link rel="stylesheet" href="/promo-styles.css">
+<section class="account-section">
+  <div class="container">
+    <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Promotional Code' : 'كود الدعوة' %></h1>
+    
+    <div class="promo-code-card">
+      <div class="promo-card-header">
+        <div class="promo-icon">🎁</div>
+        <h2><%= typeof lang !== 'undefined' && lang === 'en' ? 'Redeem Promotional Code' : 'استخدام كود الدعوة' %></h2>
+        <p class="promo-description"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter your promotional code below to unlock special rewards' : 'أدخل كود الدعوة الخاص بك أدناه لفتح المكافآت الخاصة' %></p>
+      </div>
+      
+      <div class="promo-form-container">
+        <form id="promo-form" class="promo-form">
+          <div class="form-group">
+            <label for="promo_code"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Promotional Code' : 'كود الدعوة' %></label>
+            <input type="text" id="promo_code" name="promo_code" placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter your promotional code' : 'أدخل كود الدعوة الخاص بك' %>" class="promo-input" required autocomplete="off">
+          </div>
+          
+          <button type="submit" class="btn-promo-redeem">
+            <span><%= typeof lang !== 'undefined' && lang === 'en' ? 'Redeem Code' : 'استخدام الكود' %></span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      
+      <!-- Success Message Box -->
+      <div id="promo-success-box" class="promo-success-box" style="display: none;">
+        <div class="success-icon">✓</div>
+        <div class="success-content">
+          <h3><%= typeof lang !== 'undefined' && lang === 'en' ? 'Promotional Code activated successfully' : 'تم تفعيل كود الدعوة بنجاح' %></h3>
+          <p id="success-message"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('promo-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const code = document.getElementById('promo_code').value.trim().toUpperCase();
+  if (!code) {
+    if (typeof showToast === 'function') {
+      showToast('<%= typeof lang !== 'undefined' && lang === 'en' ? 'Please enter promotional code' : 'يرجى إدخال كود الدعوة' %>', 'error');
+    }
+    return;
+  }
+  
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<%= typeof lang !== 'undefined' && lang === 'en' ? 'Processing...' : 'جاري المعالجة...' %>';
+  
+  fetch('/account/promo/redeem', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: code })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      // Show success box
+      const successBox = document.getElementById('promo-success-box');
+      const successMessage = document.getElementById('success-message');
+      successMessage.textContent = data.message;
+      successBox.style.display = 'flex';
+      
+      // Hide form
+      document.querySelector('.promo-form-container').style.display = 'none';
+      
+      // Scroll to success box
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      
+      // Redirect after delay
+      setTimeout(() => {
+        if (data.type === 'product') {
+          window.location.href = '/my-orders';
+        } else {
+          window.location.href = '/account';
+        }
+      }, 3000);
+    } else {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      if (typeof showToast === 'function') {
+        showToast(data.message, 'error');
+      }
+    }
+  })
+  .catch(err => {
+    console.error('Promo redemption error:', err);
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalText;
+    if (typeof showToast === 'function') {
+      showToast('<%= typeof lang !== 'undefined' && lang === 'en' ? 'Error redeeming promotional code' : 'خطأ في استخدام كود الدعوة' %>', 'error');
+    }
+  });
+});
+</script>
+

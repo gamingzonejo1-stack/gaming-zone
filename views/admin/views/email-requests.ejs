@@ -1,0 +1,341 @@
+<div class="email-requests-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title">
+          <i class="fas fa-envelope-open-text"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Email Requests' : 'طلبات البريد الإلكتروني' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'View and respond to customer email inquiries.'
+          : 'عرض والرد على استفسارات العملاء عبر البريد الإلكتروني.' %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Filter Hub -->
+  <div class="nexus-card filter-card">
+    <form method="GET" action="/admin" class="nexus-filter-grid">
+      <input type="hidden" name="view" value="email-requests">
+      <div class="filter-group-main">
+        <i class="fas fa-envelope-open-text search-icon"></i>
+        <select name="status" class="nexus-select">
+          <option value="">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'All Requests' : 'جميع الطلبات' %>
+          </option>
+          <option value="Pending" <%=typeof statusFilter !=='undefined' && statusFilter==='Pending' ? 'selected' : '' %>
+            >
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Pending' : 'قيد الانتظار' %>
+          </option>
+          <option value="Responded" <%=typeof statusFilter !=='undefined' && statusFilter==='Responded' ? 'selected'
+            : '' %>>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Responded' : 'تم الرد' %>
+          </option>
+          <option value="Closed" <%=typeof statusFilter !=='undefined' && statusFilter==='Closed' ? 'selected' : '' %>>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Closed' : 'مغلق' %>
+          </option>
+        </select>
+      </div>
+      <button type="submit" class="admin-btn-primary">
+        <i class="fas fa-search"></i> FILTER
+      </button>
+    </form>
+  </div>
+
+  <% if (typeof emailRequests !=='undefined' && emailRequests.length> 0) { %>
+    <div class="inquiry-grid">
+      <% emailRequests.forEach((request, index)=> { %>
+        <div class="inquiry-card status-<%= request.status.toLowerCase() %> animate-slide-up"
+          style="animation-delay: <%= (index * 0.1).toFixed(2) %>s;">
+          <div class="card-inner">
+            <div class="inquiry-header">
+              <div class="intel">
+                <h4 class="subj">
+                  <%= request.subject %>
+                </h4>
+                <span class="sender">
+                  <%= request.email %>
+                </span>
+                <span class="timestamp">
+                  <%= new Date(request.created_at).toLocaleString('en-GB', { hour12: true }) %>
+                </span>
+              </div>
+              <div class="status-zone">
+                <span class="status-pill">
+                  <%= request.status %>
+                </span>
+              </div>
+            </div>
+
+            <div class="inquiry-payload">
+              <label>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'MESSAGE' : 'الرسالة' %>
+              </label>
+              <div class="payload-text">
+                <%= request.inquiry %>
+              </div>
+            </div>
+
+            <% if (request.admin_notes) { %>
+              <div class="inquiry-memo">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'ADMIN NOTES' : 'ملاحظات الإدارة' %>
+                </label>
+                <p>
+                  <%= request.admin_notes %>
+                </p>
+              </div>
+              <% } %>
+
+                <div class="inquiry-controls">
+                  <form class="nexus-compact-form" data-request-id="<%= request.id %>"
+                    onsubmit="event.preventDefault(); updateEmailRequestStatus(this.dataset.requestId, this);">
+
+                    <div class="dual-input">
+                      <div class="input-block">
+                        <label>
+                          <%= typeof lang !=='undefined' && lang==='en' ? 'Internal Notes' : 'ملاحظات داخلية' %>
+                        </label>
+                        <input type="text" name="admin_notes" value="<%= request.admin_notes || '' %>"
+                          placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Add notes...' : 'أضف ملاحظات...' %>">
+                      </div>
+                      <div class="input-block">
+                        <label>
+                          <%= typeof lang !=='undefined' && lang==='en' ? 'Status' : 'الحالة' %>
+                        </label>
+                        <select name="status" class="nexus-mini-select">
+                          <option value="Pending" <%=request.status==='Pending' ? 'selected' : '' %>>PENDING</option>
+                          <option value="Responded" <%=request.status==='Responded' ? 'selected' : '' %>>RESPONDED
+                          </option>
+                          <option value="Closed" <%=request.status==='Closed' ? 'selected' : '' %>>CLOSED</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="action-uplinks">
+                      <button type="submit" class="btn-nexus-save">
+                        <i class="fas fa-save"></i>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'UPDATE' : 'تحديث' %>
+                      </button>
+                      <a href="mailto:<%= request.email %>?subject=Re: <%= encodeURIComponent(request.subject) %>"
+                        class="btn-nexus-email" target="_blank">
+                        <i class="fas fa-reply"></i>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'REPLY VIA EMAIL' : 'رد عبر البريد' %>
+                      </a>
+                    </div>
+                  </form>
+                </div>
+          </div>
+        </div>
+        <% }); %>
+    </div>
+    <% } else { %>
+      <div class="nexus-empty-state">
+        <div class="empty-glow"></div>
+        <i class="fas fa-envelope"></i>
+        <h3>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'No Requests Found' : 'لا توجد طلبات' %>
+        </h3>
+        <p>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'There are no email requests in this category.'
+            : 'لا توجد طلبات بريد إلكتروني في هذه الفئة.' %>
+        </p>
+      </div>
+      <% } %>
+</div>
+
+<style>
+  .inquiry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    gap: 25px;
+  }
+
+  .inquiry-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    /* animation & blur removed for scroll performance */
+    transition: 0.3s;
+  }
+
+  .inquiry-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+  }
+
+  .card-inner {
+    padding: 25px;
+  }
+
+  .inquiry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 15px;
+  }
+
+  .subj {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 800;
+    margin: 0 0 5px 0;
+  }
+
+  .sender {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--admin-accent-cyan);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timestamp {
+    font-size: 0.75rem;
+    color: var(--admin-text-muted);
+  }
+
+  .status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .status-pending .status-pill {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+
+  .status-responded .status-pill {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .status-closed .status-pill {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--admin-text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .inquiry-payload {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+  }
+
+  .inquiry-payload label,
+  .inquiry-memo label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .payload-text {
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .inquiry-memo {
+    margin-bottom: 20px;
+    padding: 0 5px;
+  }
+
+  .inquiry-memo p {
+    color: var(--admin-text-secondary);
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+
+  .nexus-compact-form {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    padding: 15px;
+  }
+
+  .dual-input {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .input-block label {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--admin-text-muted);
+    font-weight: 900;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .input-block input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 0.85rem;
+  }
+
+  .action-uplinks {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-nexus-save,
+  .btn-nexus-email {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-nexus-save {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .btn-nexus-save:hover {
+    background: #10b981;
+    color: #fff;
+  }
+
+  .btn-nexus-email {
+    background: rgba(34, 211, 238, 0.1);
+    color: var(--admin-accent-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+  }
+
+  .btn-nexus-email:hover {
+    background: var(--admin-accent-cyan);
+    color: #000;
+    /* shadow removed */
+  }
+</style>

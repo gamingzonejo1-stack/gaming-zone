@@ -1,0 +1,28 @@
+<section class="auth-section edit-email-section">
+  <div class="auth-card edit-email-card">
+      <h1 class="auth-title edit-email-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Edit Email' : 'تعديل البريد الإلكتروني' %></h1>
+      
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="error-message"><%= error %></div>
+      <% } %>
+
+      <p class="verify-info edit-email-subtitle">
+        <%= typeof lang !== 'undefined' && lang === 'en' 
+          ? 'Enter your new email address. A verification code will be sent to the new email.'
+          : 'أدخل عنوان بريدك الإلكتروني الجديد. سيتم إرسال كود التحقق إلى البريد الجديد.' %>
+      </p>
+
+      <form action="/edit-email" method="POST" class="auth-form edit-email-form">
+        <div class="form-group edit-email-form-group">
+          <label for="email" class="edit-email-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'New Email' : 'البريد الإلكتروني الجديد' %></label>
+          <input type="email" id="email" name="email" class="edit-email-input" required value="<%= typeof currentEmail !== 'undefined' ? currentEmail : '' %>" placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter new email' : 'أدخل البريد الإلكتروني الجديد' %>">
+        </div>
+        
+        <div class="edit-email-actions">
+          <button type="submit" class="edit-email-primary-btn"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Update Email' : 'تحديث البريد' %></button>
+          <a href="/verify-email" class="edit-email-secondary-btn"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Verification' : 'العودة إلى التحقق' %></a>
+        </div>
+      </form>
+    </div>
+</section>
+

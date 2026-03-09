@@ -1,0 +1,262 @@
+<section class="admin-section nexus-v2">
+  <div class="nexus-wrapper">
+    <!-- Nexus Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">GZ</div>
+        <h2 class="sidebar-title">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'GZ Control' : 'نظام التحكم' %>
+        </h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <% const canManageOrders=typeof adminRole !=='undefined' && (adminRole==='superadmin' || adminRole==='manager'
+          || adminRole==='orders' ); const canManageProducts=typeof adminRole !=='undefined' &&
+          (adminRole==='superadmin' || adminRole==='manager' || adminRole==='products' ); const
+          canManageDiscounts=typeof adminRole !=='undefined' && (adminRole==='superadmin' || adminRole==='manager' ||
+          adminRole==='discounts' ); const canManageTickets=typeof adminRole !=='undefined' && (adminRole==='superadmin'
+          || adminRole==='manager' || adminRole==='support' ); const canManagePages=typeof adminRole !=='undefined' &&
+          (adminRole==='superadmin' || adminRole==='manager' ); const canManageAdmins=typeof adminRole !=='undefined' &&
+          adminRole==='superadmin' ; %>
+
+          <ul class="sidebar-menu">
+            <% if (canManageOrders) { %>
+              <li class="menu-item <%= typeof view !== 'undefined' && (view === 'orders' || !view) ? 'active' : '' %>">
+                <a href="/admin?view=orders"><i class="fas fa-shopping-cart"></i><span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Orders' : 'الطلبات' %>
+                  </span></a>
+              </li>
+              <li class="menu-item <%= typeof view !== 'undefined' && view === 'payment-methods' ? 'active' : '' %>">
+                <a href="/admin?view=payment-methods"><i class="fas fa-credit-card"></i><span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Payments' : 'طرق الدفع' %>
+                  </span></a>
+              </li>
+              <li class="menu-item <%= typeof view !== 'undefined' && view === 'topups' ? 'active' : '' %>">
+                <a href="/admin?view=topups"><i class="fas fa-wallet"></i><span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Top-ups' : 'طلبات الشحن' %>
+                  </span></a>
+              </li>
+              <li class="menu-item <%= typeof view !== 'undefined' && view === 'topup-methods' ? 'active' : '' %>">
+                <a href="/admin?view=topup-methods"><i class="fas fa-money-check-alt"></i><span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Top-up Methods' : 'طرق الشحن' %>
+                  </span></a>
+              </li>
+              <% } %>
+
+                <% if (canManageProducts) { %>
+                  <li class="menu-item <%= typeof view !== 'undefined' && view === 'products' ? 'active' : '' %>">
+                    <a href="/admin?view=products"><i class="fas fa-box"></i><span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Products' : 'المنتجات' %>
+                      </span></a>
+                  </li>
+                  <li class="menu-item <%= typeof view !== 'undefined' && view === 'slideshow' ? 'active' : '' %>">
+                    <a href="/admin?view=slideshow"><i class="fas fa-images"></i><span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Slideshow' : 'عرض الشرائح' %>
+                      </span></a>
+                  </li>
+                  <% } %>
+
+                    <% if (canManageDiscounts) { %>
+                      <li class="menu-item <%= typeof view !== 'undefined' && view === 'discounts' ? 'active' : '' %>">
+                        <a href="/admin?view=discounts"><i class="fas fa-tags"></i><span>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Discounts' : 'التخفيضات' %>
+                          </span></a>
+                      </li>
+                      <% } %>
+
+                        <% if (canManageAdmins) { %>
+                          <li
+                            class="menu-item <%= typeof view !== 'undefined' && view === 'promo-codes' ? 'active' : '' %>">
+                            <a href="/admin?view=promo-codes"><i class="fas fa-gift"></i><span>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Promo Codes' : 'أكواد الخصم' %>
+                              </span></a>
+                          </li>
+                          <% } %>
+
+                            <% if (canManageTickets) { %>
+                              <li
+                                class="menu-item <%= typeof view !== 'undefined' && view === 'tickets' ? 'active' : '' %>">
+                                <a href="/admin?view=tickets"><i class="fas fa-headset"></i><span>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'التذاكر' %>
+                                  </span></a>
+                              </li>
+                              <li
+                                class="menu-item <%= typeof view !== 'undefined' && view === 'email-requests' ? 'active' : '' %>">
+                                <a href="/admin?view=email-requests"><i class="fas fa-envelope-open-text"></i><span>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Email Requests' : 'طلبات البريد' %>
+                                  </span></a>
+                              </li>
+                              <% } %>
+
+                                <% if (canManagePages) { %>
+                                  <li
+                                    class="menu-item <%= typeof view !== 'undefined' && view === 'chatbot' ? 'active' : '' %>">
+                                    <a href="/admin?view=chatbot"><i class="fas fa-robot"></i><span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'Chatbot' : 'الرد الآلي' %>
+                                      </span></a>
+                                  </li>
+                                  <li
+                                    class="menu-item <%= typeof view !== 'undefined' && view === 'newsletter' ? 'active' : '' %>">
+                                    <a href="/admin?view=newsletter"><i class="fas fa-paper-plane"></i><span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'Newsletter' : 'النشرة البريدية'
+                                          %>
+                                      </span></a>
+                                  </li>
+                                  <li
+                                    class="menu-item <%= typeof view !== 'undefined' && view === 'pages' ? 'active' : '' %>">
+                                    <a href="/admin?view=pages"><i class="fas fa-file-alt"></i><span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'About Us' : 'من نحن' %>
+                                      </span></a>
+                                  </li>
+                                  <li
+                                    class="menu-item <%= typeof view !== 'undefined' && view === 'policies' ? 'active' : '' %>">
+                                    <a href="/admin?view=policies"><i class="fas fa-shield-alt"></i><span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'Policies' : 'السياسات' %>
+                                      </span></a>
+                                  </li>
+                                  <li
+                                    class="menu-item <%= typeof view !== 'undefined' && view === 'faqs' ? 'active' : '' %>">
+                                    <a href="/admin?view=faqs"><i class="fas fa-question-circle"></i><span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'FAQs' : 'الأسئلة الشائعة' %>
+                                      </span></a>
+                                  </li>
+                                  <% } %>
+
+                                    <% if (canManageAdmins) { %>
+                                      <li
+                                        class="menu-item <%= typeof view !== 'undefined' && view === 'users' ? 'active' : '' %>">
+                                        <a href="/admin?view=users"><i class="fas fa-users"></i><span>
+                                            <%= typeof lang !=='undefined' && lang==='en' ? 'Users' : 'المستخدمون' %>
+                                          </span></a>
+                                      </li>
+                                      <li
+                                        class="menu-item <%= typeof view !== 'undefined' && view === 'admin-users' ? 'active' : '' %>">
+                                        <a href="/admin?view=admin-users"><i class="fas fa-user-shield"></i><span>
+                                            <%= typeof lang !=='undefined' && lang==='en' ? 'Admin Users' : 'المشرفون'
+                                              %>
+                                          </span></a>
+                                      </li>
+                                      <li
+                                        class="menu-item <%= typeof view !== 'undefined' && view === 'site-settings' ? 'active' : '' %>">
+                                        <a href="/admin?view=site-settings"><i class="fas fa-cog"></i><span>
+                                            <%= typeof lang !=='undefined' && lang==='en' ? 'Settings' : 'الإعدادات' %>
+                                          </span></a>
+                                      </li>
+                                      <li
+                                        class="menu-item <%= typeof view !== 'undefined' && view === 'notifications' ? 'active' : '' %>">
+                                        <a href="/admin?view=notifications"><i class="fas fa-bell"></i><span>
+                                            <%= typeof lang !=='undefined' && lang==='en' ? 'Notifications'
+                                              : 'الإشعارات' %>
+                                          </span></a>
+                                      </li>
+                                      <% } %>
+          </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/admin/logout" class="btn-logout-sidebar">
+          <i class="fas fa-power-off"></i>
+          <span>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Logout' : 'خروج' %>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nexus Main Container -->
+    <main class="admin-main">
+      <header class="nexus-header">
+        <div class="header-left">
+          <h1 class="page-title">
+            <i class="fas fa-chevron-right breadcrumb-sep"></i>
+            <%= typeof view !=='undefined' ? view.charAt(0).toUpperCase() + view.slice(1) : 'Dashboard' %>
+          </h1>
+        </div>
+        <div class="header-right">
+          <div class="admin-profile">
+            <span class="admin-role">
+              <%= typeof adminRole !=='undefined' ? adminRole : 'Admin' %>
+            </span>
+            <div class="avatar-glow"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats Quick Bar (Subtle) -->
+      <%- include('admin/views/stats') %>
+
+        <!-- Dynamic Content Nexus -->
+        <div class="admin-content-card">
+          <div class="view-container">
+            <% if (typeof view !=='undefined' ) { %>
+              <% if (view==='orders' ) { %>
+                <%- include('admin/views/orders') %>
+                  <% } else if (view==='products' ) { %>
+                    <%- include('admin/views/products') %>
+                      <% } else if (view==='product-add' ) { %>
+                        <%- include('admin/views/product-add') %>
+                          <% } else if (view==='product-edit' ) { %>
+                            <%- include('admin/views/product-edit') %>
+                              <% } else if (view==='payment-methods' ) { %>
+                                <%- include('admin/views/payment-methods') %>
+                                  <% } else if (view==='slideshow' ) { %>
+                                    <%- include('admin/views/slideshow') %>
+                                      <% } else if (view==='discounts' ) { %>
+                                        <%- include('admin/views/discounts') %>
+                                          <% } else if (view==='promo-codes' ) { %>
+                                            <%- include('admin/views/promo-codes') %>
+                                              <% } else if (view==='tickets' ) { %>
+                                                <%- include('admin/views/tickets') %>
+                                                  <% } else if (view==='email-requests' ) { %>
+                                                    <%- include('admin/views/email-requests') %>
+                                                      <% } else if (view==='pages' ) { %>
+                                                        <%- include('admin/views/about-us') %>
+                                                          <% } else if (view==='policies' ) { %>
+                                                            <%- include('admin/views/policies') %>
+                                                              <% } else if (view==='faqs' ) { %>
+                                                                <%- include('admin/views/faqs') %>
+                                                                  <% } else if (view==='admin-users' ) { %>
+                                                                    <%- include('admin/views/admin-users') %>
+                                                                      <% } else if (view==='topup-methods' ) { %>
+                                                                        <%- include('admin/views/topup-methods') %>
+                                                                          <% } else if (view==='topups' ) { %>
+                                                                            <%- include('admin/views/topups') %>
+                                                                              <% } else if (view==='users' ) { %>
+                                                                                <%- include('admin/views/users') %>
+                                                                                  <% } else if (view==='chatbot' ) { %>
+                                                                                    <%- include('admin/views/chatbot')
+                                                                                      %>
+                                                                                      <% } else if (view==='newsletter'
+                                                                                        ) { %>
+                                                                                        <%-
+                                                                                          include('admin/views/newsletter')
+                                                                                          %>
+                                                                                          <% } else if
+                                                                                            (view==='site-settings' ) {
+                                                                                            %>
+                                                                                            <%-
+                                                                                              include('admin/views/site-settings')
+                                                                                              %>
+                                                                                              <% } else if
+                                                                                                (view==='notifications'
+                                                                                                ) { %>
+                                                                                                <%-
+                                                                                                  include('admin/views/notifications')
+                                                                                                  %>
+                                                                                                  <% } else { %>
+                                                                                                    <%-
+                                                                                                      include('admin/views/orders')
+                                                                                                      %>
+                                                                                                      <% } %>
+                                                                                                        <% } else { %>
+                                                                                                          <%-
+                                                                                                            include('admin/views/orders')
+                                                                                                            %>
+                                                                                                            <% } %>
+          </div>
+        </div>
+    </main>
+  </div>
+</section>
+
+<%- include('admin/views/scripts') %>

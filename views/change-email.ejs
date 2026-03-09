@@ -1,0 +1,29 @@
+<section class="auth-section">
+  <div class="auth-card">
+    <h1 class="auth-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Change Email' : 'تغيير البريد الإلكتروني' %></h1>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <p class="verify-info">
+      <%= typeof lang !== 'undefined' && lang === 'en' 
+        ? 'Enter your new email address. A verification code will be sent to the new email.'
+        : 'أدخل عنوان بريدك الإلكتروني الجديد. سيتم إرسال كود التحقق إلى البريد الجديد.' %>
+    </p>
+
+    <form action="/account/change-email" method="POST" class="auth-form">
+      <div class="form-group auth-form-group">
+        <label for="new_email" class="auth-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'New Email Address' : 'عنوان البريد الإلكتروني الجديد' %></label>
+        <input type="email" id="new_email" name="new_email" class="auth-input" required placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter new email' : 'أدخل البريد الجديد' %>">
+      </div>
+      
+      <button type="submit" class="auth-primary-btn"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Send Verification Code' : 'إرسال كود التحقق' %></button>
+    </form>
+    
+    <div class="auth-links">
+      <a href="/account" class="auth-link-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Account' : 'العودة إلى الحساب' %></a>
+    </div>
+  </div>
+</section>
+

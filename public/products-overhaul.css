@@ -1,0 +1,507 @@
+/* ============================================
+   PRODUCTS OVERHAUL - COMMAND CONSOLE STYLE
+   ============================================ */
+
+/* --- LAYOUT --- */
+.products-layout-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+@media (max-width: 1024px) {
+    .products-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- SIDEBAR: COMMAND CONSOLE --- */
+.command-console-sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    background: rgba(5, 5, 10, 0.7);
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+    /* shadow removed */
+    overflow: hidden;
+}
+
+.command-console-sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.8;
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.console-title {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.console-title i {
+    font-size: 0.8rem;
+}
+
+/* --- FILTERS --- */
+.filter-section {
+    margin-bottom: 30px;
+}
+
+.filter-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Tech Checkboxes */
+.tech-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tech-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+    color: var(--text-secondary);
+}
+
+.tech-checkbox:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.tech-checkbox.active {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: var(--accent-cyan);
+    /* shadow removed */
+    color: #fff;
+}
+
+.checkbox-visual {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.tech-checkbox.active .checkbox-visual {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+
+.checkbox-visual i {
+    font-size: 10px;
+    color: #000;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.tech-checkbox.active .checkbox-visual i {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Search Input */
+.console-search {
+    position: relative;
+}
+
+.console-search input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 14px 14px 45px;
+    color: #fff;
+    font-family: var(--font-body);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.console-search input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    /* shadow removed */
+}
+
+.console-search i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.console-search input:focus+i {
+    color: var(--accent-cyan);
+}
+
+/* --- GRID AREA --- */
+.products-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.results-count {
+    font-family: var(--font-heading);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.results-count span {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* --- PRODUCT CARD REINVENTED --- */
+.cyber-card {
+    background: rgba(22, 22, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+    position: relative;
+    /* blur removed for perf */
+    /* Optimized from 10px */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    
+}
+
+.cyber-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    /* shadow removed */
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(30, 30, 40, 0.8);
+    z-index: 5;
+}
+
+.cyber-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    /* shadow removed */
+    pointer-events: none;
+}
+
+.cyber-card:hover::after {
+    /* shadow removed */
+    opacity: 0.5;
+}
+
+.card-image-wrapper {
+    position: relative;
+    padding-top: 60%;
+    /* Aspect Ratio */
+    overflow: hidden;
+    background: #0f0f13;
+}
+
+.card-image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.cyber-card:hover .card-image-wrapper img {
+    transform: scale(1.1);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5, 5, 10, 0.9), transparent);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.cyber-card:hover .card-overlay {
+    opacity: 0.8;
+}
+
+.card-badges {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.card-platform-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    /* blur removed for perf */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    z-index: 2;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.cyber-card:hover .card-platform-icon {
+    background: var(--accent-cyan);
+    color: #000;
+    transform: rotate(360deg);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    margin-top: auto;
+    /* Push to bottom if content is short */
+    padding-top: 15px;
+}
+
+.meta-item {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.price-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price-display {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-value {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.old-price {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.btn-card-action {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+}
+
+.cyber-card:hover .btn-card-action {
+    background: var(--accent-cyan);
+    color: #000;
+    /* shadow removed */
+}
+
+.out-of-stock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    /* blur removed for perf */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.stock-tag {
+    padding: 8px 20px;
+    background: var(--accent-red);
+    color: #fff;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    letter-spacing: 2px;
+    border-radius: 4px;
+    /* shadow removed */
+    transform: rotate(-5deg);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+/* --- RTL SUPPORT --- */
+[dir="rtl"] .products-layout-grid {
+    /* In RTL, the first column (Sidebar) starts from the right. 
+       So we keep 320px 1fr to have Sidebar (Right) and Main (Left) */
+    grid-template-columns: 320px 1fr;
+}
+
+@media (max-width: 1024px) {
+    [dir="rtl"] .products-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+[dir="rtl"] .console-title {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .console-search i {
+    left: auto;
+    right: 16px;
+}
+
+[dir="rtl"] .console-search input {
+    padding: 14px 45px 14px 14px;
+    text-align: right;
+}
+
+[dir="rtl"] .filter-label {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .tech-checkbox {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .tech-checkbox:hover {
+    transform: translateX(-5px);
+}
+
+[dir="rtl"] .tech-checkbox span {
+    margin-right: 0;
+    margin-left: auto;
+    /* Push text to right in flex-reverse */
+}
+
+/* Fix for card badges in RTL */
+[dir="rtl"] .card-platform-icon {
+    left: 15px;
+    right: auto;
+}
+
+[dir="rtl"] .card-badges {
+    left: auto;
+    /* Remove LTR positioning */
+    right: 15px;
+    align-items: flex-end;
+    /* Align badges to the right edge */
+}
+
+[dir="rtl"] .meta-item {
+    flex-direction: row-reverse;
+}

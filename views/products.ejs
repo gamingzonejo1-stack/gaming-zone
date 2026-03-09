@@ -1,0 +1,714 @@
+<link rel="stylesheet" href="/premium-ui.css">
+
+<% var query=locals.query || '' ; var platform=locals.platform || '' ; var type=locals.type || '' ; var
+    group=locals.group || 'All' ; var edition=locals.edition || '' ; var sort=locals.sort || '' ; var
+    min_price=locals.min_price || '' ; var max_price=locals.max_price || '' ; var lang=locals.lang || 'ar' ; var
+    products=locals.products || []; %>
+
+    <div class="products-page-wrapper">
+        <!-- Hero Banner for Products -->
+        <section class="products-hero reveal-on-scroll">
+            <div class="container" style="text-align: center;">
+                <h1 class="text-prism h-glitch" data-text="<%= lang==='en' ? 'Elite Armory' : 'المخزن النخبوي' %>">
+                    <%= lang==='en' ? 'Elite Armory' : 'المخزن النخبوي' %>
+                </h1>
+                <p
+                    style="opacity: 0.5; text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-top: 16px; color: #94a3b8;">
+                    <%= lang==='en' ? 'Authorized access to premium digital assets'
+                        : 'الوصول المصرح به للأصول الرقمية المميزة' %>
+                </p>
+
+                <!-- Category Groups Navigation -->
+                <div class="category-nav reveal-on-scroll"
+                    style="margin-top: 40px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <% ['All', 'Games' , 'Subscriptions' , 'Digital Products' , 'Services' ].forEach(g=> {
+                        const isActive = (group === g) || (g === 'All' && (!group || group === 'All'));
+                        %>
+                        <a href="/products?group=<%= g %>&platform=<%= platform %>&type=<%= type %>&q=<%= query %>"
+                            class="nav-group-item <%= isActive ? 'active' : '' %>"
+                            onclick="applyFilter(event, 'group', '<%= g %>')">
+                            <% let label=g; if (lang==='ar' ) { if (g==='All' ) label='الكل' ; else if (g==='Games' )
+                                label='ألعاب' ; else if (g==='Subscriptions' ) label='اشتراكات' ; else if
+                                (g==='Digital Products' ) label='منتجات رقمية' ; else if (g==='Services' ) label='خدمات'
+                                ; } %>
+                                <%= label %>
+                        </a>
+                        <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <div class="products-layout-grid container" style="padding-top: 60px; padding-bottom: 80px;">
+            <!-- Filter Sidebar -->
+            <aside class="command-console-sidebar reveal-on-scroll"
+                style="background: rgba(15, 23, 42, 0.6); /* blur removed for perf */ border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 24px; /* shadow removed */">
+                <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h3
+                        style="font-family: var(--font-heading); color: var(--accent-cyan); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin: 0; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-sliders-h"></i>
+                        <%= lang==='en' ? 'FILTERS' : 'الفلاتر' %>
+                    </h3>
+                </div>
+
+                <form action="/products" method="GET" id="filterForm">
+                    <!-- Text Search -->
+                    <div style="margin-bottom: 28px;">
+                        <label class="prd-filter-label"
+                            style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Search' : 'البحث' %>
+                        </label>
+                        <div style="position: relative;">
+                            <input type="text" name="q" value="<%= query %>" class="prd-filter-input"
+                                placeholder="<%= lang === 'en' ? 'Search products...' : 'ابحث عن منتج...' %>"
+                                style="width: 100%; padding: 12px 16px; padding-right: 40px; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;">
+                            <i class="fas fa-search"
+                                style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--accent-cyan); font-size: 0.9rem;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Platform Filter -->
+                    <div style="margin-bottom: 28px;">
+                        <label class="prd-filter-label"
+                            style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Platform' : 'المنصة' %>
+                        </label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <% ['All', 'PS5' , 'PS4' , 'Xbox' , 'PC' ].forEach(p=> {
+                                const isActive = (platform === p) || (p === 'All' && (!platform || platform === 'All'));
+                                %>
+                                <a href="/products" class="prd-chip <%= isActive ? 'active' : '' %>"
+                                    onclick="applyFilter(event, 'platform', '<%= p %>')"
+                                    style="text-align: center; padding: 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; text-decoration: none; border: 1px solid <%= isActive ? 'var(--accent-cyan)' : 'rgba(255,255,255,0.05)' %>; background: <%= isActive ? 'rgba(6,182,212,0.1)' : 'rgba(255,255,255,0.02)' %>; color: <%= isActive ? '#fff' : '#94a3b8' %>; transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;">
+                                    <%= p==='All' ? (lang==='en' ? 'All' : 'الكل' ) : p %>
+                                </a>
+                                <% }) %>
+                        </div>
+                        <input type="hidden" name="platform" value="<%= platform %>">
+                    </div>
+
+                    <!-- Type Filter -->
+                    <div style="margin-bottom: 28px;">
+                        <label class="prd-filter-label"
+                            style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Product Type' : 'نوع المنتج' %>
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <% ['All', 'Primary' , 'Secondary' , 'Key' ].forEach(t=> {
+                                const isActive = (type === t) || (t === 'All' && (!type || type === 'All'));
+                                const label = t === 'All' ? (lang === 'en' ? 'All Types' : 'جميع الأنواع') :
+                                (t === 'Primary' ? (lang === 'en' ? 'Primary' : 'رئيسي') :
+                                t === 'Secondary' ? (lang === 'en' ? 'Secondary' : 'ثانوي') : (lang === 'en' ? 'Key' :
+                                'مفتاح'));
+                                %>
+                                <a href="/products" class="prd-type-item <%= isActive ? 'active' : '' %>"
+                                    onclick="applyFilter(event, 'type', '<%= t %>')"
+                                    style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; text-decoration: none; background: <%= isActive ? 'rgba(6,182,212,0.1)' : 'rgba(255,255,255,0.02)' %>; border: 1px solid <%= isActive ? 'var(--accent-cyan)' : 'transparent' %>; color: <%= isActive ? '#fff' : '#94a3b8' %>; transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s; font-size: 0.85rem; font-weight: 600;">
+                                    <i class="fas <%= t === 'All' ? 'fa-cube' : (t === 'Key' ? 'fa-key' : (t === 'Primary' ? 'fa-star' : 'fa-certificate')) %>"
+                                        style="color: <%= isActive ? 'var(--accent-cyan)' : '#64748b' %>;"></i>
+                                    <span>
+                                        <%= label %>
+                                    </span>
+                                </a>
+                                <% }) %>
+                        </div>
+                        <input type="hidden" name="type" value="<%= type %>">
+                    </div>
+
+                    <!-- Edition/Duration Filter -->
+                    <div style="margin-bottom: 28px;">
+                        <label class="prd-filter-label"
+                            style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Edition / Duration' : 'الإصدار / المدة' %>
+                        </label>
+                        <select name="edition" class="prd-filter-input"
+                            style="width: 100%; padding: 12px 16px; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; appearance: none;">
+                            <option value="All" style="background: #0f172a;">
+                                <%= lang==='en' ? 'All Editions' : 'جميع الإصدارات' %>
+                            </option>
+                            <% let editions=['Standard', 'Deluxe' , 'Ultimate' , '1 Month' , '3 Months' , '12 Months' ];
+                                editions.forEach(ed=> { %>
+                                <option value="<%= ed %>" style="background: #0f172a;" <%=edition===ed ? 'selected' : ''
+                                    %>><%= ed %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div style="margin-bottom: 28px;">
+                        <label class="prd-filter-label"
+                            style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Price Range (JD)' : 'نطاق السعر (دينار)' %>
+                        </label>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <input type="number" name="min_price" value="<%= min_price === 0 ? '' : min_price %>"
+                                placeholder="Min"
+                                style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; text-align: center;">
+                            <span style="color: #475569; font-size: 0.85rem; font-weight: bold;">—</span>
+                            <input type="number" name="max_price" value="<%= max_price === 999999 ? '' : max_price %>"
+                                placeholder="Max"
+                                style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; text-align: center;">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 10px;">
+                        <button type="submit" class="prd-action-btn"
+                            style="padding: 12px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #0ea5e9); border: none; color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: opacity 0.2s;">
+                            <i class="fas fa-search" style="margin-right: 6px;"></i>
+                            <%= lang==='en' ? 'Apply' : 'تطبيق' %>
+                        </button>
+                        <button type="button" onclick="window.location.href='/products'" class="prd-action-btn"
+                            style="padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;">
+                            <i class="fas fa-undo" style="margin-right: 6px;"></i>
+                            <%= lang==='en' ? 'Reset' : 'مسح' %>
+                        </button>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Products Grid Area -->
+            <main class="products-main stagger-container">
+                <!-- Recently Viewed Section (Injected via JS) -->
+                <div id="recentlyViewedSection" class="reveal-on-scroll"
+                    style="display: none; margin-bottom: 30px; padding: 20px; border-radius: 16px; background: rgba(6,182,212,0.02); border: 1px solid rgba(6,182,212,0.1);">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <i class="fas fa-history" style="color: var(--accent-cyan); font-size: 1.2rem;"></i>
+                        <h3
+                            style="font-family: var(--font-heading); font-size: 1.1rem; margin: 0; color: #f1f5f9; text-transform: uppercase; letter-spacing: 1px;">
+                            <%= lang==='en' ? 'Recently Viewed' : 'شوهد مؤخراً' %>
+                        </h3>
+                    </div>
+                    <div id="recentProductsGrid"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px;">
+                        <!-- Cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Active Filters Tags -->
+                <% if (platform && platform !=='All' || group && group !=='All' || type && type !=='All' || edition &&
+                    edition !=='All' || query || min_price || max_price> 0 && max_price < 999999) { %>
+                        <div class="active-filters-tags reveal-on-scroll"
+                            style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+                            <% if (platform && platform !=='All' ) { %>
+                                <div class="filter-tag"><span>
+                                        <%= platform %>
+                                    </span><i class="fas fa-times" onclick="removeFilter('platform')"></i></div>
+                                <% } %>
+                                    <% if (group && group !=='All' ) { %>
+                                        <div class="filter-tag"><span>
+                                                <%= group %>
+                                            </span><i class="fas fa-times" onclick="removeFilter('group')"></i></div>
+                                        <% } %>
+                                            <% if (type && type !=='All' ) { %>
+                                                <div class="filter-tag"><span>
+                                                        <%= type %>
+                                                    </span><i class="fas fa-times" onclick="removeFilter('type')"></i>
+                                                </div>
+                                                <% } %>
+                                                    <% if (edition && edition !=='All' ) { %>
+                                                        <div class="filter-tag"><span>
+                                                                <%= edition %>
+                                                            </span><i class="fas fa-times"
+                                                                onclick="removeFilter('edition')"></i></div>
+                                                        <% } %>
+                                                            <% if (query) { %>
+                                                                <div class="filter-tag"><span>"<%= query %>"</span><i
+                                                                        class="fas fa-times"
+                                                                        onclick="removeFilter('q')"></i></div>
+                                                                <% } %>
+                                                                    <a href="/products"
+                                                                        style="font-size: 0.7rem; color: #ef4444; display: flex; align-items: center; margin-left: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">
+                                                                        <%= lang==='en' ? 'Clear All' : 'مسح الكل' %>
+                                                                    </a>
+                        </div>
+                        <% } %>
+
+                            <!-- Results Header -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; margin-bottom: 24px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div class="pulse-dot"></div>
+                                    <span
+                                        style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: #64748b;">
+                                        <%= lang==='en' ? 'Results:' : 'النتائج:' %>
+                                            <span style="color: #06b6d4; font-weight: 800; margin-left: 4px;">
+                                                <%= products.length %>
+                                            </span>
+                                    </span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <label
+                                        style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: #475569;">
+                                        <%= lang==='en' ? 'Sort' : 'ترتيب' %>
+                                    </label>
+                                    <select name="sort" onchange="applySort(this.value)" class="prd-sort-select">
+                                        <option value="newest-first" <%=sort==='newest-first' ? 'selected' : '' %>><%=
+                                                lang==='en' ? 'Newest' : 'الأحدث' %>
+                                        </option>
+                                        <option value="price-low" <%=sort==='price-low' ? 'selected' : '' %>><%=
+                                                lang==='en' ? 'Price: Low' : 'السعر: أدنى' %>
+                                        </option>
+                                        <option value="price-high" <%=sort==='price-high' ? 'selected' : '' %>><%=
+                                                lang==='en' ? 'Price: High' : 'السعر: أعلى' %>
+                                        </option>
+                                        <option value="featured-first" <%=sort==='featured-first' ? 'selected' : '' %>>
+                                            <%= lang==='en' ? 'Featured' : 'المميزة' %>
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <% if (products && products.length> 0) { %>
+                                <div class="products-grid">
+                                    <% products.forEach((product, index)=> { %>
+                                        <%- include('partials/product-card', { product: product, index: index, lang:
+                                            lang }) %>
+                                            <% }); %>
+                                </div>
+                                <% } else { %>
+                                    <div
+                                        style="text-align: center; padding: 80px 40px; border-radius: 24px; background: rgba(6,182,212,0.02); border: 2px dashed rgba(255,255,255,0.04);">
+                                        <div class="portal-empty">
+                                            <div class="ring"></div>
+                                            <i class="fas fa-satellite-dish"></i>
+                                        </div>
+                                        <h3
+                                            style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 800; color: #f1f5f9; margin: 0 0 12px 0;">
+                                            <%= lang==='en' ? 'No Products Found' : 'لم يتم العثور على منتجات' %>
+                                        </h3>
+                                        <p
+                                            style="color: #64748b; font-size: 0.88rem; max-width: 360px; margin: 0 auto 24px auto; line-height: 1.6;">
+                                            <%= lang==='en'
+                                                ? 'Try adjusting your filters or search terms to find what you are looking for.'
+                                                : 'حاول تعديل الفلاتر أو مصطلحات البحث للعثور على ما تبحث عنه.' %>
+                                        </p>
+                                        <a href="/products" class="prd-action-btn prd-action-primary"
+                                            style="display: inline-flex; padding: 12px 28px;">
+                                            <i class="fas fa-undo"></i>
+                                            <%= lang==='en' ? 'Reset Filters' : 'إعادة ضبط الفلاتر' %>
+                                        </a>
+                                    </div>
+                                    <% } %>
+            </main>
+        </div>
+    </div>
+
+    <style>
+        /* ── Filter Sidebar ── */
+        .prd-filter-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .prd-filter-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 0.88rem;
+            transition: border-color 0.25s;
+            box-sizing: border-box;
+        }
+
+        .prd-filter-input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            /* shadow removed */
+        }
+
+        /* Platform Chips */
+        .prd-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s;
+        }
+
+        .prd-chip:hover {
+            background: rgba(6, 182, 212, 0.06);
+            border-color: rgba(6, 182, 212, 0.2);
+            color: #e2e8f0;
+        }
+
+        .prd-chip.active {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: #06b6d4;
+            color: #06b6d4;
+            /* shadow removed */
+        }
+
+        /* Type List Items */
+        .prd-type-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background 0.25s, border-color 0.25s, color 0.25s;
+        }
+
+        .prd-type-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+        }
+
+        .prd-type-item.active {
+            background: rgba(139, 92, 246, 0.08);
+            border-color: rgba(139, 92, 246, 0.3);
+            color: #a78bfa;
+        }
+
+        /* Action Buttons */
+        .prd-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .prd-action-primary {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: #000;
+            /* shadow removed */
+        }
+
+        .prd-action-primary:hover {
+            transform: translateY(-1px);
+            /* shadow removed */
+            color: #000;
+        }
+
+        .prd-action-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .prd-action-secondary:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+        }
+
+        /* Sort Select */
+        .prd-sort-select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 6px 10px;
+            color: #e2e8f0;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .prd-sort-select:focus {
+            outline: none;
+            border-color: #06b6d4;
+        }
+
+        /* ── Product Card Improved Button ── */
+        .btn-add-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: #06b6d4;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s, transform 0.2s, box-shadow 0.25s;
+        }
+
+        .btn-add-cart:hover {
+            background: #06b6d4;
+            color: #000;
+            transform: translateY(-1px);
+            /* shadow removed */
+        }
+
+        .btn-login-prompt {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .btn-login-prompt:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        /* Pulse Dot */
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            /* shadow removed */
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        .portal-empty {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, 0.08);
+        }
+
+        .portal-empty .ring {
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            border-top-color: transparent;
+            border-right-color: transparent;
+            animation: spin 2s linear infinite;
+        }
+
+        /* Category Navigation */
+        .nav-group-item {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-group-item:hover {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: rgba(6, 182, 212, 0.2);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .nav-group-item.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.05));
+            border-color: #06b6d4;
+            color: #06b6d4;
+            /* shadow removed */
+        }
+
+        /* Filter Tags */
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 20px;
+            color: #06b6d4;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .filter-tag i {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .filter-tag i:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-layout-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+    <script>
+        function applyFilter(event, param, value) {
+            if (event) event.preventDefault();
+            const url = new URL(window.location.href);
+            if (value === 'All') {
+                url.searchParams.delete(param);
+            } else {
+                url.searchParams.set(param, value);
+            }
+            updateGrid(url.toString());
+        }
+
+        function removeFilter(param) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete(param);
+            updateGrid(url.toString());
+        }
+
+        function applySort(val) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('sort', val);
+            updateGrid(url.toString());
+        }
+
+        async function updateGrid(url) {
+            if (window.GZAnalytics) {
+                try {
+                    const params = Object.fromEntries(new URL(url, window.location.origin).searchParams);
+                    window.GZAnalytics.saveFilterPreference(params);
+                } catch (e) { }
+            }
+            try {
+                // Show loading state
+                const gridArea = document.querySelector('.products-main');
+                gridArea.style.opacity = '0.5';
+                gridArea.style.pointerEvents = 'none';
+
+                // Update URL in browser
+                window.history.pushState({}, '', url);
+
+                const response = await fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+
+                if (response.ok) {
+                    const html = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    // Replace products section
+                    const newMain = doc.querySelector('.products-main');
+                    if (newMain) {
+                        gridArea.innerHTML = newMain.innerHTML;
+                        // Re-trigger scroll animations
+                        if (window.observer) {
+                            document.querySelectorAll('.reveal-on-scroll').forEach(el => window.observer.observe(el));
+                        }
+                    }
+
+                    // Update navigation sidebar active states if needed
+                    const newNav = doc.querySelector('.category-nav');
+                    if (newNav) {
+                        document.querySelector('.category-nav').innerHTML = newNav.innerHTML;
+                    }
+
+                    const newSidebar = doc.querySelector('.command-console-sidebar');
+                    if (newSidebar) {
+                        document.querySelector('.command-console-sidebar').innerHTML = newSidebar.innerHTML;
+                    }
+                }
+            } catch (err) {
+                console.error('Filtering failed:', err);
+                window.location.href = url; // Fallback to full reload
+            } finally {
+                const gridArea = document.querySelector('.products-main');
+                gridArea.style.opacity = '1';
+                gridArea.style.pointerEvents = 'all';
+            }
+        }
+
+        // Handle price range form
+        document.getElementById('filterForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const url = new URL(window.location.href);
+
+            // Sync all form data to URL
+            for (let [key, value] of formData.entries()) {
+                if (value && value !== 'All') {
+                    url.searchParams.set(key, value);
+                } else {
+                    url.searchParams.delete(key);
+                }
+            }
+
+            updateGrid(url.toString());
+        });
+
+        // Render Recently Viewed Products
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.GZAnalytics) {
+                const recent = window.GZAnalytics.getRecentProducts();
+                if (recent && recent.length > 0) {
+                    const section = document.getElementById('recentlyViewedSection');
+                    const grid = document.getElementById('recentProductsGrid');
+                    if (section && grid) {
+                        section.style.display = 'block';
+                        const isEn = <%= lang === 'en' ? 'true' : 'false' %>;
+                        grid.innerHTML = recent.slice(0, 5).map(p => `
+                            <a href="/products/${p.id}" class="recent-card" style="text-decoration: none; display: block; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 10px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; overflow: hidden;"
+                               onmouseover="this.style.transform='translateY(-3px)'; this.style.borderColor='var(--accent-cyan)'; this.style.boxShadow='0 4px 12px rgba(6,182,212,0.15)';"
+                               onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.05)'; this.style.boxShadow='none';">
+                                <div style="height: 100px; width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 10px; background: rgba(0,0,0,0.3);">
+                                    <img src="${p.image_url || '/images/placeholder.png'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/images/placeholder.png'">
+                                </div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;">
+                                    ${isEn ? (p.name_en || p.name_ar) : (p.name_ar || p.name_en)}
+                                </div>
+                                <div style="color: var(--accent-cyan); font-weight: 800; font-size: 0.8rem;">
+                                    ${Number(p.price || 0).toFixed(2)} JD
+                                </div>
+                            </a>
+                        `).join('');
+                    }
+                }
+            }
+        });
+    </script>

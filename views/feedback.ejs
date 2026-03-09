@@ -1,0 +1,77 @@
+<section class="feedback-section">
+  <div class="container">
+    <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Feedback' : 'ملاحظات' %></h1>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+    
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="success-message"><%= success %></div>
+    <% } %>
+    
+    <div class="feedback-card">
+      <form method="POST" action="/feedback" class="feedback-form">
+        <!-- Honeypot field (hidden from users) -->
+        <input type="text" name="website" id="website" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" tabindex="-1" autocomplete="off">
+        
+        <div class="form-group">
+          <label for="name"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Name' : 'الاسم' %> <span class="optional">(<%= typeof lang !== 'undefined' && lang === 'en' ? 'Optional' : 'اختياري' %>)</span></label>
+          <input type="text" id="name" name="name" value="<%= typeof user !== 'undefined' && user ? user.name : '' %>">
+        </div>
+        
+        <div class="form-group">
+          <label for="email"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Email' : 'البريد الإلكتروني' %> <span class="optional">(<%= typeof lang !== 'undefined' && lang === 'en' ? 'Optional' : 'اختياري' %>)</span></label>
+          <input type="email" id="email" name="email" value="<%= typeof user !== 'undefined' && user ? user.email : '' %>">
+        </div>
+        
+        <div class="form-group">
+          <label for="topic"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Topic' : 'الموضوع' %> *</label>
+          <select id="topic" name="topic" required>
+            <option value=""><%= typeof lang !== 'undefined' && lang === 'en' ? '-- Select Topic --' : '-- اختر الموضوع --' %></option>
+            <option value="bug"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Bug' : 'خطأ' %></option>
+            <option value="suggestion"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Suggestion' : 'اقتراح' %></option>
+            <option value="order"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Issue' : 'مشكلة في الطلب' %></option>
+            <option value="other"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Other' : 'أخرى' %></option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Message' : 'الرسالة' %> *</label>
+          <textarea id="message" name="message" rows="6" required maxlength="2000"></textarea>
+          <small class="char-count"><span id="char-count">0</span>/2000</small>
+        </div>
+        
+        <button type="submit" class="btn-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Submit Feedback' : 'إرسال الملاحظة' %></button>
+      </form>
+    </div>
+    
+    <script>
+      // Character counter for message
+      const messageTextarea = document.getElementById('message');
+      const charCount = document.getElementById('char-count');
+      if (messageTextarea && charCount) {
+        messageTextarea.addEventListener('input', function() {
+          const length = this.value.length;
+          charCount.textContent = length;
+          if (length > 1800) {
+            charCount.style.color = '#ef4444';
+          } else {
+            charCount.style.color = 'var(--text-secondary)';
+          }
+        });
+      }
+    </script>
+    <script>
+      // Mark body for page-scoped CSS override to prevent horizontal overflow on this page
+      (function(){
+        if (typeof window !== 'undefined') {
+          window.addEventListener('DOMContentLoaded', function(){
+            document.body.classList.add('feedback-page');
+          });
+        }
+      })();
+    </script>
+  </div>
+</section>
+

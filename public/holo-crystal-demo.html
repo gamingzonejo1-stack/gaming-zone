@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holo-Crystal Design | Mayer Gaming</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Demo Specific Overrides for Presentation */
+        .color-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .swatch {
+            height: 100px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+        }
+
+        .swatch-1 {
+            background: var(--color-primary);
+        }
+
+        .swatch-2 {
+            background: var(--color-cyan);
+        }
+
+        .swatch-3 {
+            background: var(--color-secondary);
+        }
+
+        .swatch-4 {
+            background: var(--gradient-holo);
+        }
+
+        .swatch-5 {
+            background: var(--gradient-heat);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- VISUAL EFFECTS SYSTEM -->
+    <div class="holo-bg">
+        <div class="holo-mesh-1"></div>
+        <div class="holo-mesh-2"></div>
+        <div class="holo-mesh-3"></div>
+    </div>
+    <div class="perspective-grid"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">HOLO<span style="color:var(--color-cyan)">ZONE</span></div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active">Store</a></li>
+                <li><a href="#" class="nav-link">Library</a></li>
+                <li><a href="#" class="nav-link">Community</a></li>
+                <li><a href="#" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero-section">
+            <h1 class="hero-title animate-slide-up">
+                NEXT GEN<br>
+                <span class="text-prism">GAMING REALITY</span>
+            </h1>
+            <p class="hero-subtitle animate-slide-up" style="animation-delay: 0.1s">
+                Experience the Holo-Crystal aesthetic. Ultra-premium glassmorphism,
+                fluid physics interactions, and prismatic lighting effects.
+            </p>
+            <div class="animate-slide-up" style="animation-delay: 0.2s">
+                <button class="btn-crystal primary">Explore Now</button>
+                <button class="btn-crystal secondary" style="margin-left: 20px">View Collection</button>
+            </div>
+        </section>
+
+        <div class="divider-neon"></div>
+
+        <!-- COLOR PALETTE -->
+        <h2 style="margin-bottom: 30px; font-family: var(--font-heading)">/// PRISMATIC SPECTRUM</h2>
+        <div class="color-showcase animate-slide-up">
+            <div class="swatch swatch-1">VIOLET</div>
+            <div class="swatch swatch-2">CYAN</div>
+            <div class="swatch swatch-3">MAGENTA</div>
+            <div class="swatch swatch-4">HOLO</div>
+            <div class="swatch swatch-5">HEAT</div>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <h2 style="margin-bottom: 30px; font-family: var(--font-heading)">/// TRENDING NOW</h2>
+        <div class="products-grid">
+
+            <!-- Card 1 -->
+            <div class="product-card">
+                <div class="badge-float left badge-hot">HOT</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?q=80&w=2000&auto=format&fit=crop"
+                        alt="PS5">
+                    <div class="product-badges-row">
+                        <span class="badge-glass">PS5</span>
+                        <span class="badge-glass">CONSOLE</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">PlayStation 5 Pro Bundle</div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        (128 reviews)
+                    </div>
+                    <div class="product-footer">
+                        <div class="price-box">
+                            <span class="price-current">$499.00</span>
+                            <span class="price-old">$549.00</span>
+                        </div>
+                        <button class="btn-icon-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="product-card">
+                <div class="badge-float right badge-new">NEW</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1621259182902-885f6e34c385?q=80&w=2000&auto=format&fit=crop"
+                        alt="Xbox">
+                    <div class="product-badges-row">
+                        <span class="badge-glass">XBOX</span>
+                        <span class="badge-glass">GAME PASS</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Xbox Ultimate Pass (12 Mo)</div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-empty"></i>
+                        (85 reviews)
+                    </div>
+                    <div class="product-footer">
+                        <div class="price-box">
+                            <span class="price-current">$119.99</span>
+                        </div>
+                        <button class="btn-icon-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=2000&auto=format&fit=crop"
+                        alt="Audio">
+                    <div class="product-badges-row">
+                        <span class="badge-glass">GEAR</span>
+                        <span class="badge-glass">AUDIO</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Quantum X Wireless Headset</div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        <i class="fas fa-star star-filled"></i>
+                        (42 reviews)
+                    </div>
+                    <div class="product-footer">
+                        <div class="price-box">
+                            <span class="price-current">$89.99</span>
+                            <span class="price-old">$129.99</span>
+                        </div>
+                        <button class="btn-icon-add"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="height: 100px;"></div>
+
+        <!-- UI COMPONENTS DASHBOARD -->
+        <h2 style="margin-bottom: 30px; font-family: var(--font-heading)">/// SYSTEM METRICS</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="stat-box">
+                <div class="stat-label">Server Load</div>
+                <div class="stat-value text-prism">42%</div>
+                <span class="status-badge success"><span class="status-dot"></span> OPTIMAL</span>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Active Users</div>
+                <div class="stat-value text-fire">8,492</div>
+                <span class="status-badge warning"><span class="status-dot"></span> HEAVY</span>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Revenue</div>
+                <div class="stat-value">$12.4k</div>
+                <span class="status-badge info"><span class="status-dot"></span> +15%</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="animations.js"></script>
+    <script>
+        // Simple entrance animation trigger
+        window.addEventListener('load', () => {
+            const elements = document.querySelectorAll('.animate-slide-up');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+
+</html>

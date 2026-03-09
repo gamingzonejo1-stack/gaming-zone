@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ar"
+  dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    Gaming Zone | الرئيسية
+  </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Cairo:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="/style.css?v=overhaul_v4">
+  <!-- Design Tokens & Visual Foundation -->
+  <link rel="stylesheet" href="/design-tokens.css?v=2">
+  <link rel="stylesheet" href="/visual-effects.css?v=2">
+  <link rel="stylesheet" href="/animations.css?v=2">
+  <link rel="stylesheet" href="/micro-interactions.css?v=2">
+  <!-- UI Components -->
+  <link rel="stylesheet" href="/premium-ui.css?v=2">
+  <link rel="stylesheet" href="/icons.css?v=2">
+  <!-- Homepage Hero & Features -->
+  <link rel="stylesheet" href="/liquid-crystal.css?v=2">
+  <link rel="stylesheet" href="/gz-logo-animation.css?v=2">
+  <link rel="stylesheet" href="/nexus-hero.css?v=2">
+  <link rel="stylesheet" href="/neural-flux.css?v=2">
+  <!-- Product & Page Styles -->
+  <link rel="stylesheet" href="/product-cards.css?v=2">
+  <link rel="stylesheet" href="/product-detail.css?v=2">
+  <link rel="stylesheet" href="/products-overhaul.css?v=2">
+  <link rel="stylesheet" href="/auth-cyber.css?v=2">
+  <link rel="stylesheet" href="/account.css?v=2">
+  <link rel="stylesheet" href="/promo-styles.css?v=2">
+  <!-- Conditionally load only needed CSS -->
+  
+      
+
+          <!-- Navbar-specific inline critical styles for speed -->
+          <style>
+            /* ═══════ NEW NAVBAR — "Horizon" ═══════ */
+            .hz-navbar {
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              z-index: 1000;
+              height: 70px;
+              display: flex;
+              align-items: center;
+              padding: 0 30px;
+              background: rgba(3, 7, 18, 0.75);
+              backdrop-filter: blur(20px) saturate(1.2);
+              -webkit-backdrop-filter: blur(20px) saturate(1.2);
+              border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+              transition: all 0.35s ease;
+            }
+
+            .hz-navbar.scrolled {
+              background: rgba(3, 7, 18, 0.92);
+              box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+              border-bottom-color: rgba(6, 182, 212, 0.08);
+            }
+
+            .hz-inner {
+              display: flex;
+              align-items: center;
+              width: 100%;
+              max-width: 1400px;
+              margin: 0 auto;
+              gap: 20px;
+            }
+
+            /* Logo */
+            .hz-logo a {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              text-decoration: none;
+              flex-shrink: 0;
+            }
+
+            .hz-logo img {
+              height: 34px;
+              width: auto;
+              border-radius: 6px;
+            }
+
+            .hz-logo .logo-name {
+              font-family: 'Orbitron', sans-serif;
+              font-weight: 800;
+              font-size: 1.1rem;
+              letter-spacing: 1px;
+              background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              white-space: nowrap;
+            }
+
+            /* Nav Links */
+            .hz-links {
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              list-style: none;
+              margin: 0 auto;
+              padding: 0;
+            }
+
+            .hz-links a {
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              padding: 8px 16px;
+              border-radius: 10px;
+              font-size: 0.88rem;
+              font-weight: 500;
+              color: rgba(255, 255, 255, 0.6);
+              text-decoration: none;
+              transition: all 0.3s ease;
+              white-space: nowrap;
+            }
+
+            .hz-links a i {
+              font-size: 0.85rem;
+              opacity: 0.5;
+              transition: opacity 0.3s;
+            }
+
+            .hz-links a:hover {
+              color: #fff;
+              background: rgba(255, 255, 255, 0.05);
+            }
+
+            .hz-links a:hover i {
+              opacity: 1;
+              color: var(--accent-cyan, #06b6d4);
+            }
+
+            /* Right Actions */
+            .hz-actions {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-shrink: 0;
+            }
+
+            /* Premium Language Switcher Ultimate */
+            .hz-lang-ultimate {
+              display: flex;
+              align-items: center;
+              background: rgba(255, 255, 255, 0.03);
+              backdrop-filter: blur(10px);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              border-radius: 14px;
+              padding: 4px;
+              gap: 4px;
+            }
+
+            .lang-node {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 32px;
+              height: 32px;
+              border-radius: 10px;
+              text-decoration: none;
+              transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+              position: relative;
+              overflow: hidden;
+            }
+
+            .lang-text {
+              font-size: 0.65rem;
+              font-weight: 800;
+              color: rgba(255, 255, 255, 0.4);
+              letter-spacing: 0.5px;
+              z-index: 2;
+            }
+
+            .lang-node.active {
+              background: rgba(6, 182, 212, 0.15);
+              box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.1);
+            }
+
+            .lang-node.active .lang-text {
+              color: #06b6d4;
+              text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+            }
+
+            .lang-node:hover:not(.active) {
+              background: rgba(255, 255, 255, 0.05);
+            }
+
+            .lang-node:hover:not(.active) .lang-text {
+              color: rgba(255, 255, 255, 0.8);
+            }
+
+            .lang-divider {
+              width: 1px;
+              height: 12px;
+              background: rgba(255, 255, 255, 0.1);
+            }
+
+            /* Cart Button */
+            .hz-cart {
+              position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 40px;
+              height: 40px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              color: rgba(255, 255, 255, 0.6);
+              text-decoration: none;
+              transition: all 0.3s ease;
+              font-size: 1rem;
+            }
+
+            .hz-cart:hover {
+              background: rgba(6, 182, 212, 0.1);
+              border-color: rgba(6, 182, 212, 0.2);
+              color: #06b6d4;
+            }
+
+            .hz-cart-badge {
+              position: absolute;
+              top: -4px;
+              right: -4px;
+              min-width: 18px;
+              height: 18px;
+              padding: 0 5px;
+              border-radius: 100px;
+              background: linear-gradient(135deg, #06b6d4, #0891b2);
+              color: #fff;
+              font-size: 0.65rem;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              line-height: 1;
+              box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+            }
+
+            [dir="rtl"] .hz-cart-badge {
+              right: auto;
+              left: -4px;
+            }
+
+            /* Ultimate Auth Buttons */
+            .hz-auth-group {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+
+            .hz-btn-ultimate {
+              position: relative;
+              padding: 10px 24px;
+              border-radius: 12px;
+              font-size: 0.75rem;
+              font-weight: 800;
+              letter-spacing: 1.5px;
+              text-decoration: none;
+              text-transform: uppercase;
+              transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              border: 1px solid transparent;
+            }
+
+            .hz-btn-ultimate.outline {
+              background: rgba(255, 255, 255, 0.02);
+              border-color: rgba(255, 255, 255, 0.08);
+              color: rgba(255, 255, 255, 0.7);
+            }
+
+            .hz-btn-ultimate.solid {
+              background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+              color: #fff;
+              box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+            }
+
+            .hz-btn-ultimate.logout {
+              width: 40px;
+              height: 40px;
+              padding: 0;
+              border-radius: 12px;
+              background: rgba(239, 68, 68, 0.05);
+              border-color: rgba(239, 68, 68, 0.1);
+              color: #ef4444;
+            }
+
+            .hz-btn-ultimate:hover {
+              transform: translateY(-2px);
+            }
+
+            .hz-btn-ultimate.outline:hover {
+              background: rgba(255, 255, 255, 0.05);
+              border-color: rgba(6, 182, 212, 0.4);
+              color: #06b6d4;
+              box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+            }
+
+            .hz-btn-ultimate.solid:hover {
+              box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+              filter: brightness(1.1);
+            }
+
+            .hz-btn-ultimate.logout:hover {
+              background: #ef4444;
+              color: #fff;
+              box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            }
+
+            .btn-text {
+              position: relative;
+              z-index: 2;
+            }
+
+            .btn-glow {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              width: 140%;
+              height: 140%;
+              background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+              transform: translate(-50%, -50%) scale(0);
+              transition: transform 0.6s ease;
+              pointer-events: none;
+            }
+
+            .hz-btn-ultimate:hover .btn-glow {
+              transform: translate(-50%, -50%) scale(1);
+            }
+
+            /* Admin link */
+            .hz-admin-link {
+              padding: 6px 14px;
+              border-radius: 8px;
+              font-size: 0.75rem;
+              font-weight: 600;
+              letter-spacing: 0.5px;
+              text-transform: uppercase;
+              color: var(--accent-cyan, #06b6d4);
+              border: 1px solid rgba(6, 182, 212, 0.2);
+              text-decoration: none;
+              transition: all 0.3s ease;
+            }
+
+            .hz-admin-link:hover {
+              background: rgba(6, 182, 212, 0.1);
+              border-color: rgba(6, 182, 212, 0.4);
+            }
+
+            /* Mobile Hamburger */
+            .hz-hamburger {
+              display: none;
+              flex-direction: column;
+              justify-content: center;
+              gap: 5px;
+              width: 36px;
+              height: 36px;
+              cursor: pointer;
+              border: none;
+              background: none;
+              padding: 6px;
+            }
+
+            .hz-hamburger span {
+              display: block;
+              height: 2px;
+              background: rgba(255, 255, 255, 0.7);
+              border-radius: 2px;
+              transition: all 0.35s ease;
+            }
+
+            .hz-hamburger.open span:nth-child(1) {
+              transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hz-hamburger.open span:nth-child(2) {
+              opacity: 0;
+            }
+
+            .hz-hamburger.open span:nth-child(3) {
+              transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            /* Mobile Menu */
+            .hz-mobile-overlay {
+              display: none;
+              position: fixed;
+              inset: 0;
+              background: rgba(0, 0, 0, 0.6);
+              z-index: 999;
+              opacity: 0;
+              transition: opacity 0.3s ease;
+            }
+
+            .hz-mobile-overlay.open {
+              opacity: 1;
+            }
+
+            .hz-mobile-menu {
+              display: none;
+              position: fixed;
+              top: 0;
+              right: 0;
+              width: 300px;
+              height: 100%;
+              background: rgba(3, 7, 18, 0.97);
+              backdrop-filter: blur(20px);
+              z-index: 1001;
+              padding: 80px 24px 40px;
+              transform: translateX(100%);
+              transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+              overflow-y: auto;
+              border-left: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            [dir="rtl"] .hz-mobile-menu {
+              right: auto;
+              left: 0;
+              transform: translateX(-100%);
+              border-left: none;
+              border-right: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            .hz-mobile-menu.open {
+              transform: translateX(0);
+            }
+
+            .hz-mobile-menu a {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 14px 16px;
+              color: rgba(255, 255, 255, 0.7);
+              text-decoration: none;
+              font-size: 0.95rem;
+              font-weight: 500;
+              border-radius: 10px;
+              transition: all 0.3s ease;
+              margin-bottom: 4px;
+            }
+
+            .hz-mobile-menu a:hover {
+              background: rgba(255, 255, 255, 0.05);
+              color: #fff;
+            }
+
+            .hz-mobile-menu a i {
+              width: 20px;
+              text-align: center;
+              opacity: 0.5;
+            }
+
+            .hz-mobile-sep {
+              height: 1px;
+              background: rgba(255, 255, 255, 0.05);
+              margin: 16px 0;
+            }
+
+            /* Scroll progress */
+            .scroll-progress-bar {
+              position: fixed;
+              top: 70px;
+              left: 0;
+              right: 0;
+              height: 2px;
+              background: transparent;
+              z-index: 999;
+            }
+
+            .scroll-progress-bar::after {
+              content: '';
+              display: block;
+              height: 100%;
+              width: var(--scroll-progress, 0%);
+              background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+              transition: width 0.1s linear;
+            }
+
+            /* Responsive */
+            @media (max-width: 900px) {
+              .hz-links {
+                display: none;
+              }
+
+              .hz-hamburger {
+                display: flex;
+              }
+
+              .hz-mobile-menu {
+                display: block;
+              }
+
+              .hz-mobile-overlay {
+                display: block;
+              }
+
+              .hz-navbar {
+                padding: 0 16px;
+              }
+
+              /* Hide some actions on mobile to avoid clutter */
+              .hz-auth-btn.outline {
+                display: none;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .hz-logo .logo-name {
+                display: none;
+              }
+
+              .hz-navbar {
+                height: 60px;
+              }
+
+              .scroll-progress-bar {
+                top: 60px;
+              }
+            }
+
+            /* Body offset for fixed navbar */
+            .main-content {
+              padding-top: 90px;
+            }
+
+            @media (max-width: 600px) {
+              .main-content {
+                padding-top: 75px;
+              }
+            }
+          </style>
+</head>
+
+<body>
+  <!-- Animated Glassmorphism Background -->
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <div class="scroll-progress-bar"></div>
+
+  <!-- ═══════ HORIZON NAVBAR ═══════ -->
+  <nav class="hz-navbar" id="hzNavbar">
+    <div class="hz-inner">
+      <!-- Logo -->
+      <div class="hz-logo">
+        <a href="/">
+          <img src="/images/logo.png" alt="Gaming Zone"
+            onerror="this.onerror=null; this.src='/images/logo.jpg'; this.onerror=function(){this.style.display='none';};">
+          <span class="logo-name">
+            جيمنج زون
+          </span>
+        </a>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="hz-links">
+        <li><a href="/"><i class="fas fa-home"></i>
+            الرئيسية
+          </a></li>
+        <li><a href="/products"><i class="fas fa-th-large"></i>
+            العروض
+          </a></li>
+        <li><a href="/support"><i class="fas fa-headset"></i>
+            الدعم
+          </a></li>
+        <li><a href="/faq"><i class="fas fa-circle-question"></i>
+            الأسئلة الشائعة
+          </a></li>
+        <li><a href="/about"><i class="fas fa-info-circle"></i>
+            من نحن
+          </a></li>
+        
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="hz-actions">
+        <!-- Premium Language Switcher -->
+        <div class="hz-lang-ultimate">
+          <a href="/lang/ar" class="lang-node active"
+            title="العربية">
+            <span class="lang-text">AR</span>
+          </a>
+          <div class="lang-divider"></div>
+          <a href="/lang/en" class="lang-node "
+            title="English">
+            <span class="lang-text">EN</span>
+          </a>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="hz-cart" title="السلة">
+          <i class="fas fa-bag-shopping"></i>
+          <span id="cart-badge" class="hz-cart-badge">0</span>
+        </a>
+
+        <!-- Admin Link -->
+        
+
+            <!-- Ultimate Auth -->
+            
+                <div class="hz-auth-group">
+                  <a href="/login" class="hz-btn-ultimate outline">
+                    <span class="btn-glow"></span>
+                    <span class="btn-text">
+                      دخول
+                    </span>
+                  </a>
+                  <a href="/register" class="hz-btn-ultimate solid">
+                    <span class="btn-glow"></span>
+                    <span class="btn-text">
+                      انضمام
+                    </span>
+                  </a>
+                </div>
+                
+
+                  <!-- Mobile Hamburger -->
+                  <button class="hz-hamburger" id="hzHamburger" aria-label="Menu" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="hz-mobile-overlay" id="hzOverlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- Mobile Menu -->
+  <div class="hz-mobile-menu" id="hzMobileMenu">
+    <a href="/"><i class="fas fa-home"></i>
+      الرئيسية
+    </a>
+    <a href="/products"><i class="fas fa-th-large"></i>
+      العروض
+    </a>
+    <a href="/support"><i class="fas fa-headset"></i>
+      الدعم
+    </a>
+    <a href="/faq"><i class="fas fa-circle-question"></i>
+      الأسئلة الشائعة
+    </a>
+    <a href="/about"><i class="fas fa-info-circle"></i>
+      من نحن
+    </a>
+    <div class="hz-mobile-sep"></div>
+    <a href="/cart"><i class="fas fa-bag-shopping"></i>
+      السلة
+    </a>
+    
+        <div class="hz-mobile-sep"></div>
+        
+            <a href="/login"><i class="fas fa-right-to-bracket"></i>
+              دخول
+            </a>
+            <a href="/register"><i class="fas fa-user-plus"></i>
+              تسجيل
+            </a>
+            
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="main-content">
+    <!-- Slideshow Section -->
+
+
+    <!-- Hero Section - PRO Aligned -->
+    <section class="hero-section text-center"
+      style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 85vh; padding-top: 100px;">
+
+      <!-- Ambient Background Elements -->
+      <div class="hero-noise-overlay"></div>
+      <div class="hero-mouse-glow" id="mouseGlow"></div>
+
+      <div class="container"
+        style="max-width: 1000px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+
+        <!-- Badge -->
+        <span class="status-badge info animate-slide-up"
+          style="margin-bottom: 24px; padding: 8px 16px; font-size: 0.9rem; letter-spacing: 1px;">
+          وصلنا حديثاً
+        </span>
+
+        <!-- Title -->
+        <h1 class="hero-title animate-slide-up stagger-1"
+          style="font-size: clamp(3rem, 5vw, 5rem); line-height: 1.1; margin-bottom: 24px; font-weight: 800; text-align: center;">
+          نعيد تعريف تجربة
+            <br>
+            <span class="text-prism"
+              style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+              الألعاب الرقمية
+            </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle animate-slide-up stagger-2"
+          style="font-size: 1.2rem; color: #94a3b8; max-width: 600px; margin-bottom: 40px; line-height: 1.6; text-align: center;">
+          احصل على أرقى الحسابات الرقمية، مفاتيح الألعاب الحصرية، واشتراكات النخبة بأسعار لا تقبل المنافسة.
+        </p>
+
+        <div class="crystal-core-container animate-slide-up stagger-3">
+
+          <!-- Segment 1: Orders -->
+          <div class="crystal-segment seg-cyan">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">500+</div>
+              <div class="crystal-label">
+                طلبات
+              </div>
+            </div>
+          </div>
+
+          <!-- Segment 2: Delivery -->
+          <div class="crystal-segment seg-purple">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">
+                سريع
+              </div>
+              <div class="crystal-label">
+                تسليم سريع
+              </div>
+            </div>
+          </div>
+
+          <!-- Segment 3: Support -->
+          <div class="crystal-segment seg-pink">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">24/7</div>
+              <div class="crystal-label">
+                دعم
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Buttons (Premium Redesign) -->
+        <div class="hero-actions-premium animate-slide-up stagger-4">
+          <a href="#hot-deals" class="btn-fire">
+            <i class="fas fa-fire"></i>
+            عروض نارية
+          </a>
+          <a href="/products" class="btn-outline-glow">
+            <i class="fas fa-compass"></i>
+            تصفح
+          </a>
+        </div>
+
+        <!-- GZ ANIMATED LOGO -->
+        <div class="hero-visual animate-fade-in gz-logo-container"
+          style="position: relative; z-index: 10; margin-top: 40px;">
+
+          <!-- Liquid Portal Aura (Phase 12) -->
+          <div class="hero-liquid-portal"></div>
+
+          <!-- Particle Lines -->
+          <div class="particle-lines">
+            <div class="particle-line pl-1"></div>
+            <div class="particle-line pl-2"></div>
+            <div class="particle-line pl-3"></div>
+            <div class="particle-line pl-4"></div>
+            <div class="particle-line pl-5"></div>
+            <div class="particle-line pl-6"></div>
+            <div class="particle-line pl-7"></div>
+            <div class="particle-line pl-8"></div>
+          </div>
+
+          <div class="hero-liquid-portal"></div>
+
+          <!-- Celestial Orbitals (Phase 15: Floating Ethereal Icons) -->
+          <div class="celestial-nodes">
+            <!-- Node 1: Gaming (Top Left) -->
+            <div class="celestial-node cn-1"
+              title="الألعاب">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v2H6v-2H4v-2h2V9h2v2h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 2: Accounts (Top Right) -->
+            <div class="celestial-node cn-2"
+              title="حسابات الأشباح">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C7.58 2 4 5.58 4 10v10c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-3h8v3c0 .55.45 1 1 1h2c.55 0 1-.45 1-1V10c0-4.42-3.58-8-8-8zm0 2c3.31 0 6 2.69 6 6h-2c0-2.21-1.79-4-4-4s-4 1.79-4 4H6c0-3.31 2.69-6 6-6zm-3 8c-.83 0-1.5-.67-1.5-1.5S8.17 9 9 9s1.5.67 1.5 1.5S9.83 12 9 12zm6 0c-.83 0-1.5-.67-1.5-1.5S14.17 9 15 9s1.5.67 1.5 1.5S15.83 12 15 12z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 3: Delivery (Bottom Left) -->
+            <div class="celestial-node cn-3"
+              title="تسليم سريع">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 4: Support (Bottom Right) -->
+            <div class="celestial-node cn-4"
+              title="دعم متواصل">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Animated SVG Text (Optimized) -->
+          <svg class="gz-animated-logo" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Stroke Gradient matches site theme (Cyan -> Purple) -->
+              <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" /> <!-- Cyan -->
+                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" /> <!-- Purple -->
+              </linearGradient>
+            </defs>
+
+            <!-- The Text Element (Centered) -->
+            <text x="50%" y="65%" text-anchor="middle" class="gz-text">GZ</text>
+
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Activity Feed (Social Proof) -->
+    <div class="activity-feed-container container">
+      <div class="activity-feed-card">
+        <div class="feed-header">
+          <i class="fas fa-satellite-dish pulse-icon"></i>
+          <span>
+            تحديثات التسليم المباشر
+          </span>
+        </div>
+        <div id="activityFeed" class="feed-items">
+          <div class="feed-item loading">
+            جاري الاتصال بالتحديثات...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .activity-feed-container {
+        margin: -80px auto 100px;
+        position: relative;
+        z-index: 10;
+        max-width: 600px;
+      }
+
+      .activity-feed-card {
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 12px 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .feed-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-right: 15px;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+      }
+
+      .feed-header span {
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #06b6d4;
+      }
+
+      .pulse-icon {
+        color: #ef4444;
+        font-size: 0.8rem;
+        animation: pulse-red 2s infinite;
+      }
+
+      @keyframes pulse-red {
+        0% {
+          transform: scale(0.95);
+          opacity: 0.7;
+        }
+
+        50% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+
+        100% {
+          transform: scale(0.95);
+          opacity: 0.7;
+        }
+      }
+
+      .feed-items {
+        flex: 1;
+        height: 24px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .feed-item {
+        height: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: #cbd5e1;
+        animation: slide-up-feed 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .feed-item .user-name {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .feed-item .product-name {
+        color: #3b82f6;
+        font-weight: 600;
+      }
+
+      .feed-item .time-ago {
+        font-size: 0.65rem;
+        opacity: 0.5;
+        margin-left: auto;
+      }
+
+      @keyframes slide-up-feed {
+        from {
+          transform: translateY(15px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <!-- CATEGORY NEXUS -->
+    <div class="category-section" style="position: relative; z-index: 10; margin-top: 40px; width: 100%;">
+      <div class="category-grid stagger-container"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto;">
+        <a href="/products?category=steam" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #1b2838;"><i class="fab fa-steam"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            ستيم
+          </span>
+        </a>
+        <a href="/products?category=playstation" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #003791;"><i class="fab fa-playstation"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            بلايستيشن
+          </span>
+        </a>
+        <a href="/products?category=xbox" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #107c10;"><i class="fab fa-xbox"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            إكس بوكس
+          </span>
+        </a>
+        <a href="/products?category=fl" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #06b6d4;"><i class="fas fa-gamepad"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            ألعاب
+          </span>
+        </a>
+      </div>
+    </div>
+    </section>
+
+    <!-- NEW: Newsletter Nexus (Insert before divider) -->
+    <section class="section newsletter-nexus reveal-on-scroll">
+      <div class="container center-text">
+        <div class="newsletter-box glass-panel">
+          <div class="newsletter-glow"></div>
+          <h2 class="text-prism">
+            انضم إلى النيكسس
+          </h2>
+          <p>
+            احصل على هدايا حصرية وأكواد سرية.
+          </p>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <div class="input-group-cyber">
+              <input type="email"
+                placeholder="أدخل بريدك الإلكتروني"
+                required>
+              <button type="submit" class="btn-crystal primary">
+                اشتراك
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-neon"></div>
+
+    <!-- Hot Deals Section -->
+    
+      <section id="hot-deals" class="section">
+        <div class="container">
+          <div class="section-header center-text" style="text-align: center; margin-bottom: 40px;">
+            <h2 class="text-prism"
+              style="font-size: 2.5rem; display: flex; align-items: center; justify-content: center; gap: 15px;">
+              <i class="fas fa-bolt text-secondary"></i>
+              عروض نارية
+            </h2>
+            <p style="color: #64748b; font-size: 1.1rem; letter-spacing: 1px;">
+              وصول حصري للنخبة
+            </p>
+          </div>
+
+          <div class="products-grid stagger-container">
+            
+              <a href="/product/13" class="product-card reveal-on-scroll"
+    style="animation-delay: 0s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-microchip"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-playstation"></i>
+                                                PS
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                sadsad
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                service
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                0.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+              <a href="/product/12" class="product-card reveal-on-scroll"
+    style="animation-delay: 0.08s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-microchip"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-desktop"></i>
+                                                Playstation
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                Test ver
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                service
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                1.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+              <a href="/product/11" class="product-card reveal-on-scroll"
+    style="animation-delay: 0.16s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-microchip"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-desktop"></i>
+                                                
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                Test
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                0.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+              <a href="/product/10" class="product-card reveal-on-scroll"
+    style="animation-delay: 0.24s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-microchip"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-desktop"></i>
+                                                
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                sada
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                0.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+              <a href="/product/9" class="product-card reveal-on-scroll"
+    style="animation-delay: 0.32s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-microchip"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-desktop"></i>
+                                                
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                asdjaa
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                0.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+              <a href="/product/8" class="product-card reveal-on-scroll"
+    style="animation-delay: 0.4s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        
+                
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            
+                                <img src="/uploads/1765789975322-315828367.jpg"
+                                    alt="فيفا 26" loading="lazy"
+                                    onerror="this.src='/images/placeholder.png'">
+                                
+
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-desktop"></i>
+                                                
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                فيفا 26
+                            </h3>
+
+                            
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                            <i class="fas fa-star empty"></i>
+                                            
+                                    </div>
+                                    <span class="rating-count">(0)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                الوصول:
+                                            </span>
+                                            <span
+                                                class="account-type-val type-secondary">
+                                                
+                                            </span>
+                                        </div>
+                                        
+                                            <span class="current-price ">
+                                                0.00 <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    
+                                            <span class="btn-cyber-action btn-login-required"
+                                                onclick="event.preventDefault(); window.location.href='/login'">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                دخول
+                                            </span>
+                                            
+                                </div>
+                        </div>
+    </div>
+</a>
+
+                
+          </div>
+        </div>
+      </section>
+      
+
+        <div class="divider-neon"></div>
+
+        <!-- Best Sellers Section -->
+        
+
+            <!-- Holographic Features -->
+            <section class="section">
+              <div class="container">
+                <div class="holo-feature-grid stagger-container">
+                  <!-- Feature 1: Instant Delivery -->
+                  <div class="feature-card-glass"
+                    style="--accent-color: var(--accent-cyan); --accent-rgb: 6, 182, 212;">
+                    <div class="living-shape-container shape-pulse">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <path class="path" d="M2,16 L8,16 L12,4 L20,28 L24,16 L30,16" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      تسليم فوري
+                    </h4>
+                    <p class="feature-desc">
+                      نظام آلي يسلم مفاتيحك خلال ثوانٍ.
+                    </p>
+                  </div>
+
+                  <!-- Feature 2: Secure Payment -->
+                  <div class="feature-card-glass"
+                    style="--accent-color: var(--accent-purple); --accent-rgb: 139, 92, 246;">
+                    <div class="living-shape-container shape-shield">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <path class="shield-body" d="M16,4 L26,8 V16 C26,22 22,26 16,28 C10,26 6,22 6,16 V8 L16,4 Z" />
+                        <circle class="lock" cx="16" cy="16" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      دفع آمن
+                    </h4>
+                    <p class="feature-desc">
+                      معاملات مشفرة لضمان أمانك الكامل.
+                    </p>
+                  </div>
+
+                  <!-- Feature 3: 24/7 Support -->
+                  <div class="feature-card-glass"
+                    style="--accent-color: var(--accent-pink); --accent-rgb: 236, 72, 153;">
+                    <div class="living-shape-container shape-user">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <circle class="head" cx="16" cy="10" r="5" />
+                        <path d="M6,26 C6,20 10,16 16,16 C22,16 26,20 26,26" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      دعم متواصل
+                    </h4>
+                    <p class="feature-desc">
+                      طاقمنا متاح دائماً لمساعدتك.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Custom Scripts for Home -->
+            <script>
+              // Slideshow Script
+              let currentSlide = 0;
+              const slides = document.querySelectorAll('.slide');
+              const dots = document.querySelectorAll('.dot');
+
+              function showSlide(n) {
+                if (!slides.length) return;
+
+                slides[currentSlide].classList.remove('active');
+                if (dots.length) dots[currentSlide].classList.remove('active');
+
+                currentSlide = (n + slides.length) % slides.length;
+
+                slides[currentSlide].classList.add('active');
+                if (dots.length) dots[currentSlide].classList.add('active');
+              }
+
+              function changeSlide(n) {
+                showSlide(currentSlide + n);
+              }
+
+              function goToSlide(n) {
+                showSlide(n);
+              }
+
+              // Auto advance
+              setInterval(() => {
+                changeSlide(1);
+              }, 5000);
+
+              // Stats Counters (Neural Flux-Web)
+              const observerOptions = { threshold: 0.5 };
+              const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('stat-orders'), 0, 5000, 2500, '+');
+                    statsObserver.unobserve(entry.target);
+                  }
+                });
+              }, observerOptions);
+
+              const statsSection = document.querySelector('.hero-stats-premium');
+              if (statsSection) statsObserver.observe(statsSection);
+
+              function animateCounter(el, start, end, duration, suffix = '') {
+                if (!el) return;
+                let startTime = null;
+                const step = (timestamp) => {
+                  if (!startTime) startTime = timestamp;
+                  const progress = Math.min((timestamp - startTime) / duration, 1);
+                  const easeOut = 1 - Math.pow(1 - progress, 3);
+                  el.innerText = Math.floor(easeOut * (end - start) + start) + suffix;
+                  if (progress < 1) window.requestAnimationFrame(step);
+                };
+                window.requestAnimationFrame(step);
+              }
+
+              // Prism Apex: Subtle Proximity Interaction
+              const tiles = document.querySelectorAll('.prism-tile');
+
+              document.addEventListener('mousemove', (e) => {
+                tiles.forEach(tile => {
+                  const rect = tile.getBoundingClientRect();
+                  const mX = rect.left + rect.width / 2;
+                  const mY = rect.top + rect.height / 2;
+
+                  const distX = e.clientX - mX;
+                  const distY = e.clientY - mY;
+                  const distance = Math.sqrt(distX ** 2 + distY ** 2);
+
+                  if (distance < 500) {
+                    const moveX = (distX / 500) * 10;
+                    const moveY = (distY / 500) * 5;
+                    tile.style.transform = `translateX(${-moveX}px) translateY(${-moveY}px)`;
+                  } else {
+                    tile.style.transform = '';
+                  }
+                });
+              });
+
+              const statsContainer = document.querySelector('.hero-stats-premium');
+              if (statsContainer) {
+                statsContainer.addEventListener('mouseleave', () => {
+                  tiles.forEach(t => t.style.transform = '');
+                });
+              }
+
+              // Global Mouse Glow Overlay
+              const mouseGlow = document.getElementById('mouseGlow');
+              document.addEventListener('mousemove', (e) => {
+                if (mouseGlow) {
+                  const x = e.clientX;
+                  const y = e.clientY;
+                  mouseGlow.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(6, 182, 212, 0.08), transparent 40%)`;
+                }
+              });
+
+              // Live Activity Feed Simulation
+              const activities = [
+                { user: 'Omar***', product: 'PS Plus Deluxe', time: '2m ago' },
+                { user: 'Zaid***', product: 'Game Pass Ult', time: '5m ago' },
+                { user: 'Sara***', product: 'Steam $50', time: '8m ago' },
+                { user: 'Abd***', product: 'Netflix Premium', time: '12m ago' },
+                { user: 'Hant***', product: 'FC 24 Points', time: '15m ago' },
+                { user: 'Mous***', product: 'Spotify 1 Year', time: '20m ago' }
+              ];
+
+              let currentActivity = 0;
+              const feedContainer = document.getElementById('activityFeed');
+
+              function updateFeed() {
+                if (!feedContainer) return;
+                const item = activities[currentActivity];
+                const isEn = 'false' === 'true';
+
+                const text = isEn
+                  ? `<span><span class="user-name">${item.user}</span> received <span class="product-name">${item.product}</span></span>`
+                  : `<span>استلم <span class="user-name">${item.user}</span> منتج <span class="product-name">${item.product}</span></span>`;
+
+                const html = `
+                  <div class="feed-item">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                    ${text}
+                    <span class="time-ago">${item.time}</span>
+                  </div>
+                `;
+                feedContainer.innerHTML = html;
+                currentActivity = (currentActivity + 1) % activities.length;
+              }
+
+              if (feedContainer) {
+                setTimeout(updateFeed, 1000);
+                setInterval(updateFeed, 4000);
+              }
+            </script>
+
+  </main>
+
+  <footer class="nexus-footer"
+    style="position: relative; overflow: hidden; margin-top: 80px; padding-top: 60px; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container">
+      <div class="footer-grid"
+        style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+
+        <!-- Column 1: Brand -->
+        <div class="footer-col brand-col">
+          <a href="/" class="footer-logo"
+            style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; text-decoration: none;">
+            <img src="/images/logo.png" alt="Gaming Zone" class="logo-img" style="height: 40px; width: auto;"
+              onerror="this.style.display='none'">
+            <span class="logo-text-bold"
+              style="font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; letter-spacing: 1px; color: white;">
+              جيمنج زون
+            </span>
+          </a>
+          <p
+            style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 25px; opacity: 0.8; max-width: 300px;">
+            وجهتك الأولى نحو البعد الرقمي. مفاتيح رسمية، تسليم فوري، وعضوية النخبة.
+          </p>
+          <div class="social-icons" style="display: flex; gap: 15px;">
+            <a href="https://www.instagram.com/GamingZoneJo/" target="_blank" class="social-btn"><i
+                class="fab fa-instagram"></i></a>
+            <a href="mailto:support@gamingzone.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div class="footer-col" style="animation-delay: 0.1s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            اكتشف
+          </h4>
+          <ul class="footer-links">
+            <li><a href="/products">
+                مكتبة الألعاب
+              </a></li>
+            <li><a href="/#hot-deals">
+                عروض نارية
+              </a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Support -->
+        <div class="footer-col" style="animation-delay: 0.2s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            مركز الدعم
+          </h4>
+          <ul class="footer-links">
+            <li><a href="/support">
+                مركز المساعدة
+              </a></li>
+            <li><a href="/faq">
+                الأسئلة الشائعة
+              </a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Account/Legal -->
+        <div class="footer-col" style="animation-delay: 0.3s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            الحساب
+          </h4>
+          <ul class="footer-links">
+            
+                <li><a href="/login">
+                    تسجيل الدخول
+                  </a></li>
+                <li><a href="/register">
+                    إنشاء حساب
+                  </a></li>
+                
+                  <li style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                    <a href="/policy/terms">
+                      الشروط
+                    </a>
+                  </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="footer-bottom"
+        style="border-top: 1px solid rgba(255,255,255,0.05); padding: 30px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+          &copy; 2026 Gaming Zone. جميع الحقوق محفوظة.
+        </p>
+        <div class="footer-trust" style="display: flex; gap: 20px; align-items: center;">
+          <div class="secure-badge"
+            style="display: flex; align-items: center; gap: 8px; color: var(--color-secondary); opacity: 0.8; font-size: 0.9rem;">
+            <i class="fas fa-shield-alt"></i>
+            دفع آمن ومحمي
+          </div>
+          <div class="payment-icons" style="display: flex; gap: 10px; opacity: 0.5;">
+            <i class="fab fa-cc-visa fa-lg"></i>
+            <i class="fab fa-cc-mastercard fa-lg"></i>
+            <i class="fab fa-cc-paypal fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="/app.js"></script>
+  <script src="/cart.js"></script>
+
+  <!-- Flash Notifications -->
+  <script>
+    (function () {
+      try {
+        const flashData = null;
+        if (flashData && typeof showToast === 'function') {
+          if (flashData.success) showToast(flashData.success, 'success');
+          if (flashData.error) showToast(flashData.error, 'error');
+          if (flashData.info) showToast(flashData.info, 'info');
+        }
+      } catch (e) {
+        console.error('Flash notification error:', e);
+      }
+    })();
+  </script>
+
+  <!-- Navbar scroll effect + mobile menu -->
+  <script>
+    // Scroll effect
+    const navbar = document.getElementById('hzNavbar');
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    if (navbar && progressBar) {
+      window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+        const scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        progressBar.style.setProperty('--scroll-progress', Math.min(scrollPct, 100) + '%');
+      });
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('hzMobileMenu');
+      const overlay = document.getElementById('hzOverlay');
+      const hamburger = document.getElementById('hzHamburger');
+      if (!menu) return;
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('open');
+      if (overlay) overlay.classList.toggle('open');
+      if (hamburger) hamburger.classList.toggle('open');
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+  </script>
+
+  <!-- Global Utility Scripts -->
+  <script>
+    function togglePass(id) {
+      const p = document.getElementById(id);
+      if (!p) return;
+      const icon = event.currentTarget;
+      if (p.type === 'password') {
+        p.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+        icon.style.color = 'var(--accent-cyan)';
+        icon.style.opacity = '1';
+      } else {
+        p.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+        icon.style.color = '#fff';
+        icon.style.opacity = '0.5';
+      }
+    }
+  </script>
+
+  <!-- Reveal on Scroll Observer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            // Once revealed, we can stop observing it
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+
+</html>
+

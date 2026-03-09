@@ -1,0 +1,1138 @@
+<!-- Toast Notification System -->
+<style>
+  .gz-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .gz-toast {
+    pointer-events: auto;
+    min-width: 320px;
+    max-width: 480px;
+    padding: 16px 20px 16px 16px;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    transform: translateX(120%);
+    animation: gzToastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gz-toast.gz-toast-out {
+    animation: gzToastOut 0.3s ease-in forwards;
+  }
+
+  .gz-toast-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .gz-toast-body {
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .gz-toast-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .gz-toast-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .gz-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 0 0 12px 12px;
+    animation: gzToastProgress linear forwards;
+  }
+
+  /* Success */
+  .gz-toast-success {
+    border-color: rgba(16, 185, 129, 0.25);
+  }
+
+  .gz-toast-success .gz-toast-icon {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+  }
+
+  .gz-toast-success .gz-toast-progress {
+    background: #10b981;
+  }
+
+  /* Error */
+  .gz-toast-error {
+    border-color: rgba(239, 68, 68, 0.25);
+  }
+
+  .gz-toast-error .gz-toast-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
+
+  .gz-toast-error .gz-toast-progress {
+    background: #ef4444;
+  }
+
+  /* Warning */
+  .gz-toast-warning {
+    border-color: rgba(245, 158, 11, 0.25);
+  }
+
+  .gz-toast-warning .gz-toast-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+  }
+
+  .gz-toast-warning .gz-toast-progress {
+    background: #f59e0b;
+  }
+
+  /* Info */
+  .gz-toast-info {
+    border-color: rgba(6, 182, 212, 0.25);
+  }
+
+  .gz-toast-info .gz-toast-icon {
+    background: rgba(6, 182, 212, 0.15);
+    color: #06b6d4;
+  }
+
+  .gz-toast-info .gz-toast-progress {
+    background: #06b6d4;
+  }
+
+  @keyframes gzToastIn {
+    from {
+      transform: translateX(120%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes gzToastOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateX(120%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes gzToastProgress {
+    from {
+      width: 100%;
+    }
+
+    to {
+      width: 0%;
+    }
+  }
+</style>
+<div class="gz-toast-container" id="gzToastContainer"></div>
+<script>
+  // Toast notification system
+  function showToast(message, type, duration) {
+    type = type || 'info';
+    duration = duration || 4000;
+    var container = document.getElementById('gzToastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'gz-toast-container';
+      container.id = 'gzToastContainer';
+      document.body.appendChild(container);
+    }
+    var icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+    var toast = document.createElement('div');
+    toast.className = 'gz-toast gz-toast-' + type;
+    toast.innerHTML =
+      '<div class="gz-toast-icon">' + (icons[type] || 'ℹ') + '</div>' +
+      '<div class="gz-toast-body">' + message + '</div>' +
+      '<button class="gz-toast-close" onclick="this.parentElement.classList.add(\'gz-toast-out\');setTimeout(function(){toast.remove()},300)">&times;</button>' +
+      '<div class="gz-toast-progress" style="animation-duration:' + duration + 'ms"></div>';
+    container.appendChild(toast);
+    var closeBtn = toast.querySelector('.gz-toast-close');
+    closeBtn.onclick = function () {
+      toast.classList.add('gz-toast-out');
+      setTimeout(function () { if (toast.parentNode) toast.remove(); }, 300);
+    };
+    setTimeout(function () {
+      if (toast.parentNode) {
+        toast.classList.add('gz-toast-out');
+        setTimeout(function () { if (toast.parentNode) toast.remove(); }, 300);
+      }
+    }, duration);
+  }
+</script>
+<script>
+  function showStatusMessageInput(orderId, newStatus) {
+    const currentStatus = document.querySelector(`select[data-order-id="${orderId}"]`).value;
+    if (currentStatus === newStatus) {
+      return; // Status didn't change
+    }
+    const messageDiv = document.getElementById(`status-message-${orderId}`);
+    if (messageDiv) {
+      messageDiv.style.display = 'block';
+      // Store the new status in a data attribute
+      messageDiv.setAttribute('data-new-status', newStatus);
+    }
+  }
+
+  function hideStatusMessageInput(orderId) {
+    const messageDiv = document.getElementById(`status-message-${orderId}`);
+    if (messageDiv) {
+      messageDiv.style.display = 'none';
+      // Reset select to current status
+      const select = document.querySelector(`select[data-order-id="${orderId}"]`);
+      const currentStatus = select.getAttribute('data-current-status') || select.value;
+      select.value = currentStatus;
+    }
+  }
+
+  function updateOrderStatus(orderId) {
+    const messageDiv = document.getElementById(`status-message-${orderId}`);
+    const newStatus = messageDiv ? messageDiv.getAttribute('data-new-status') : null;
+    const statusMessage = messageDiv ? document.getElementById(`status-message-text-${orderId}`).value.trim() : null;
+
+    if (!newStatus) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Please select a status" : "يرجى اختيار حالة" %>', 'warning');
+      return;
+    }
+
+    fetch(`/admin/orders/${orderId}/status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status: newStatus, status_message: statusMessage || null })
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update status" : "فشل تحديث الحالة" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function updatePaymentStatus(orderId, payment_status) {
+    fetch(`/admin/orders/${orderId}/payment-status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ payment_status })
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update payment status" : "فشل تحديث حالة الدفع" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function deliverOrder(orderId) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Mark this order as Delivered and send email to customer?" : "هل تريد تسليم هذا الطلب وإرسال بريد إلكتروني للعميل؟" %>')) {
+      return;
+    }
+
+    fetch(`/admin/orders/${orderId}/deliver`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          const isEn = '<%= typeof lang !== "undefined" && lang === "en" ? "true" : "false" %>' === 'true';
+          const message = data.emailSent
+            ? (isEn ? 'Order delivered and email sent!' : 'تم التسليم وإرسال البريد!')
+            : (isEn ? 'Order delivered (email failed)' : 'تم التسليم (فشل إرسال البريد)');
+          showToast(message, 'info');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to deliver order" : "فشل تسليم الطلب" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function deleteOrder(orderId) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this order? This action cannot be undone." : "هل أنت متأكد من حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء." %>')) {
+      return;
+    }
+
+    fetch(`/admin/orders/${orderId}/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Order deleted successfully" : "تم حذف الطلب بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete order" : "فشل حذف الطلب" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function showAccountDetailsModal(orderId, productName, orderNumber) {
+    document.getElementById('modal-order-id').value = orderId;
+    document.getElementById('modal-order-number').value = orderNumber;
+    document.getElementById('modal-product-name').value = productName;
+    document.getElementById('account-email').value = '';
+    document.getElementById('account-password').value = '';
+    document.getElementById('account-notes').value = '';
+    // Reset security notice fields to defaults
+    var secNotice = document.getElementById('security-notice-enabled');
+    if (secNotice) secNotice.checked = true;
+    var secCustom = document.getElementById('security-notice-custom');
+    if (secCustom) secCustom.value = '';
+    document.getElementById('accountDetailsModal').style.display = 'flex';
+  }
+
+  // Move the modal to body to escape overflow:hidden containers
+  document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('accountDetailsModal');
+    if (modal && modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+  });
+
+  function closeAccountDetailsModal() {
+    document.getElementById('accountDetailsModal').style.display = 'none';
+  }
+
+  function sendAccountDetails(event) {
+    event.preventDefault();
+    var orderId = document.getElementById('modal-order-id').value;
+    var email = document.getElementById('account-email').value;
+    var password = document.getElementById('account-password').value;
+    var notes = document.getElementById('account-notes').value;
+    var secNotice = document.getElementById('security-notice-enabled');
+    var securityNoticeEnabled = secNotice ? secNotice.checked : true;
+    var secCustom = document.getElementById('security-notice-custom');
+    var securityNoticeCustom = secCustom ? secCustom.value.trim() : '';
+
+    if (!email || !password) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Please fill in email and password" : "يرجى ملء البريد الإلكتروني وكلمة المرور" %>', 'warning');
+      return;
+    }
+
+    fetch('/admin/orders/' + orderId + '/send-account-details', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password,
+        notes: notes || '',
+        security_notice_enabled: securityNoticeEnabled ? 1 : 0,
+        security_notice_custom: securityNoticeCustom || null
+      })
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        if (data.success) {
+          var isEn = '<%= typeof lang !== "undefined" && lang === "en" ? "true" : "false" %>' === 'true';
+          var message = data.emailSent
+            ? (isEn ? 'Account details sent successfully!' : 'تم إرسال تفاصيل الحساب بنجاح!')
+            : (isEn ? 'Account details saved but email failed to send' : 'تم حفظ التفاصيل ولكن فشل إرسال البريد');
+          showToast(message, 'info');
+          closeAccountDetailsModal();
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to send account details" : "فشل إرسال تفاصيل الحساب" %>', 'error');
+        }
+      })
+      .catch(function (error) {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  // Close modal when clicking outside
+  document.addEventListener('click', function (event) {
+    var modal = document.getElementById('accountDetailsModal');
+    if (modal && event.target === modal) {
+      closeAccountDetailsModal();
+    }
+  });
+
+  function deleteProduct(productId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this product?" : "هل أنت متأكد من حذف هذا المنتج؟" %>')) {
+      fetch(`/admin/products/${productId}/delete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete product" : "فشل حذف المنتج" %>', 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    }
+  }
+
+  function deleteDiscount(discountId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this discount?" : "هل أنت متأكد من حذف هذا الخصم؟" %>')) {
+      fetch(`/admin/discounts/${discountId}/delete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete discount" : "فشل حذف الخصم" %>', 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    }
+  }
+
+  function updateTicketStatus(ticketId, status) {
+    fetch(`/admin/tickets/${ticketId}/status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status })
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update status" : "فشل تحديث الحالة" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function updateEmailRequestStatus(requestId, form) {
+    const formData = new FormData(form);
+    const status = formData.get('status');
+    const admin_notes = formData.get('admin_notes');
+
+    fetch(`/admin/email-requests/${requestId}/status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status, admin_notes })
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Status updated successfully" : "تم تحديث الحالة بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update status" : "فشل تحديث الحالة" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function toggleAdminStatus(adminId) {
+    fetch(`/admin/admin-users/${adminId}/toggle`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update status" : "فشل تحديث الحالة" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function banUser(userId) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to ban this user?" : "هل أنت متأكد من حظر هذا المستخدم؟" %>')) {
+      return;
+    }
+
+    fetch(`/admin/users/${userId}/ban`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "User banned successfully" : "تم حظر المستخدم بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to ban user" : "فشل حظر المستخدم" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function unbanUser(userId) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to unban this user?" : "هل أنت متأكد من إلغاء حظر هذا المستخدم؟" %>')) {
+      return;
+    }
+
+    fetch(`/admin/users/${userId}/unban`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "User unbanned successfully" : "تم إلغاء حظر المستخدم بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to unban user" : "فشل إلغاء حظر المستخدم" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function toggleUserStatus(userId) {
+    // Combined toggle function for users
+    fetch(`/admin/users/${userId}/toggle-status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) location.reload();
+        else showToast(data.error || 'Failed to update user status', 'error');
+      });
+  }
+
+  function deleteUser(userId, userName) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this user? This action cannot be undone." : "هل أنت متأكد من حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء." %>')) {
+      return;
+    }
+
+    fetch(`/admin/users/${userId}/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "User deleted successfully" : "تم حذف المستخدم بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete user" : "فشل حذف المستخدم" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function resetUserPassword(userId, userEmail) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Reset password for " : "إعادة تعيين كلمة المرور لـ " %>' + userEmail + '?')) {
+      return;
+    }
+
+    fetch(`/admin/users/${userId}/reset-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Password reset! New password: " : "تم إعادة تعيين كلمة المرور! كلمة المرور الجديدة: " %>' + data.tempPassword, 'success');
+        } else {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to reset password" : "فشل إعادة تعيين كلمة المرور" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function deleteAdmin(adminId, adminUsername) {
+    if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this admin? This action cannot be undone." : "هل أنت متأكد من حذف هذا المدير؟ لا يمكن التراجع عن هذا الإجراء." %>')) {
+      return;
+    }
+
+    fetch(`/admin/admins/${adminId}/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Admin deleted successfully" : "تم حذف المدير بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast(data.error || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete admin" : "فشل حذف المدير" %>', 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function deleteFAQ(faqId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Delete this FAQ?" : "حذف هذا السؤال؟" %>')) {
+      fetch(`/admin/faqs/${faqId}/delete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete FAQ" : "فشل حذف السؤال" %>', 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    }
+  }
+
+  function changeAdminUsername(adminId, currentUsername) {
+    const newUsername = prompt('<%= typeof lang !== "undefined" && lang === "en" ? "Enter new username:" : "أدخل اسم المستخدم الجديد:" %>', currentUsername);
+    if (!newUsername || newUsername.trim() === '') {
+      return;
+    }
+
+    if (newUsername.trim() === currentUsername) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Username is the same" : "اسم المستخدم هو نفسه" %>', 'warning');
+      return;
+    }
+
+    fetch(`/admin/admin-users/${adminId}/change-username`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: newUsername.trim() })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Username changed successfully" : "تم تغيير اسم المستخدم بنجاح" %>', 'success');
+          location.reload();
+        } else {
+          showToast(data.message || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to change username" : "فشل تغيير اسم المستخدم" %>', 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error:', err);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function changeAdminPassword(adminId) {
+    const isSelf = <%= typeof admin_id !== 'undefined' ? admin_id : 'null' %> === adminId;
+    const currentPassword = prompt('<%= typeof lang !== "undefined" && lang === "en" ? "Enter current password:" : "أدخل كلمة المرور الحالية:" %>');
+    if (!currentPassword) {
+      return;
+    }
+
+    const newPassword = prompt('<%= typeof lang !== "undefined" && lang === "en" ? "Enter new password(min 8 characters):" : "أدخل كلمة المرور الجديدة(8 أحرف على الأقل):" %>');
+    if (!newPassword || newPassword.length < 8) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Password must be at least 8 characters" : "كلمة المرور يجب أن تكون 8 أحرف على الأقل" %>', 'warning');
+      return;
+    }
+
+    const confirmPassword = prompt('<%= typeof lang !== "undefined" && lang === "en" ? "Confirm new password:" : "تأكيد كلمة المرور الجديدة:" %>');
+    if (newPassword !== confirmPassword) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Passwords do not match" : "كلمات المرور غير متطابقة" %>', 'warning');
+      return;
+    }
+
+    fetch(`/admin/admin-users/${adminId}/change-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        currentPassword: currentPassword,
+        newPassword: newPassword
+      })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Password changed successfully" : "تم تغيير كلمة المرور بنجاح" %>', 'success');
+          if (isSelf) {
+            // If changing own password, redirect to login
+            setTimeout(() => {
+              window.location.href = '/admin/logout';
+            }, 1500);
+          } else {
+            location.reload();
+          }
+        } else {
+          showToast(data.message || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to change password" : "فشل تغيير كلمة المرور" %>', 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error:', err);
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+      });
+  }
+
+  function resetAdminPassword(adminId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Generate a new temporary password for this admin?" : "إنشاء كلمة مرور مؤقتة جديدة لهذا المدير؟" %>')) {
+      fetch(`/admin/admin-users/${adminId}/reset-password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            // Show password in a modal with copy button
+            const modal = document.createElement('div');
+            modal.className = 'password-modal';
+            modal.innerHTML = `
+          <div class="password-modal-content">
+            <h3><%= typeof lang !== "undefined" && lang === "en" ? "New Password Generated" : "تم إنشاء كلمة مرور جديدة" %></h3>
+            <p><%= typeof lang !== "undefined" && lang === "en" ? "Copy this password now. It will not be shown again:" : "انسخ كلمة المرور الآن. لن تظهر مرة أخرى:" %></p>
+            <div class="password-display">
+              <input type="text" id="tempPassword" value="\${data.tempPassword}" readonly>
+              <button onclick="copyPassword()" class="btn-copy"><%= typeof lang !== "undefined" && lang === "en" ? "Copy" : "نسخ" %></button>
+            </div>
+            <button onclick="this.closest('.password-modal').remove()" class="btn-close"><%= typeof lang !== "undefined" && lang === "en" ? "Close" : "إغلاق" %></button>
+          </div>
+        `;
+            document.body.appendChild(modal);
+
+            // Auto-copy to clipboard
+            setTimeout(() => {
+              const input = document.getElementById('tempPassword');
+              input.select();
+              document.execCommand('copy');
+            }, 100);
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to reset password" : "فشل إعادة تعيين كلمة المرور" %>', 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    }
+  }
+
+  function deleteSlide(slideId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this slide?" : "هل أنت متأكد من حذف هذه الشريحة؟" %>')) {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = `/admin/slideshow/${slideId}/delete`;
+      document.body.appendChild(form);
+      form.submit();
+    }
+  }
+
+  function deletePolicy(policyId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this policy?" : "هل أنت متأكد من حذف هذه السياسة؟" %>')) {
+      fetch(`/admin/policies/${policyId}/delete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete policy" : "فشل حذف السياسة" %>', 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    }
+  }
+
+  function deletePaymentMethod(methodId) {
+    if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this payment method?" : "هل أنت متأكد من حذف طريقة الدفع هذه؟" %>')) {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = `/admin/payment-methods/${methodId}/delete`;
+      document.body.appendChild(form);
+      form.submit();
+    }
+  }
+
+  function copyPassword() {
+    const input = document.getElementById('tempPassword');
+    input.select();
+    document.execCommand('copy');
+    const btn = event.target;
+    const originalText = btn.textContent;
+    btn.textContent = '<%= typeof lang !== "undefined" && lang === "en" ? "Copied!" : "تم النسخ!" %>';
+    setTimeout(() => {
+      btn.textContent = originalText;
+    }, 2000);
+  }
+
+  function adjustWallet(userId, userName) {
+    // Fetch current balance first or pass it from row
+    // For simplicity, let's assume we can get it or just show modal
+    showWalletModal(userId, userName, '0.00'); // Initial balance will be updated via fetch if needed or passed
+  }
+
+<% if (typeof view !== 'undefined' && view === 'promo-codes') { %>
+    function togglePromoFields() {
+      const type = document.getElementById('promo_type').value;
+      const walletRow = document.getElementById('wallet-amount-row');
+      const productRow = document.getElementById('product-row');
+      const amountInput = document.getElementById('promo_amount');
+      const productSelect = document.getElementById('promo_product');
+
+      if (type === 'WALLET_CREDIT') {
+        walletRow.style.display = 'flex';
+        productRow.style.display = 'none';
+        amountInput.required = true;
+        productSelect.required = false;
+      } else if (type === 'FREE_PRODUCT') {
+        walletRow.style.display = 'none';
+        productRow.style.display = 'flex';
+        amountInput.required = false;
+        productSelect.required = true;
+      }
+    }
+
+    document.getElementById('promo-create-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const code = document.getElementById('promo_code').value.trim();
+      const type = document.getElementById('promo_type').value;
+      const amountJD = document.getElementById('promo_amount').value;
+      const productId = document.getElementById('promo_product').value;
+      const maxUses = document.getElementById('promo_max_uses').value;
+      const expiresAt = document.getElementById('promo_expires').value;
+      const isActive = document.getElementById('promo_active').checked;
+
+      // Validation
+      if (!code) {
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Code is required" : "الكود مطلوب" %>', 'error');
+        return;
+      }
+
+      if (type === 'WALLET_CREDIT' && (!amountJD || parseFloat(amountJD) <= 0)) {
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Amount is required" : "المبلغ مطلوب" %>', 'error');
+        return;
+      }
+
+      if (type === 'FREE_PRODUCT' && (!productId || !parseInt(productId))) {
+        showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Product is required" : "المنتج مطلوب" %>', 'error');
+        return;
+      }
+
+      const data = {
+        code: code.toUpperCase(),
+        type: type,
+        amountJD: type === 'WALLET_CREDIT' ? parseFloat(amountJD) : null,
+        productId: type === 'FREE_PRODUCT' ? parseInt(productId) : null,
+        maxUses: maxUses ? parseInt(maxUses) : 0,
+        expiresAt: expiresAt || null,
+        isActive: isActive
+      };
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<%= typeof lang !== "undefined" && lang === "en" ? "Creating..." : "جاري الإنشاء..." %>';
+
+      fetch('/admin/promo-codes/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(res => res.json())
+        .then(response => {
+          if (response.success) {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Promo code created successfully" : "تم إنشاء كود الخصم بنجاح" %>', 'success');
+            location.reload();
+          } else {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            showToast(response.message || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to create promo code" : "فشل إنشاء كود الخصم" %>', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('Error:', err);
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+          showToast('<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        });
+    });
+
+    function togglePromo(promoId, newStatus) {
+      fetch(`/admin/promo-codes/toggle/\${promoId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update promo code" : "فشل تحديث كود الخصم" %>', 'error');
+          }
+        });
+    }
+
+    function deletePromo(promoId) {
+      if (!confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this promo code?" : "هل أنت متأكد من حذف كود الخصم هذا؟" %>')) {
+        return;
+      }
+      fetch(`/admin/promo-codes/delete/\${promoId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Failed to delete promo code" : "فشل حذف كود الخصم" %>', 'error');
+          }
+        });
+    }
+<% } %>
+
+    function showWalletModal(userId, userName, currentBalance) {
+      const modal = document.createElement('div');
+      modal.className = 'wallet-modal';
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+      modal.innerHTML = `
+    <div style="background: var(--black-deep); border: 1px solid var(--accent); border-radius: 12px; padding: 2rem; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;">
+      <h2 style="margin-top: 0; color: var(--accent);"><%= typeof lang !== "undefined" && lang === "en" ? "Manage Wallet Balance" : "إدارة رصيد المحفظة" %></h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+        <strong><%= typeof lang !== "undefined" && lang === "en" ? "User:" : "المستخدم:" %></strong> \${userName}<br>
+        <strong><%= typeof lang !== "undefined" && lang === "en" ? "Current Balance:" : "الرصيد الحالي:" %></strong> <span style="color: #22c55e; font-weight: bold;">\${currentBalance} JD</span>
+      </p>
+      <form id="walletForm" onsubmit="handleWalletAction(event, \${userId}); return false;">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.5rem; color: var(--text-primary);">
+            <%= typeof lang !== "undefined" && lang === "en" ? "Action" : "الإجراء" %>
+          </label>
+          <select id="walletAction" name="action" required style="width: 100%; padding: 0.75rem; background: rgba(26, 37, 41, 0.8); border: 1px solid var(--accent); border-radius: 6px; color: var(--text-primary);">
+            <option value="add"><%= typeof lang !== "undefined" && lang === "en" ? "Add Balance" : "إضافة رصيد" %></option>
+            <option value="deduct"><%= typeof lang !== "undefined" && lang === "en" ? "Deduct Balance" : "خصم رصيد" %></option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.5rem; color: var(--text-primary);">
+            <%= typeof lang !== "undefined" && lang === "en" ? "Amount (JD)" : "المبلغ (JD)" %>
+          </label>
+          <input type="number" id="walletAmount" name="amount" step="0.01" min="0.01" required style="width: 100%; padding: 0.75rem; background: rgba(26, 37, 41, 0.8); border: 1px solid var(--accent); border-radius: 6px; color: var(--text-primary);">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; color: var(--text-primary);">
+            <%= typeof lang !== "undefined" && lang === "en" ? "Note (Optional)" : "ملاحظة (اختياري)" %>
+          </label>
+          <textarea id="walletNote" name="note" rows="3" style="width: 100%; padding: 0.75rem; background: rgba(26, 37, 41, 0.8); border: 1px solid var(--accent); border-radius: 6px; color: var(--text-primary); resize: vertical;"></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" style="flex: 1; padding: 0.75rem; background: var(--accent); color: var(--black-deep); border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+            <%= typeof lang !== "undefined" && lang === "en" ? "Submit" : "إرسال" %>
+          </button>
+          <button type="button" onclick="this.closest('.wallet-modal').remove()" style="flex: 1; padding: 0.75rem; background: transparent; color: var(--text-primary); border: 1px solid var(--accent); border-radius: 6px; cursor: pointer;">
+            <%= typeof lang !== "undefined" && lang === "en" ? "Cancel" : "إلغاء" %>
+          </button>
+        </div>
+      </form>
+    </div>
+  `;
+      document.body.appendChild(modal);
+
+      // Close on outside click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.remove();
+        }
+      });
+    }
+
+  function handleWalletAction(event, userId) {
+    event.preventDefault();
+    const form = event.target;
+    const action = document.getElementById('walletAction').value;
+    const amount = parseFloat(document.getElementById('walletAmount').value);
+    const note = document.getElementById('walletNote').value;
+
+    if (amount <= 0) {
+      showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Amount must be greater than 0" : "يجب أن يكون المبلغ أكبر من 0" %>', 'warning');
+      return;
+    }
+
+    const endpoint = action === 'add'
+      ? `/admin/users/${userId}/wallet/add`
+      : `/admin/users/${userId}/wallet/deduct`;
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        amount: amount,
+        note: note || ''
+      })
+    })
+      .then(response => {
+        if (!response.ok) {
+          // Try to parse as JSON, fallback to text
+          return response.text().then(text => {
+            let error;
+            try {
+              error = JSON.parse(text);
+            } catch (e) {
+              error = { error: text || 'Request failed' };
+            }
+            throw new Error(error.error || 'Request failed');
+          });
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.success) {
+          if (typeof showToast === 'function') {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Wallet balance updated successfully" : "تم تحديث رصيد المحفظة بنجاح" %>', 'success');
+          } else {
+            showToast('<%= typeof lang !== "undefined" && lang === "en" ? "Wallet balance updated successfully" : "تم تحديث رصيد المحفظة بنجاح" %>', 'success');
+          }
+          document.querySelector('.wallet-modal').remove();
+          setTimeout(() => location.reload(), 1000);
+        } else {
+          if (typeof showToast === 'function') {
+            showToast(data.error || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update wallet balance" : "فشل تحديث رصيد المحفظة" %>', 'error');
+          } else {
+            showToast(data.error || '<%= typeof lang !== "undefined" && lang === "en" ? "Failed to update wallet balance" : "فشل تحديث رصيد المحفظة" %>', 'error');
+          }
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        if (typeof showToast === 'function') {
+          showToast(error.message || '<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        } else {
+          showToast(error.message || '<%= typeof lang !== "undefined" && lang === "en" ? "An error occurred" : "حدث خطأ" %>', 'error');
+        }
+      });
+  }
+</script>

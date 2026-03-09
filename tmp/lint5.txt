@@ -1,0 +1,3 @@
+Unterminated string constant (2010:112) in views/admin-dashboard.ejs
+                                                                          <%= product.stock> 0 ? 'In Stock' : 'Out of
+                                                                                                               ^

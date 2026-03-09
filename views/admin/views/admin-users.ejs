@@ -1,0 +1,318 @@
+<div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+        <div class="title-cluster">
+            <h1 class="premium-title"
+                data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Administrative Tier' : 'فئة الإدارة' %>">
+                <i class="fas fa-user-shield"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Administrative Tier' : 'فئة الإدارة' %>
+            </h1>
+            <div class="title-underline"></div>
+        </div>
+        <p class="premium-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en'
+                ? 'Assign high-level access protocols and manage sector command units.'
+                : 'تعيين بروتوكولات الوصول عالية المستوى وإدارة وحدات قيادة القطاعات.' %>
+        </p>
+    </div>
+    <div class="header-controls">
+        <div class="search-orb">
+            <input type="text"
+                placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Locate command unit...' : 'تحديد موقع وحدة القيادة...' %>">
+            <i class="fas fa-radar"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Appointment Forge -->
+<div class="nexus-card appointment-forge">
+    <div class="card-header-v2">
+        <i class="fas fa-user-shield"></i>
+        <h3>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Appoint New Command Unit' : 'تعيين وحدة قيادة جديدة' %>
+        </h3>
+    </div>
+    <form action="/admin/admin-users/add" method="POST" class="nexus-form">
+        <div class="quad-row">
+            <div class="form-group">
+                <label>Designation (Username)</label>
+                <input type="text" name="username" required class="nexus-input" placeholder="Unit ID">
+            </div>
+            <div class="form-group">
+                <label>Secure Identifier (Email)</label>
+                <input type="email" name="email" required class="nexus-input" placeholder="unit@nexus.com">
+            </div>
+            <div class="form-group">
+                <label>Access Key (Password)</label>
+                <input type="password" name="password" required class="nexus-input" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+                <label>Sector Privilege (Role)</label>
+                <select name="role" required class="nexus-select">
+                    <option value="superadmin">SUPERADMIN [CORE]</option>
+                    <option value="manager">MANAGER [OVERSEER]</option>
+                    <option value="orders">LOGISTICS [ORDERS]</option>
+                    <option value="products">ARSENAL [PRODUCTS]</option>
+                    <option value="support">NEURAL [SUPPORT]</option>
+                    <option value="discounts">TREASURY [DISCOUNTS]</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-footer">
+            <button type="submit" class="admin-btn-primary full-width">
+                <i class="fas fa-user-plus"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'AUTHORIZE UNIT' : 'تفويض الوحدة' %>
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Command Unit Matrix -->
+<div class="nexus-card matrix-card">
+    <div class="card-header-v2">
+        <i class="fas fa-users-cog"></i>
+        <h3>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Active Command Units' : 'وحدات القيادة النشطة' %>
+        </h3>
+    </div>
+
+    <% if (typeof adminUsers !=='undefined' && adminUsers.length> 0) { %>
+        <div class="nexus-table-wrapper">
+            <table class="nexus-table">
+                <thead>
+                    <tr>
+                        <th>DESIGNATION</th>
+                        <th>SECURE EMAIL</th>
+                        <th>PRIVILEGE</th>
+                        <th>STATUS</th>
+                        <th class="text-right">OPERATIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% adminUsers.forEach((admin, index)=> { %>
+                        <% let escName=(admin.username || '' ).replace(/'/g, "\\'" ); %>
+                            <tr class="unit-row animate-slide-up"
+                                style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+                                <td class="unit-name">
+                                    <div class="unit-identity">
+                                        <div class="unit-avatar">
+                                            <%= admin.username.charAt(0).toUpperCase() %>
+                                        </div>
+                                        <span>
+                                            <%= admin.username %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="unit-email">
+                                    <%= admin.email %>
+                                </td>
+                                <td>
+                                    <span class="role-badge role-<%= admin.role %>">
+                                        <%= admin.role.toUpperCase() %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-indicator <%= admin.is_active ? 'online' : 'locked' %>">
+                                        <%= admin.is_active ? 'AUTHORIZED' : 'LOCKED' %>
+                                    </span>
+                                </td>
+                                <td class="text-right op-cell">
+                                    <div class="op-cluster">
+                                        <button data-id="<%= admin.id %>" onclick="toggleAdminStatus(this.dataset.id)"
+                                            class="btn-op" title="Toggle Lock">
+                                            <i class="fas <%= admin.is_active ? 'fa-unlock' : 'fa-lock' %>"></i>
+                                        </button>
+                                        <button data-id="<%= admin.id %>" data-name="<%= escName %>"
+                                            onclick="changeAdminUsername(this.dataset.id, this.dataset.name)"
+                                            class="btn-op secondary" title="Rename Unit">
+                                            <i class="fas fa-id-card"></i>
+                                        </button>
+                                        <button data-id="<%= admin.id %>" onclick="changeAdminPassword(this.dataset.id)"
+                                            class="btn-op secondary" title="Rotary Key">
+                                            <i class="fas fa-key"></i>
+                                        </button>
+                                        <button data-id="<%= admin.id %>" onclick="resetAdminPassword(this.dataset.id)"
+                                            class="btn-op warning" title="Override Reset">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                        <% if (typeof adminId !=='undefined' && adminId && admin.id !==adminId) { %>
+                                            <button data-id="<%= admin.id %>" data-name="<%= escName %>"
+                                                onclick="deleteAdmin(this.dataset.id, this.dataset.name)"
+                                                class="btn-op danger" title="Decommission">
+                                                <i class="fas fa-user-times"></i>
+                                            </button>
+                                            <% } %>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }); %>
+                </tbody>
+            </table>
+        </div>
+        <% } else { %>
+            <div class="nexus-empty-state">
+                <i class="fas fa-user-slash"></i>
+                <p>No active command units detected in this sector.</p>
+            </div>
+            <% } %>
+</div>
+</div>
+
+<style>
+    .appointment-forge {
+        padding: 30px;
+        margin-bottom: 40px;
+        border: 1px dashed rgba(34, 211, 238, 0.2);
+    }
+
+    .quad-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .matrix-card {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .unit-identity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .unit-avatar {
+        width: 32px;
+        height: 32px;
+        background: rgba(34, 211, 238, 0.1);
+        border: 1px solid rgba(34, 211, 238, 0.2);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        color: var(--admin-accent-cyan);
+        font-size: 0.8rem;
+    }
+
+    .unit-name span {
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .role-badge {
+        font-size: 0.65rem;
+        font-weight: 900;
+        padding: 4px 10px;
+        border-radius: 6px;
+        letter-spacing: 0.5px;
+    }
+
+    .role-superadmin {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .role-manager {
+        background: rgba(168, 85, 247, 0.1);
+        color: #a855f7;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .role-orders {
+        background: rgba(34, 211, 238, 0.1);
+        color: var(--admin-accent-cyan);
+        border: 1px solid rgba(34, 211, 238, 0.2);
+    }
+
+    .role-products {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .role-support {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .role-discounts {
+        background: rgba(236, 72, 153, 0.1);
+        color: #ec4899;
+        border: 1px solid rgba(236, 72, 153, 0.2);
+    }
+
+    .status-indicator {
+        font-size: 0.6rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-indicator.online {
+        color: #10b981;
+    }
+
+    .status-indicator.online::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: #10b981;
+        border-radius: 50%;
+        /* shadow removed */
+    }
+
+    .status-indicator.locked {
+        color: #ef4444;
+        opacity: 0.6;
+    }
+
+    .op-cluster {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    .btn-op {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.02);
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+    }
+
+    .btn-op:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .btn-op.secondary:hover {
+        color: var(--admin-accent-cyan);
+        border-color: var(--admin-accent-cyan);
+    }
+
+    .btn-op.warning:hover {
+        color: #f59e0b;
+        border-color: #f59e0b;
+    }
+
+    .btn-op.danger:hover {
+        color: #ef4444;
+        border-color: #ef4444;
+    }
+
+    .op-cell {
+        padding-right: 25px !important;
+    }
+</style>

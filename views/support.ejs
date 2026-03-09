@@ -1,0 +1,588 @@
+<link rel="stylesheet" href="/premium-ui.css">
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+  rel="stylesheet">
+
+<section class="current-page-content animate-fade-in"
+  style="background: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.06) 0%, transparent 60%); min-height: 90vh; padding-top: 40px; padding-bottom: 60px;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 50px;">
+      <div
+        style="width: 70px; height: 70px; border-radius: 50%; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; /* shadow removed */">
+        <i class="fas fa-headset" style="font-size: 1.8rem; color: #34d399;"></i>
+      </div>
+      <h1
+        style="font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, #fff, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 10px 0; letter-spacing: -0.5px;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Support Nexus' : 'مركز الدعم والاتصال' %>
+      </h1>
+      <p
+        style="font-family: 'Inter', sans-serif; color: rgba(52,211,153,0.6); letter-spacing: 3px; text-transform: uppercase; font-size: 0.78rem; font-weight: 600;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'ENCRYPTED ASSISTANCE CHANNEL' : 'قناة مساعدة مشفرة' %>
+      </p>
+    </div>
+
+    <!-- Flash Messages -->
+    <% if (typeof error !=='undefined' && error) { %>
+      <div
+        style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171; padding: 16px; border-radius: 12px; text-align: center; margin-bottom: 30px; font-family: 'Inter', sans-serif; font-weight: 500;">
+        <i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i>
+        <%= error %>
+      </div>
+      <% } %>
+        <% if (typeof success !=='undefined' && success) { %>
+          <div
+            style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #34d399; padding: 16px; border-radius: 12px; text-align: center; margin-bottom: 30px; font-family: 'Inter', sans-serif; font-weight: 500;">
+            <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+            <% if (success==='ticket_created' ) { %>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'Ticket created successfully!' : 'تم إنشاء التذكرة بنجاح!'
+                %>
+                <% } else if (success==='email_request_sent' ) { %>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Email request sent successfully!'
+                    : 'تم إرسال طلب البريد الإلكتروني بنجاح!' %>
+                    <% } %>
+          </div>
+          <% } %>
+
+            <!-- Tabs Controller -->
+            <div style="display: flex; justify-content: center; margin-bottom: 40px;">
+              <div
+                style="display: inline-flex; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);">
+                <button class="nxs-tab-btn active" data-target="tickets-tab" onclick="switchNexusTab('tickets', this)">
+                  <i class="fas fa-ticket-alt"></i>
+                  <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Support Tickets' : 'تذاكر الدعم الفني' %>
+                  </span>
+                </button>
+                <button class="nxs-tab-btn" data-target="email-tab" onclick="switchNexusTab('email', this)">
+                  <i class="fas fa-envelope-open-text"></i>
+                  <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Direct Email' : 'رسالة مباشرة' %>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════ -->
+            <!-- TICKETS TAB -->
+            <!-- ═══════════════════════════════════════ -->
+            <div id="tickets-tab" class="nxs-tab-content active">
+              <div style="display: grid; grid-template-columns: 7fr 5fr; gap: 30px; align-items: start;">
+
+                <!-- Left: Ticket History -->
+                <div>
+                  <h2
+                    style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; color: #f1f5f9; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-folder-open" style="color: #34d399;"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Active Tickets' : 'التذاكر النشطة' %>
+                  </h2>
+
+                  <% if (typeof tickets !=='undefined' && tickets.length> 0) { %>
+                    <div
+                      style="display: flex; flex-direction: column; gap: 16px; max-height: 700px; overflow-y: auto; padding-right: 8px;"
+                      class="nxs-scrollbar">
+                      <% tickets.forEach(ticket=> { %>
+                        <div class="nxs-ticket-card">
+                          <div
+                            style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+                            <div>
+                              <h3
+                                style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.05rem; color: #f1f5f9; margin: 0 0 4px 0;">
+                                <%= ticket.subject %>
+                              </h3>
+                              <p
+                                style="font-family: 'Inter', sans-serif; font-size: 0.72rem; color: #475569; margin: 0;">
+                                ID: #<%= ticket.id || Date.now().toString().slice(-6) %> •
+                                  <%= new Date(ticket.created_at || Date.now()).toLocaleDateString() %>
+                              </p>
+                            </div>
+                            <span
+                              class="nxs-status-pill status-<%= ticket.status ? ticket.status.toLowerCase() : 'open' %>">
+                              <%= ticket.status || 'Open' %>
+                            </span>
+                          </div>
+
+                          <!-- Thread History -->
+                          <div
+                            style="background: rgba(0,0,0,0.25); border-radius: 12px; padding: 14px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.03); max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;"
+                            class="nxs-scrollbar" id="messages-<%= ticket.id %>">
+                            <% if (ticket.messages && ticket.messages.length> 0) { %>
+                              <% ticket.messages.forEach(msg=> { %>
+                                <div
+                                  style="display: flex; flex-direction: column; <%= msg.sender_type === 'user' ? (typeof lang !== 'undefined' && lang === 'ar' ? 'align-items: flex-start;' : 'align-items: flex-end;') : (typeof lang !== 'undefined' && lang === 'ar' ? 'align-items: flex-end;' : 'align-items: flex-start;') %>">
+                                  <div
+                                    style="max-width: 85%; padding: 10px 14px; border-radius: 15px; font-size: 0.88rem; line-height: 1.6; <%= msg.sender_type === 'user' ? 'background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.1)); color: #fff; border: 1px solid rgba(16,185,129,0.15);' : 'background: rgba(30,41,59,0.5); color: #34d399; border: 1px solid rgba(52,211,153,0.2);' %>; <%= msg.sender_type === 'user' ? (typeof lang !== 'undefined' && lang === 'ar' ? 'border-bottom-left-radius: 4px;' : 'border-bottom-right-radius: 4px;') : (typeof lang !== 'undefined' && lang === 'ar' ? 'border-bottom-right-radius: 4px;' : 'border-bottom-left-radius: 4px;') %>">
+                                    <div style="word-break: break-word;">
+                                      <%= msg.message %>
+                                    </div>
+                                    <div
+                                      style="font-size: 0.65rem; opacity: 0.4; margin-top: 6px; text-align: <%= msg.sender_type === 'user' ? (typeof lang !== 'undefined' && lang === 'ar' ? 'left' : 'right') : (typeof lang !== 'undefined' && lang === 'ar' ? 'right' : 'left') %>;">
+                                      <%= new Date(msg.created_at).toLocaleTimeString([], {hour: '2-digit' ,
+                                        minute:'2-digit'}) %>
+                                    </div>
+                                  </div>
+                                </div>
+                                <% }) %>
+                                  <% } else { %>
+                                    <div
+                                      style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: #94a3b8; line-height: 1.7;">
+                                      <%= ticket.first_message || ticket.message %>
+                                    </div>
+                                    <% } %>
+                          </div>
+                          <script>
+                            document.addEventListener('DOMContentLoaded', () => {
+                              const thread = document.getElementById('messages-<%= ticket.id %>');
+                              if (thread) thread.scrollTop = thread.scrollHeight;
+                            });
+                          </script>
+
+                          <!-- Reply Form or Closed Notice -->
+                          <% if (ticket.status !=='Closed' ) { %>
+                            <form action="/support/ticket/<%= ticket.id %>/reply" method="POST"
+                              style="position: relative;">
+                              <input type="text" name="message" class="nxs-reply-input"
+                                placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Type reply...' : 'اكتب ردك...' %>"
+                                required>
+                              <button type="submit" class="nxs-reply-btn">
+                                <i class="fas fa-paper-plane"></i>
+                              </button>
+                            </form>
+                            <% } else { %>
+                              <div
+                                style="text-align: center; padding: 10px; background: rgba(239,68,68,0.06); border-radius: 10px; border: 1px solid rgba(239,68,68,0.12); color: rgba(248,113,113,0.7); font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600;">
+                                <i class="fas fa-ban" style="margin-right: 6px;"></i>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'TICKET CLOSED' : 'التذكرة مغلقة' %>
+                              </div>
+                              <% } %>
+                        </div>
+                        <% }) %>
+                    </div>
+                    <% } else { %>
+                      <!-- Empty State -->
+                      <div
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 30px; background: rgba(15,23,42,0.4); border: 2px dashed rgba(255,255,255,0.06); border-radius: 20px;">
+                        <div
+                          style="width: 80px; height: 80px; border-radius: 50%; background: rgba(30,41,59,1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 3px solid rgba(15,23,42,1); /* shadow removed */">
+                          <i class="fas fa-satellite-dish" style="font-size: 2rem; color: #475569;"></i>
+                        </div>
+                        <h3
+                          style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; color: #f1f5f9; margin: 0 0 8px 0;">
+                          <%= typeof lang !=='undefined' && lang==='en' ? 'No Tickets Found' : 'لم يتم العثور على تذاكر'
+                            %>
+                        </h3>
+                        <p
+                          style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: #64748b; max-width: 320px; margin: 0; line-height: 1.6;">
+                          <%= typeof lang !=='undefined' && lang==='en'
+                            ? 'Your communication log is empty. Open a new ticket to contact support.'
+                            : 'سجل التواصل الخاص بك فارغ. افتح تذكرة جديدة للتواصل مع الدعم.' %>
+                        </p>
+                      </div>
+                      <% } %>
+                </div>
+
+                <!-- Right: New Ticket Form -->
+                <div>
+                  <div class="nxs-form-card" style="position: sticky; top: 120px;">
+                    <div
+                      style="padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                      <h2
+                        style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, #34d399, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-plus-circle" style="color: #34d399; -webkit-text-fill-color: #34d399;"></i>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'NEW TICKET' : 'تذكرة جديدة' %>
+                      </h2>
+                    </div>
+
+                    <form action="/support/ticket" method="POST">
+                      <% if (typeof user==='undefined' || !user) { %>
+                        <div style="margin-bottom: 18px;">
+                          <label class="nxs-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'EMAIL' : 'البريد الإلكتروني' %>
+                          </label>
+                          <div style="position: relative;">
+                            <i class="fas fa-envelope"
+                              style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 0.85rem;"></i>
+                            <input type="email" name="email" class="nxs-input" style="padding-left: 40px;" required
+                              placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'your@email.com' : 'your@email.com' %>">
+                          </div>
+                        </div>
+                        <% } %>
+
+                          <div style="margin-bottom: 18px;">
+                            <label class="nxs-label">
+                              <%= typeof lang !=='undefined' && lang==='en' ? 'SUBJECT' : 'الموضوع' %>
+                            </label>
+                            <div style="position: relative;">
+                              <i class="fas fa-tag"
+                                style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 0.85rem;"></i>
+                              <input type="text" name="subject" class="nxs-input" style="padding-left: 40px;" required
+                                placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Describe issue briefly...' : 'وصف المشكلة باختصار...' %>">
+                            </div>
+                          </div>
+
+                          <div style="margin-bottom: 24px;">
+                            <label class="nxs-label"
+                              style="display: flex; justify-content: space-between; align-items: center;">
+                              <span>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'MESSAGE' : 'نص الرسالة' %>
+                              </span>
+                              <span style="font-size: 0.6rem; color: rgba(52,211,153,0.4); letter-spacing: 2px;"><i
+                                  class="fas fa-lock" style="margin-right: 4px;"></i>SECURE</span>
+                            </label>
+                            <textarea name="message" class="nxs-textarea" required rows="6"
+                              placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Describe the issue in detail...' : 'أدخل وصفاً تفصيلياً للمشكلة...' %>"></textarea>
+                          </div>
+
+                          <button type="submit" class="nxs-submit-btn" style="width: 100%;">
+                            <span
+                              style="font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                              <%= typeof lang !=='undefined' && lang==='en' ? 'SUBMIT TICKET' : 'إرسال التذكرة' %>
+                                <i class="fas fa-paper-plane"></i>
+                            </span>
+                          </button>
+                    </form>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════ -->
+            <!-- EMAIL TAB -->
+            <!-- ═══════════════════════════════════════ -->
+            <div id="email-tab" class="nxs-tab-content">
+              <div style="max-width: 680px; margin: 0 auto;">
+                <div class="nxs-form-card" style="border-top: 3px solid #3b82f6; overflow: hidden; position: relative;">
+
+                  <!-- Header -->
+                  <div style="text-align: center; margin-bottom: 36px;">
+                    <div
+                      style="width: 56px; height: 56px; margin: 0 auto 18px auto; background: rgba(59,130,246,0.15); color: #60a5fa; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; /* shadow removed */">
+                      <i class="fas fa-at"></i>
+                    </div>
+                    <h2
+                      style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; color: #f1f5f9; margin: 0 0 10px 0;">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Direct HQ Email' : 'بريد مباشر للقيادة' %>
+                    </h2>
+                    <p
+                      style="font-family: 'Inter', sans-serif; color: #64748b; font-size: 0.9rem; max-width: 450px; margin: 0 auto; line-height: 1.7;">
+                      <%= typeof lang !=='undefined' && lang==='en'
+                        ? 'Send a high-priority email directly to our operations center.'
+                        : 'أرسل بريداً إلكترونياً مباشرة إلى مركز العمليات الخاص بنا.' %>
+                    </p>
+                  </div>
+
+                  <form action="/support/email-request" method="POST" style="max-width: 500px; margin: 0 auto;">
+                    <div style="margin-bottom: 18px;">
+                      <label class="nxs-label">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'YOUR EMAIL' : 'بريدك الإلكتروني' %>
+                      </label>
+                      <div style="position: relative;">
+                        <i class="fas fa-paper-plane"
+                          style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 0.85rem;"></i>
+                        <input type="email" name="email" class="nxs-input nxs-input-blue" style="padding-left: 40px;"
+                          required>
+                      </div>
+                    </div>
+
+                    <div style="margin-bottom: 18px;">
+                      <label class="nxs-label">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'SUBJECT' : 'الموضوع' %>
+                      </label>
+                      <input type="text" name="subject" class="nxs-input nxs-input-blue" required>
+                    </div>
+
+                    <div style="margin-bottom: 28px;">
+                      <label class="nxs-label">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'MESSAGE' : 'الرسالة' %>
+                      </label>
+                      <textarea name="inquiry" class="nxs-textarea nxs-input-blue" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit" class="nxs-submit-btn nxs-submit-blue" style="width: 100%; height: 56px;">
+                      <span
+                        style="font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem;">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'SEND EMAIL' : 'إرسال البريد' %>
+                          <i class="fas fa-bolt" style="color: #fbbf24;"></i>
+                      </span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+  </div>
+</section>
+
+<style>
+  /* ── Tab Buttons ── */
+  .nxs-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    transition: color 0.25s, background 0.25s;
+    cursor: pointer;
+  }
+
+  .nxs-tab-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nxs-tab-btn.active {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    /* shadow removed */
+  }
+
+  .nxs-tab-btn[data-target="email-tab"].active {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+    /* shadow removed */
+  }
+
+  /* ── Tab Content ── */
+  .nxs-tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .nxs-tab-content.active {
+    display: block;
+    animation: nxsFadeIn 0.4s ease forwards;
+  }
+
+  @keyframes nxsFadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ── Ticket Cards ── */
+  .nxs-ticket-card {
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-left: 3px solid #34d399;
+    background: rgba(15, 23, 42, 0.5);
+    transition: background 0.25s, border-color 0.25s;
+  }
+
+  .nxs-ticket-card:hover {
+    background: rgba(15, 23, 42, 0.7);
+    border-left-color: #10b981;
+  }
+
+  /* ── Status Pills ── */
+  .nxs-status-pill {
+    font-family: 'Inter', sans-serif;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-open {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .status-closed {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .status-pending {
+    background: rgba(234, 179, 8, 0.1);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.2);
+  }
+
+  /* ── Reply Input ── */
+  .nxs-reply-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 11px 50px 11px 18px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.25s;
+    box-sizing: border-box;
+  }
+
+  .nxs-reply-input:focus {
+    outline: none;
+    border-color: #34d399;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .nxs-reply-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #34d399;
+    color: #000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 0.8rem;
+  }
+
+  .nxs-reply-btn:hover {
+    background: #10b981;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  [dir="rtl"] .nxs-reply-btn {
+    right: auto;
+    left: 5px;
+  }
+
+  [dir="rtl"] .nxs-reply-input {
+    padding: 11px 18px 11px 50px;
+  }
+
+  /* ── Form Card ── */
+  .nxs-form-card {
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.7), rgba(0, 0, 0, 0.5));
+    /* shadow removed */
+  }
+
+  .nxs-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nxs-input,
+  .nxs-textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    box-sizing: border-box;
+  }
+
+  .nxs-input:focus,
+  .nxs-textarea:focus {
+    outline: none;
+    border-color: #34d399;
+    /* shadow removed */
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .nxs-input-blue {
+    border-color: rgba(59, 130, 246, 0.15);
+  }
+
+  .nxs-input-blue:focus {
+    border-color: #60a5fa;
+    /* shadow removed */
+  }
+
+  .nxs-textarea {
+    resize: vertical;
+    line-height: 1.7;
+  }
+
+  /* ── Submit Buttons ── */
+  .nxs-submit-btn {
+    height: 52px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: #000;
+    /* shadow removed */
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .nxs-submit-btn:hover {
+    transform: translateY(-2px);
+    /* shadow removed */
+  }
+
+  .nxs-submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .nxs-submit-blue {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    /* shadow removed */
+  }
+
+  .nxs-submit-blue:hover {
+    /* shadow removed */
+  }
+
+  /* ── Scrollbar ── */
+  .nxs-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .nxs-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .nxs-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+  }
+
+  .nxs-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    #tickets-tab>div {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<script>
+  function switchNexusTab(targetId, btnElement) {
+    document.querySelectorAll('.nxs-tab-content').forEach(c => { c.classList.remove('active'); });
+    document.getElementById(targetId + '-tab').classList.add('active');
+    document.querySelectorAll('.nxs-tab-btn').forEach(b => { b.classList.remove('active'); });
+    btnElement.classList.add('active');
+  }
+</script>

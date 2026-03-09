@@ -1,0 +1,105 @@
+<section class="wallet-section">
+  <div class="container">
+    <h1 class="page-title">
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Store Credit Wallet' : 'محفظة الرصيد' %>
+    </h1>
+
+    <div class="wallet-dashboard">
+      <!-- Balance Card -->
+      <div class="wallet-card balance-card">
+        <div class="card-header">
+          <h2>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Current Balance' : 'الرصيد الحالي' %>
+          </h2>
+        </div>
+        <div class="card-content">
+          <div class="balance-display">
+            <span class="balance-amount">
+              <%= (Number(typeof balance !=='undefined' ? balance : 0) || 0).toFixed(2) %> JD
+            </span>
+            <p class="balance-note">
+              <%= typeof lang !=='undefined' && lang==='en'
+                ? 'Store credit can be used at checkout. Credit is non-withdrawable and non-transferable.'
+                : 'يمكن استخدام الرصيد عند الشراء. الرصيد غير قابل للسحب أو التحويل.' %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="wallet-card">
+        <div class="card-header">
+          <h2>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Transaction History' : 'سجل المعاملات' %>
+          </h2>
+        </div>
+        <div class="card-content">
+          <% if (typeof transactions !=='undefined' && transactions && transactions.length> 0) { %>
+            <div class="transactions-list">
+              <% transactions.forEach(function(txn) { %>
+                <div class="transaction-item <%= txn.amount < 0 ? 'debit' : 'credit' %>">
+                  <div class="transaction-main">
+                    <div class="transaction-type">
+                      <% if (txn.type==='refund' ) { %>
+                        <span class="type-badge refund">
+                          <%= typeof lang !=='undefined' && lang==='en' ? 'Refund' : 'استرداد' %>
+                        </span>
+                        <% } else if (txn.type==='adjustment' ) { %>
+                          <span class="type-badge adjustment">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Adjustment' : 'تعديل' %>
+                          </span>
+                          <% } else if (txn.type==='purchase' ) { %>
+                            <span class="type-badge purchase">
+                              <%= typeof lang !=='undefined' && lang==='en' ? 'Purchase' : 'شراء' %>
+                            </span>
+                            <% } else if (txn.type==='promo' ) { %>
+                              <span class="type-badge promo">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Promotion' : 'عرض' %>
+                              </span>
+                              <% } else { %>
+                                <span class="type-badge">
+                                  <%= txn.type %>
+                                </span>
+                                <% } %>
+                    </div>
+                    <%= txn.amount < 0 ? '-' : '+' %>
+                      <%= (Number(Math.abs(txn.amount)) || 0).toFixed(2) %> JD
+                  </div>
+                </div>
+                <% if (txn.note) { %>
+                  <div class="transaction-note">
+                    <%= txn.note %>
+                  </div>
+                  <% } %>
+                    <% if (txn.ref) { %>
+                      <div class="transaction-ref">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Reference:' : 'المرجع:' %>
+                          <span>
+                            <%= txn.ref %>
+                          </span>
+                      </div>
+                      <% } %>
+                        <div class="transaction-date">
+                          <%= new Date(txn.created_at).toLocaleString() %>
+                        </div>
+            </div>
+            <% }); %>
+        </div>
+        <% } else { %>
+          <div class="empty-state">
+            <p>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'No transactions yet' : 'لا توجد معاملات بعد' %>
+            </p>
+          </div>
+          <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="wallet-actions">
+    <a href="/account" class="btn-secondary">
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Back to Account' : 'العودة إلى الحساب' %>
+    </a>
+  </div>
+  </div>
+</section>

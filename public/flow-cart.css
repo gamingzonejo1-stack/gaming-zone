@@ -1,0 +1,384 @@
+/* ============================================
+   Mayer Gaming - PREMIUM BAG SYSTEM
+   Overhauled side-drawer architecture
+   ============================================ */
+
+/* 1. NAVBAR TRIGGER STYLES */
+.nav-cart-btn {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+  margin-inline-start: 10px;
+}
+
+.nav-cart-btn:hover {
+  color: #06b6d4;
+  transform: translateY(-2px);
+}
+
+.nav-cart-icon-wrap {
+  font-size: 1.4rem;
+  position: relative;
+}
+
+.nav-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #06b6d4;
+  color: #0a0a1a;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0f172a;
+  padding: 2px;
+}
+
+/* 2. OVERLAY */
+.flow-cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 26, 0.4);
+  /* blur removed for perf */
+  z-index: 99990;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
+}
+
+.flow-cart-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 3. SIDE DRAWER */
+.flow-cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 440px;
+  max-width: 95vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.95);
+  /* blur removed for perf */
+  -webkit-/* blur removed for perf */
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 100000;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  /* shadow removed */
+}
+
+body[dir="rtl"] .flow-cart-drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  transform: translateX(-100%);
+  /* shadow removed */
+}
+
+.flow-cart-drawer.active {
+  transform: translateX(0);
+}
+
+.flow-cart-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 4. DRAWER HEADER */
+.flow-cart-header-new {
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-bag-icon {
+  font-size: 1.5rem;
+  color: #06b6d4;
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
+}
+
+.header-title-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: white;
+}
+
+.close-btn-minimal {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn-minimal:hover {
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* 5. CONTENT SCROLLER */
+.flow-cart-content-new {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 30px;
+}
+
+/* Empty State */
+.empty-state-bag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.empty-icon-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #334155;
+  margin-bottom: 25px;
+}
+
+.empty-text-top {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.empty-text-sub {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  max-width: 240px;
+}
+
+/* 6. ITEM CARDS */
+.flow-cart-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  animation: bagItemIn 0.4s ease backwards;
+}
+
+@keyframes bagItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flow-cart-item-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.flow-cart-item-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.qty-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.qty-btn:hover {
+  color: #06b6d4;
+}
+
+.qty-val {
+  color: white;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+.item-price {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  color: #06b6d4;
+  font-size: 1.1rem;
+}
+
+.remove-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: none;
+  color: #ef4444;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-inline-start: 15px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #ef4444;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* 7. FOOTER SUMMARY */
+.flow-cart-footer-new {
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.summary-line span:first-child {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.total-large {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+}
+
+.cart-actions-new {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* UTILS */
+.w-full {
+  width: 100%;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.btn-sm {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+}
+
+/* Scrollbar */
+.flow-cart-content-new::-webkit-scrollbar {
+  width: 4px;
+}
+
+.flow-cart-content-new::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.flow-cart-content-new::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}

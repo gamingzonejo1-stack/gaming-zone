@@ -1,0 +1,510 @@
+<link rel="stylesheet" href="/premium-ui.css">
+
+<div class="cart-page-wrapper">
+    <div class="container">
+        <div class="cart-header reveal-on-scroll">
+            <h1 class="text-prism h-glitch" data-text="<%= lang === 'en' ? 'Your Tactical Bag' : 'حقيبتك التكتيكية' %>">
+                <%= lang==='en' ? 'Your Tactical Bag' : 'حقيبتك التكتيكية' %>
+            </h1>
+            <p class="subtitle">
+                <%= lang==='en' ? 'Review and deploy your digital arsenal' : 'راجع ووزع ترسانتك الرقمية' %>
+            </p>
+        </div>
+
+        <% if (cart && cart.length> 0) { %>
+            <div class="cart-layout">
+                <!-- Cart Items List -->
+                <div class="cart-items-matrix stagger-container">
+                    <% cart.forEach(item=> { %>
+                        <div class="cart-node-premium glass-panel reveal-on-scroll"
+                            data-product-id="<%= item.productId %>" data-price="<%= item.price_jd %>">
+                            <i class="fas fa-microchip node-bg-icon"></i>
+
+                            <div class="item-image-premium premium-border">
+                                <img src="<%= item.image_url || '/images/placeholder.png' %>" alt="<%= item.name %>"
+                                    onerror="this.src='/images/placeholder.png'">
+                            </div>
+
+                            <div class="cart-item-info">
+                                <div class="item-header">
+                                    <h3 class="item-title text-prism">
+                                        <%= item.name %>
+                                    </h3>
+                                    <div class="item-tags">
+                                        <span class="badge-crystal small">
+                                            <i class="fas fa-terminal mr-1"></i>
+                                            <%= item.platform %>
+                                        </span>
+                                        <span class="badge-crystal small secondary">
+                                            <i class="fas fa-shield-alt mr-1"></i>
+                                            <%= item.type %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="item-pricing-meta mt-6">
+                                    <span class="unit-label">
+                                        <%= lang==='en' ? 'Unit Price' : 'سعر الوحدة' %>
+                                    </span>
+                                    <span class="unit-value text-glow-primary">
+                                        <%= (item.price_jd || 0).toFixed(2) %> JD
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="cart-item-controls">
+                                <div class="qty-control-nexus">
+                                    <button class="qty-btn"
+                                        onclick="updateCartQty(<%- item.productId %>, getCurrentQty(<%- item.productId %>) - 1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="qty-display" id="qty-display-<%- item.productId %>">
+                                        <%= item.quantity %>
+                                    </span>
+                                    <button class="qty-btn"
+                                        onclick="updateCartQty(<%- item.productId %>, getCurrentQty(<%- item.productId %>) + 1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+
+                                <div class="item-subtotal-area">
+                                    <span class="subtotal-label">
+                                        <%= lang==='en' ? 'Subtotal' : 'المجموع' %>
+                                    </span>
+                                    <span id="subtotal-<%= item.productId %>"
+                                        class="subtotal-val text-prism font-black">
+                                        <%= ((item.price_jd || 0) * item.quantity).toFixed(2) %> JD
+                                    </span>
+                                </div>
+
+                                <button class="btn-remove-tactical" onclick="removeFromCart(<%= item.productId %>)"
+                                    title="<%= lang === 'en' ? 'Remove from arsenal' : 'إزالة من الترسانة' %>">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <% }); %>
+                </div>
+
+                <!-- Cart Summary Sidebar -->
+                <aside class="cart-summary-sidebar reveal-on-scroll">
+                    <div class="checkout-summary-vortex glass-panel premium-border">
+                        <div class="vortex-title-area">
+                            <h2 class="summary-title text-prism">
+                                <i class="fas fa-shield-check mr-2"></i>
+                                <%= lang==='en' ? 'TACTICAL SUMMARY' : 'ملخص تكتيكي' %>
+                            </h2>
+                        </div>
+
+                        <div class="vortex-stats mt-4">
+                            <div class="stat-row">
+                                <span class="label opacity-60">
+                                    <%= lang==='en' ? 'Operational Assets' : 'أصول تشغيلية' %>
+                                </span>
+                                <span class="value font-bold">
+                                    <%= cart.reduce((sum, item)=> sum + item.quantity, 0) %>
+                                </span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="label opacity-60">
+                                    <%= lang==='en' ? 'Base Valuation' : 'التقييم الأساسي' %>
+                                </span>
+                                <span class="value">
+                                    <%= (total || 0).toFixed(2) %> JD
+                                </span>
+                            </div>
+
+                            <div class="vortex-total-block">
+                                <span class="label text-primary text-xs uppercase tracking-widest mb-2 block">
+                                    <%= lang==='en' ? 'Final Deployment Cost' : 'تكلفة النشر النهائية' %>
+                                </span>
+                                <span class="vortex-total-val text-prism" id="cart-total-amount">
+                                    <%= (total || 0).toFixed(2) %> JD
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="summary-actions mt-8">
+                            <a href="/checkout" class="btn-premium primary w-full checkout-trigger h-16">
+                                <span class="text-lg">
+                                    <%= lang==='en' ? 'AUTHORIZE CHECKOUT' : 'تفويض إتمام الطلب' %>
+                                </span>
+                                <i class="fas fa-lock-alt ml-3"></i>
+                            </a>
+
+                            <a href="/products" class="btn-crystal secondary w-full mt-4 h-12">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                <%= lang==='en' ? 'Back to Marketplace' : 'العودة للمتجر' %>
+                            </a>
+                        </div>
+
+                        <div class="cart-security-badge mt-8 flex items-center justify-center gap-3 opacity-50">
+                            <i class="fas fa-user-shield text-xl"></i>
+                            <span class="text-2xs uppercase tracking-tighter">Secure Protocol v2.4 Active</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <% } else { %>
+                <div class="cart-empty-nexus glass-panel reveal-on-scroll premium-border">
+                    <div class="empty-portal">
+                        <div class="portal-rings">
+                            <div class="ring"></div>
+                            <div class="ring"></div>
+                            <div class="ring"></div>
+                        </div>
+                        <i class="fas fa-shopping-bag portal-icon"></i>
+                    </div>
+                    <h2 class="text-prism h-glitch"
+                        data-text="<%= lang==='en' ? 'Your arsenal is empty' : 'ترسانتك فارغة' %>">
+                        <%= lang==='en' ? 'Your arsenal is empty' : 'ترسانتك فارغة' %>
+                    </h2>
+                    <p class="opacity-60 mb-8 max-w-md mx-auto">
+                        <%= lang==='en'
+                            ? "You haven't added any digital assets yet. Explore the marketplace to gear up."
+                            : 'لم تقم بإضافة أي أصول رقمية بعد. استكشف السوق لتجهيز نفسك.' %>
+                    </p>
+                    <div class="empty-actions">
+                        <a href="/products" class="btn-premium primary px-12 h-14">
+                            <i class="fas fa-store mr-2"></i>
+                            <%= lang==='en' ? 'VISIT MARKETPLACE' : 'زيارة المتجر' %>
+                        </a>
+                    </div>
+                </div>
+                <% } %>
+    </div>
+</div>
+
+<style>
+    .cart-page-wrapper {
+        padding: 120px 0;
+        min-height: 90vh;
+        background: radial-gradient(circle at top center, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+    }
+
+    .cart-header {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .subtitle {
+        color: var(--accent-cyan);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin-top: 15px;
+        opacity: 0.6;
+    }
+
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 450px;
+        gap: 50px;
+        align-items: start;
+    }
+
+    .cart-items-matrix {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .node-bg-icon {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        font-size: 8rem;
+        opacity: 0.02;
+        transform: rotate(-15deg);
+        pointer-events: none;
+    }
+
+    .item-tags {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .badge-crystal {
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        color: var(--accent-cyan);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .badge-crystal.secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .unit-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.4;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .unit-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .cart-item-controls {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        padding-left: 30px;
+    }
+
+    [dir="rtl"] .cart-item-controls {
+        border-left: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        padding-left: 0;
+        padding-right: 30px;
+    }
+
+    .qty-control-nexus {
+        display: flex;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        padding: 6px;
+    }
+
+    .qty-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: transparent;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .qty-btn:hover {
+        background: var(--accent-cyan);
+        color: #000;
+        /* shadow removed */
+    }
+
+    .qty-display {
+        width: 40px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+
+    .subtotal-label {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        opacity: 0.4;
+        display: block;
+        margin-bottom: 4px;
+        text-align: right;
+    }
+
+    [dir="rtl"] .subtotal-label {
+        text-align: left;
+    }
+
+    .subtotal-val {
+        font-size: 1.6rem;
+    }
+
+    .btn-remove-tactical {
+        background: transparent;
+        border: none;
+        color: rgba(239, 68, 68, 0.4);
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-remove-tactical:hover {
+        color: #ef4444;
+        transform: rotate(15deg) scale(1.2);
+    }
+
+    /* Summary Specifics */
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .cart-empty-nexus {
+        text-align: center;
+        padding: 100px 50px;
+        border-radius: 40px;
+        background: radial-gradient(circle at center, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+    }
+
+    .empty-portal {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .portal-rings {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        animation: rotate-portal 20s linear infinite;
+    }
+
+    .ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 2px solid rgba(6, 182, 212, 0.1);
+        border-radius: 50%;
+    }
+
+    .ring:nth-child(1) {
+        border-top-color: var(--accent-cyan);
+        animation: pulse-ring 3s ease-in-out infinite;
+    }
+
+    .ring:nth-child(2) {
+        border-right-color: var(--accent-cyan);
+        border-width: 1px;
+        transform: scale(0.8) rotate(45deg);
+    }
+
+    .ring:nth-child(3) {
+        border-left-color: var(--accent-cyan);
+        border-width: 1px;
+        transform: scale(1.2) rotate(-45deg);
+        opacity: 0.3;
+    }
+
+    @keyframes rotate-portal {
+        from {
+            transform: rotate(0);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes pulse-ring {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+            opacity: 0.5;
+        }
+    }
+
+    .portal-icon {
+        font-size: 4.5rem;
+        background: linear-gradient(135deg, #fff, var(--accent-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.5));
+    }
+
+    @media (max-width: 1200px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-summary-sidebar {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .cart-node-premium {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .item-image-premium {
+            margin: 0 auto;
+        }
+
+        .cart-item-controls {
+            border: none;
+            padding: 20px 0 0 0;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .subtotal-label {
+            text-align: center;
+        }
+    }
+</style>
+
+<script>
+    function getCurrentQty(productId) {
+        const el = document.getElementById('qty-display-' + productId);
+        return el ? parseInt(el.textContent) : 1;
+    }
+
+    function updateCartQty(productId, newQty) {
+        if (newQty < 1) return;
+
+        fetch('/cart/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: newQty })
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message || 'Error updating cart');
+                }
+            });
+    }
+
+    function removeFromCart(productId) {
+        if (!confirm('<%= lang === "en" ? "Remove from arsenal?" : "إزالة من الترسانة؟" %>')) return;
+
+        fetch('/cart/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId })
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+            });
+    }
+</script>
+
+

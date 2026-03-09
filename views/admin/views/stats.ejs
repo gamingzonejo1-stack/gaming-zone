@@ -1,0 +1,47 @@
+<% if (typeof stats !=='undefined' ) { %>
+    <div class="admin-stats">
+        <!-- Daily Orders -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Orders Today' : 'طلبات اليوم' %>
+            </h3>
+            <p class="stat-number">
+                <%= stats.todayOrders || 0 %>
+            </p>
+        </div>
+
+        <!-- Pending Proofs -->
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--admin-accent-gold);"><i class="fas fa-receipt"></i></div>
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Pending Proof' : 'انتظار الإثبات' %>
+            </h3>
+            <p class="stat-number">
+                <%= stats.pendingProof || 0 %>
+            </p>
+        </div>
+
+        <!-- Open Support -->
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--admin-accent-purple);"><i class="fas fa-headset"></i></div>
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Open Tickets' : 'تذاكر مفتوحة' %>
+            </h3>
+            <p class="stat-number">
+                <%= stats.openTickets || 0 %>
+            </p>
+        </div>
+
+        <!-- Catalog Status -->
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--admin-accent-green);"><i class="fas fa-gamepad"></i></div>
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Active Products' : 'منتجات نشطة' %>
+            </h3>
+            <p class="stat-number">
+                <%= stats.activeProducts || 0 %>
+            </p>
+        </div>
+    </div>
+    <% } %>

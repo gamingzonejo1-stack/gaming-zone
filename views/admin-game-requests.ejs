@@ -1,0 +1,312 @@
+<link rel="stylesheet" href="/premium-ui.css">
+
+<section class="admin-section animate-fade-in" style="padding: 2rem 0;">
+  <div class="container-fluid" style="max-width: 1600px; padding: 0 40px;">
+    <div class="admin-layout" style="display: grid; grid-template-columns: 280px 1fr; gap: 30px;">
+
+      <!-- Premium Sidebar -->
+      <aside class="admin-sidebar premium-glass"
+        style="border-radius: 24px; padding: 30px; height: fit-content; border-color: rgba(255,255,255,0.05);">
+        <div class="sidebar-brand-intel mb-10 text-center">
+          <div class="brand-hexagon mb-4"
+            style="width: 60px; height: 60px; background: var(--color-primary); margin: 0 auto; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; color: #000;">
+            <i class="fas fa-terminal fa-lg"></i>
+          </div>
+          <h2 style="font-size: 0.9rem; letter-spacing: 3px; font-weight: 800; opacity: 0.8;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'COMMAND CENTER' : 'مركز القيادة' %>
+          </h2>
+        </div>
+
+        <nav class="sidebar-nav-intel">
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <% const canManageProducts=typeof adminRole !=='undefined' && (adminRole==='superadmin' ||
+              adminRole==='manager' || adminRole==='products' ); %>
+              <% if (canManageProducts) { %>
+                <li class="mb-2">
+                  <a href="/admin?view=products"
+                    style="display: flex; align-items: center; gap: 15px; padding: 15px 20px; border-radius: 12px; text-decoration: none; color: rgba(255,255,255,0.6); transition: 0.3s;">
+                    <i class="fas fa-box-open"></i>
+                    <span>
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Products' : 'المنتجات' %>
+                    </span>
+                  </a>
+                </li>
+                <li class="mb-2">
+                  <a href="/admin/game-requests" class="active"
+                    style="display: flex; align-items: center; gap: 15px; padding: 15px 20px; border-radius: 12px; text-decoration: none; color: var(--color-primary); background: rgba(var(--color-primary-rgb), 0.1); font-weight: 700; border: 1px solid rgba(var(--color-primary-rgb), 0.2);">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Game Requests' : 'طلبات الألعاب' %>
+                    </span>
+                  </a>
+                </li>
+                <% } %>
+                  <li class="mt-10" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+                    <a href="/admin"
+                      style="display: flex; align-items: center; gap: 15px; padding: 15px 20px; border-radius: 12px; text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.85rem;">
+                      <i class="fas fa-arrow-left"></i>
+                      <span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Back to Dashboard' : 'العودة للرئيسية' %>
+                      </span>
+                    </a>
+                  </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Sector -->
+      <main class="admin-main">
+        <header class="mb-10 flex justify-between items-end">
+          <div>
+            <span class="badge-glass mb-4"
+              style="background: rgba(var(--color-primary-rgb), 0.05); color: var(--color-primary); border-radius: 30px; padding: 5px 15px; font-size: 0.7rem; letter-spacing: 2px;">TICKET
+              MANAGEMENT SYSTEM</span>
+            <h1 class="tech-text-glow" style="font-size: 2.5rem; margin: 0;">
+              <%= typeof lang !=='undefined' && lang==='en' ? 'Game Requests' : 'طلبات الألعاب' %>
+            </h1>
+          </div>
+
+          <div class="intel-stats flex gap-6">
+            <div class="stat-mini premium-glass"
+              style="padding: 15px 25px; border-radius: 16px; border-color: rgba(255,255,255,0.05);">
+              <div class="text-xs opacity-40 mb-1">TOTAL REQUESTS</div>
+              <div class="font-bold text-xl">
+                <%= typeof requests !=='undefined' ? requests.length : 0 %>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <% if (typeof query !=='undefined' && (query.success || query.error)) { %>
+          <div class="alert-nexus mb-8">
+            <% if (query.success) { %>
+              <div class="status-badge success w-full justify-center py-4 animate-slide-in"
+                style="background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);">
+                <%= decodeURIComponent(query.success) %>
+              </div>
+              <% } %>
+                <% if (query.error) { %>
+                  <div class="status-badge error w-full justify-center py-4 animate-slide-in"
+                    style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">
+                    <%= decodeURIComponent(query.error) %>
+                  </div>
+                  <% } %>
+          </div>
+          <% } %>
+
+            <% if (typeof requests !=='undefined' && requests.length> 0) { %>
+              <div class="premium-glass"
+                style="border-radius: 24px; padding: 0; overflow: hidden; border-color: rgba(255,255,255,0.05);">
+                <div class="table-responsive">
+                  <table class="admin-list-table" style="width: 100%; border-collapse: collapse;">
+                    <thead style="background: rgba(255,255,255,0.02);">
+                      <tr>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          ID</th>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          GAME INTEL</th>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          PLATFORM</th>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          SOURCE ENTITY</th>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          STATUS</th>
+                        <th
+                          style="padding: 25px; text-align: left; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          TIMESTAMP</th>
+                        <th
+                          style="padding: 25px; text-align: right; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.4;">
+                          PROTOCOL</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% requests.forEach(request=> { %>
+                        <tr
+                          style="border-bottom: 1px solid rgba(255,255,255,0.03); transition: 0.3s; background: transparent;"
+                          onmouseover="this.style.background='rgba(255,255,255,0.01)'"
+                          onmouseout="this.style.background='transparent'">
+                          <td
+                            style="padding: 25px; font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--color-primary);">
+                            #<%= request.id %>
+                          </td>
+                          <td style="padding: 25px;">
+                            <div style="font-weight: 700; color: #fff; font-size: 1rem;">
+                              <%= request.name %>
+                            </div>
+                            <% if (request.edition) { %>
+                              <div
+                                style="font-size: 0.7rem; color: var(--color-secondary); opacity: 0.6; text-transform: uppercase;">
+                                <%= request.edition %> EDITION
+                              </div>
+                              <% } %>
+                          </td>
+                          <td style="padding: 25px;">
+                            <span class="badge-glass" style="font-size: 0.7rem; border-color: rgba(255,255,255,0.1);">
+                              <%= request.platform %>
+                            </span>
+                          </td>
+                          <td style="padding: 25px;">
+                            <% if (request.user_name) { %>
+                              <div style="font-weight: 600;">
+                                <%= request.user_name %>
+                              </div>
+                              <div style="font-size: 0.75rem; opacity: 0.4;">
+                                <%= request.user_email %>
+                              </div>
+                              <% } else { %>
+                                <div style="font-style: italic; opacity: 0.3;">
+                                  <%= typeof lang !=='undefined' && lang==='en' ? 'Unregistered Guest' : 'زائر غير مسجل'
+                                    %>
+                                </div>
+                                <% } %>
+                          </td>
+                          <td style="padding: 25px;">
+                            <span class="status-badge status-<%= request.status %>"
+                              style="padding: 6px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;">
+                              <%= request.status==='new' ? (lang==='en' ? 'New' : 'جديد' ) : request.status==='seen' ?
+                                (lang==='en' ? 'Seen' : 'تم الاطلاع' ) : request.status==='added' ? (lang==='en'
+                                ? 'Added' : 'تمت الإضافة' ) : request.status==='rejected' ? (lang==='en' ? 'Rejected'
+                                : 'مرفوض' ) : request.status %>
+                            </span>
+                          </td>
+                          <td style="padding: 25px; font-size: 0.8rem; opacity: 0.5;">
+                            <%= new Date(request.created_at).toLocaleDateString() %>
+                          </td>
+                          <td style="padding: 25px; text-align: right;">
+                            <form method="POST" action="/admin/game-requests/<%= request.id %>/status"
+                              style="display: inline;">
+                              <select name="status" onchange="this.form.submit()" class="status-select"
+                                style="background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; outline: none; cursor: pointer; transition: 0.3s; width: 140px;">
+                                <option value="new" <%=request.status==='new' ? 'selected' : '' %>><%= typeof lang
+                                    !=='undefined' && lang==='en' ? 'NEW' : 'جديد' %>
+                                </option>
+                                <option value="seen" <%=request.status==='seen' ? 'selected' : '' %>><%= typeof lang
+                                    !=='undefined' && lang==='en' ? 'SEEN' : 'تم الاطلاع' %>
+                                </option>
+                                <option value="added" <%=request.status==='added' ? 'selected' : '' %>><%= typeof lang
+                                    !=='undefined' && lang==='en' ? 'ADDED' : 'تمت الإضافة' %>
+                                </option>
+                                <option value="rejected" <%=request.status==='rejected' ? 'selected' : '' %>><%= typeof
+                                    lang !=='undefined' && lang==='en' ? 'REJECTED' : 'مرفوض' %>
+                                </option>
+                              </select>
+                            </form>
+                          </td>
+                        </tr>
+
+                        <% if (request.region || request.budget || request.notes) { %>
+                          <tr style="background: rgba(0,0,0,0.15);">
+                            <td colspan="7" style="padding: 20px 40px; border-left: 3px solid var(--color-primary);">
+                              <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                                <% if (request.region) { %>
+                                  <div class="intel-item">
+                                    <span
+                                      style="font-size: 0.65rem; opacity: 0.3; display: block; letter-spacing: 1px;">ZONE
+                                      / REGION</span>
+                                    <span style="font-size: 0.85rem; font-weight: 600;">
+                                      <%= request.region %>
+                                    </span>
+                                  </div>
+                                  <% } %>
+                                    <% if (request.budget) { %>
+                                      <div class="intel-item">
+                                        <span
+                                          style="font-size: 0.65rem; opacity: 0.3; display: block; letter-spacing: 1px;">ALLOCATED
+                                          BUDGET</span>
+                                        <span style="font-size: 0.85rem; font-weight: 600; color: #fbbf24;">
+                                          <%= request.budget %> JD
+                                        </span>
+                                      </div>
+                                      <% } %>
+                                        <% if (request.notes) { %>
+                                          <div class="intel-item" style="flex: 1;">
+                                            <span
+                                              style="font-size: 0.65rem; opacity: 0.3; display: block; letter-spacing: 1px;">ADDITIONAL
+                                              INTELLIGENCE</span>
+                                            <p
+                                              style="font-size: 0.85rem; margin: 4px 0 0; opacity: 0.7; line-height: 1.5;">
+                                              <%= request.notes %>
+                                            </p>
+                                          </div>
+                                          <% } %>
+                              </div>
+                            </td>
+                          </tr>
+                          <% } %>
+                            <% }); %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <% } else { %>
+                <div class="premium-glass" style="padding: 100px; text-align: center; border-radius: 24px;">
+                  <div class="pulse-ring-intel mb-6"
+                    style="width: 80px; height: 80px; border: 1px solid rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                    <i class="fas fa-radar fa-3x" style="opacity: 0.1;"></i>
+                  </div>
+                  <p class="no-data" style="font-size: 1.1rem; opacity: 0.4;">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'No active requests matched current filters.'
+                      : 'لا توجد طلبات نشطة تطابق الفلاتر الحالية.' %>
+                  </p>
+                </div>
+                <% } %>
+      </main>
+    </div>
+  </div>
+</section>
+
+<style>
+  .status-select:hover {
+    border-color: var(--color-primary) !important;
+    background: rgba(var(--color-primary-rgb), 0.1) !important;
+  }
+
+  .status-new {
+    background: rgba(var(--color-primary-rgb), 0.1) !important;
+    color: var(--color-primary) !important;
+    border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+  }
+
+  .status-seen {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #3b82f6 !important;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
+
+  .status-added {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #10b981 !important;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .status-rejected {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #ef4444 !important;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+</style>

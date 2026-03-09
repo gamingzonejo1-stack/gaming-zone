@@ -1,0 +1,321 @@
+/* ============================================
+   STATS REDESIGN: THE PRISM APEX
+   "Low-Profile Prismatic Glass Tiles"
+   ============================================ */
+
+.hero-stats-premium {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 80px auto;
+    padding: 0 40px;
+    max-width: 1200px;
+}
+
+/* Prism Apex Tile */
+.prism-tile {
+    position: relative;
+    flex: 1;
+    height: 140px;
+    background: rgba(10, 15, 20, 0.5);
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    /* Tighter corners for pro look */
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: flex 0.6s cubic-bezier(0.23, 1, 0.32, 1), background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Prismatic Distortion on Hover */
+.prism-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(var(--prism-accent-rgb), 0.1) 0%,
+            transparent 50%,
+            rgba(var(--prism-accent-rgb), 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.prism-tile:hover::after {
+    opacity: 1;
+}
+
+/* Accent Prism Colors */
+/* Color Tokens for distortion */
+.prism-tile.cyan {
+    --prism-accent: #2bcaff;
+    --prism-accent-rgb: 43, 202, 255;
+}
+
+.prism-tile.purple {
+    --prism-accent: #a855f7;
+    --prism-accent-rgb: 168, 85, 247;
+}
+
+.prism-tile.pink {
+    --prism-accent: #ec4899;
+    --prism-accent-rgb: 236, 72, 153;
+}
+
+/* Glass Sweep Animation */
+.prism-tile::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.05) 50%,
+            transparent 100%);
+    z-index: 2;
+    transform: translateX(-100%) skewX(-15deg);
+    animation: PrismSweep 8s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+}
+
+@keyframes PrismSweep {
+    0% {
+        transform: translateX(-100%) skewX(-15deg);
+    }
+
+    15%,
+    100% {
+        transform: translateX(200%) skewX(-15deg);
+    }
+}
+
+/* Prismatic HUD Grid Background */
+.prism-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 15px 15px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Prismatic Refraction Border */
+.prism-tile-border {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1),
+            var(--prism-accent),
+            rgba(255, 255, 255, 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.2;
+    transition: opacity 0.5s ease;
+    border-radius: 4px;
+    z-index: 3;
+}
+
+.prism-tile:hover .prism-tile-border {
+    opacity: 1;
+}
+
+/* Prismatic HUD Grid Background */
+.prism-tile .prism-grid-bg {
+    /* Changed selector to avoid conflict with ::before */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 15px 15px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Rhythmic Scanline Sweep */
+.prism-scanline {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(var(--prism-accent-rgb), 0.1) 50%,
+            transparent 100%);
+    height: 40px;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    animation: HUDScan 4s linear infinite;
+}
+
+@keyframes HUDScan {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(140px);
+    }
+}
+
+.prism-tile:hover .prism-scanline {
+    opacity: 1;
+}
+
+/* Micro HUD Labels */
+.prism-micro-tag {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 8px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    color: var(--prism-accent);
+    opacity: 0.4;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Redefined Layout for HUD clarity */
+.prism-layout {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+/* Holographic Micro-Icon */
+.prism-icon-box {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prism-icon {
+    font-size: 1.8rem;
+    color: #fff;
+    filter: drop-shadow(0 0 10px var(--prism-accent));
+    transition: transform 0.4s ease;
+}
+
+/* Data Display */
+.prism-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(var(--prism-accent-rgb), 0.5);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* Hover Interaction: Apex Expansion */
+.prism-tile:hover {
+    flex: 1.3;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    /* shadow removed */
+}
+
+.prism-tile:hover::before {
+    opacity: 1;
+}
+
+.prism-tile:hover .prism-icon {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 0 15px var(--prism-accent));
+}
+
+.prism-tile:hover .stat-label {
+    color: var(--prism-accent);
+}
+
+/* Glass Refraction Sweep */
+.prism-sweep {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    transform: skewX(-30deg);
+    pointer-events: none;
+}
+
+.prism-tile:hover .prism-sweep {
+    animation: prism-shim 1.2s infinite;
+}
+
+@keyframes prism-shim {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-stats-premium {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .prism-tile {
+        flex: none;
+        width: 100%;
+    }
+
+    .prism-tile:hover {
+        flex: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .prism-tile {
+        padding: 0 20px;
+    }
+
+    .stat-value {
+        font-size: 1.6rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+    }
+}

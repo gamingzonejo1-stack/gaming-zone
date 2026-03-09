@@ -1,0 +1,205 @@
+<div class="nexus-glass-header animate-fade-in">
+  <div class="header-content">
+    <div class="title-cluster">
+      <h1 class="premium-title"
+        data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Payment Protocols' : 'بروتوكولات الدفع' %>">
+        <i class="fas fa-credit-card"></i>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Payment Protocols' : 'بروتوكولات الدفع' %>
+      </h1>
+      <div class="title-underline"></div>
+    </div>
+    <p class="premium-subtitle">
+      <%= typeof lang !=='undefined' && lang==='en'
+        ? 'Define and manage checkout payment gateways and confirmation requirements.'
+        : 'تحديد وإدارة بوابات دفع الطلبات ومتطلبات التأكيد.' %>
+    </p>
+  </div>
+  <div class="header-controls">
+    <div class="search-orb">
+      <input type="text"
+        placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Locate gateway...' : 'تحديد موقع البوابة...' %>">
+      <i class="fas fa-search"></i>
+    </div>
+  </div>
+</div>
+
+<div class="add-product-card">
+  <h2>
+    <%= typeof lang !=='undefined' && lang==='en' ? 'Add New Payment Method' : 'إضافة طريقة دفع جديدة' %>
+  </h2>
+  <form action="/admin/payment-methods/add" method="POST" class="product-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pm_name_ar">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Name (Arabic)' : 'الاسم (عربي)' %> *
+        </label>
+        <input type="text" id="pm_name_ar" name="name_ar" required>
+      </div>
+      <div class="form-group">
+        <label for="pm_name_en">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Name (English)' : 'الاسم (إنجليزي)' %> *
+        </label>
+        <input type="text" id="pm_name_en" name="name_en" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pm_instructions_ar">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Instructions (Arabic)' : 'التعليمات (عربي)' %>
+        </label>
+        <textarea id="pm_instructions_ar" name="instructions_ar" rows="3"
+          placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Payment instructions...' : 'تعليمات الدفع...' %>"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="pm_instructions_en">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Instructions (English)' : 'التعليمات (إنجليزي)' %>
+        </label>
+        <textarea id="pm_instructions_en" name="instructions_en" rows="3"
+          placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Payment instructions...' : 'Payment instructions...' %>"></textarea>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pm_fee_amount">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Fixed Fee (JD)' : 'رسوم ثابتة (JD)' %>
+        </label>
+        <input type="number" id="pm_fee_amount" name="fee_amount" step="0.01" value="0" min="0">
+      </div>
+      <div class="form-group">
+        <label for="pm_fee_percent">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Percentage Fee (%)' : 'رسوم نسبة مئوية (%)' %>
+        </label>
+        <input type="number" id="pm_fee_percent" name="fee_percent" step="0.01" value="0" min="0" max="100">
+      </div>
+      <div class="form-group">
+        <label for="pm_display_order">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+        </label>
+        <input type="number" id="pm_display_order" name="display_order" value="0" min="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="requires_proof" checked>
+          <span>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Requires Payment Proof' : 'يتطلب إثبات دفع' %>
+          </span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="active" checked>
+          <span>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+          </span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn-primary">
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Add Payment Method' : 'إضافة طريقة دفع' %>
+    </button>
+  </form>
+</div>
+
+<div class="products-list">
+  <h2>
+    <%= typeof lang !=='undefined' && lang==='en' ? 'Current Payment Methods' : 'طرق الدفع الحالية' %>
+  </h2>
+  <% if (typeof paymentMethods !=='undefined' && paymentMethods && paymentMethods.length> 0) { %>
+    <div class="products-table">
+      <% paymentMethods.forEach((method, index)=> { %>
+        <div class="product-row animate-slide-up" data-id="<%= method.id %>"
+          style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+          <form action="/admin/payment-methods/<%= method.id %>/update" method="POST" class="edit-product-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Name (AR)' : 'الاسم (عربي)' %>
+                </label>
+                <input type="text" name="name_ar" value="<%= method.name_ar || '' %>" required>
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Name (EN)' : 'الاسم (إنجليزي)' %>
+                </label>
+                <input type="text" name="name_en" value="<%= method.name_en || '' %>" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Instructions (AR)' : 'التعليمات (عربي)' %>
+                </label>
+                <textarea name="instructions_ar" rows="2"><%= method.instructions_ar || '' %></textarea>
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Instructions (EN)' : 'التعليمات (إنجليزي)' %>
+                </label>
+                <textarea name="instructions_en" rows="2"><%= method.instructions_en || '' %></textarea>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Fixed Fee (JD)' : 'رسوم ثابتة (JD)' %>
+                </label>
+                <input type="number" name="fee_amount" value="<%= method.fee_amount || 0 %>" step="0.01" min="0">
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Percentage Fee (%)' : 'رسوم نسبة مئوية (%)' %>
+                </label>
+                <input type="number" name="fee_percent" value="<%= method.fee_percent || 0 %>" step="0.01" min="0"
+                  max="100">
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+                </label>
+                <input type="number" name="display_order" value="<%= method.display_order || 0 %>" min="0">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="requires_proof" <%=method.requires_proof===1 ? 'checked' : '' %>>
+                  <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Requires Proof' : 'يتطلب إثبات' %>
+                  </span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="active" <%=method.active===1 ? 'checked' : '' %>>
+                  <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+                  </span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-save">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Save' : 'حفظ' %>
+                </button>
+                <button type="button" class="btn-delete" onclick="deletePaymentMethod(<%= method.id %>)">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Delete' : 'حذف' %>
+                </button>
+                <form action="/admin/payment-methods/<%= method.id %>/toggle" method="POST" style="display: inline;">
+                  <button type="submit" class="btn-secondary">
+                    <%= method.active===1 ? (typeof lang !=='undefined' && lang==='en' ? 'Disable' : 'تعطيل' ) : (typeof
+                      lang !=='undefined' && lang==='en' ? 'Enable' : 'تفعيل' ) %>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </form>
+        </div>
+        <% }); %>
+    </div>
+    <% } else { %>
+      <p>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'No payment methods added yet.' : 'لم تتم إضافة طرق دفع بعد.' %>
+      </p>
+      <% } %>
+</div>

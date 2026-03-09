@@ -1,0 +1,366 @@
+<div class="marketing-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title"
+          data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Campaign Architect' : 'مهندس الحملات' %>">
+          <i class="fas fa-rocket"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Campaign Architect' : 'مهندس الحملات' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en'
+          ? 'Engineer fiscal incentives and orchestrate global discount parameters.'
+          : 'هندسة الحوافز المالية وتنظيم معايير الخصم العالمية.' %>
+      </p>
+    </div>
+    <div class="header-controls">
+      <div class="search-orb">
+        <input type="text"
+          placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Scan campaigns...' : 'مسح الحملات...' %>">
+        <i class="fas fa-radar"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architect Surface (Add New) -->
+  <div class="nexus-card architect-card">
+    <div class="card-header-v2">
+      <i class="fas fa-plus-circle"></i>
+      <h3>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'New Campaign Sequence' : 'تسلسل حملة جديد' %>
+      </h3>
+    </div>
+    <form action="/admin/discounts/add" method="POST" class="nexus-form">
+      <div class="dual-row">
+        <div class="form-group">
+          <label>Target Product</label>
+          <select name="product_id" required class="nexus-select">
+            <% if (typeof products !=='undefined' && products) { %>
+              <% products.forEach(product=> { %>
+                <option value="<%= product.id %>">
+                  <%= typeof lang !=='undefined' && lang==='en' ? (product.name_en || product.name_ar) :
+                    (product.name_ar || product.name_en) %>
+                </option>
+                <% }); %>
+                  <% } %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Yield Reduction (%)</label>
+          <div class="input-glow-wrapper">
+            <input type="number" name="percentage" min="1" max="100" required placeholder="15">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+      </div>
+      <div class="dual-row">
+        <div class="form-group">
+          <label>Activation Timestamp</label>
+          <input type="datetime-local" name="starts_at" required class="nexus-input">
+        </div>
+        <div class="form-group">
+          <label>Expiration Timestamp</label>
+          <input type="datetime-local" name="ends_at" required class="nexus-input">
+        </div>
+      </div>
+      <div class="form-footer">
+        <button type="submit" class="admin-btn-primary full-width">
+          <i class="fas fa-rocket"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'INITIATE CAMPAIGN' : 'بدء الحملة' %>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Active Sequences Grid -->
+  <div class="campaign-grid">
+    <div class="grid-header">
+      <i class="fas fa-layer-group"></i>
+      <h3>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Active Incentive Sequences' : 'تسلسلات الحوافز النشطة' %>
+      </h3>
+    </div>
+
+    <% if (typeof discounts !=='undefined' && discounts && discounts.length> 0) { %>
+      <div class="nexus-grid">
+        <% discounts.forEach((discount, index)=> { %>
+          <div class="campaign-card <%= discount.active ? 'nexus-glow-green' : 'nexus-glow-red' %> animate-slide-up"
+            style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+            <form action="/admin/discounts/<%= discount.id %>/update" method="POST" class="card-inner-form">
+              <div class="campaign-header">
+                <div class="campaign-info">
+                  <h4 class="product-title">
+                    <%= typeof lang !=='undefined' && lang==='en' ? (discount.product_name_en ||
+                      discount.product_name_ar) : (discount.product_name_ar || discount.product_name_en) %>
+                  </h4>
+                  <span class="campaign-id">ID: #<%= discount.id %></span>
+                </div>
+                <div class="percentage-badge">
+                  <span class="perc-val">
+                    <%= discount.percentage %>%
+                  </span>
+                  <span class="perc-label">OFF</span>
+                </div>
+              </div>
+
+              <div class="campaign-body">
+                <div class="nexus-input-group">
+                  <label>Percentage</label>
+                  <input type="number" name="percentage" value="<%= discount.percentage %>" min="1" max="100" required>
+                </div>
+
+                <div class="timeline-nexus">
+                  <div class="time-bit">
+                    <label><i class="fas fa-play-circle"></i> START</label>
+                    <input type="datetime-local" name="starts_at"
+                      value="<%= discount.starts_at ? new Date(discount.starts_at).toISOString().slice(0, 16) : '' %>">
+                  </div>
+                  <div class="time-bit">
+                    <label><i class="fas fa-stop-circle"></i> END</label>
+                    <input type="datetime-local" name="ends_at"
+                      value="<%= discount.ends_at ? new Date(discount.ends_at).toISOString().slice(0, 16) : '' %>">
+                  </div>
+                </div>
+
+                <div class="toggle-nexus">
+                  <label class="nexus-switch">
+                    <input type="checkbox" name="active" <%=discount.active===1 ? 'checked' : '' %>>
+                    <span class="slider"></span>
+                  </label>
+                  <span>CAMPAIGN ACTIVE</span>
+                </div>
+              </div>
+
+              <div class="campaign-footer">
+                <button type="submit" class="btn-nexus-save-v2">
+                  <i class="fas fa-sync-alt"></i> SYNC
+                </button>
+                <button type="button" class="btn-nexus-delete-v2" data-id="<%= discount.id %>"
+                  onclick="deleteDiscount(this.dataset.id)">
+                  <i class="fas fa-trash-alt"></i> PURGE
+                </button>
+              </div>
+            </form>
+          </div>
+          <% }); %>
+      </div>
+      <% } else { %>
+        <div class="nexus-empty-state">
+          <div class="empty-glow"></div>
+          <i class="fas fa-tags"></i>
+          <h3>No Campaigns Found</h3>
+          <p>The marketplace is operating at baseline pricing protocols.</p>
+        </div>
+        <% } %>
+  </div>
+</div>
+
+<style>
+  .architect-card {
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px dashed rgba(34, 211, 238, 0.3);
+  }
+
+  .card-header-v2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: var(--admin-accent-cyan);
+  }
+
+  .card-header-v2 h3 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .input-glow-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-glow-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .input-suffix {
+    position: absolute;
+    right: 15px;
+    font-weight: 900;
+    color: var(--admin-accent-cyan);
+  }
+
+  .grid-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: #fff;
+  }
+
+  .grid-header h3 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .nexus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+  }
+
+  .campaign-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    /* animation & blur removed for scroll performance */
+    transition: 0.3s;
+  }
+
+  .campaign-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+  }
+
+  .card-inner-form {
+    padding: 25px;
+  }
+
+  .campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .product-title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .campaign-id {
+    font-size: 0.7rem;
+    color: var(--admin-text-muted);
+    font-family: monospace;
+  }
+
+  .percentage-badge {
+    background: linear-gradient(135deg, var(--admin-accent-cyan), #0891b2);
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* shadow removed */
+  }
+
+  .perc-val {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #000;
+  }
+
+  .perc-label {
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: #000;
+    margin-top: -4px;
+  }
+
+  .campaign-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .timeline-nexus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .time-bit label {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+    margin-bottom: 5px;
+  }
+
+  .time-bit input {
+    width: 100%;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 6px;
+    color: #fff;
+  }
+
+  .toggle-nexus {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--admin-text-secondary);
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+  }
+
+  .campaign-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-nexus-save-v2 {
+    background: var(--admin-accent-cyan);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.8rem;
+  }
+
+  .btn-nexus-save-v2:hover {
+    /* shadow removed */
+    transform: scale(1.02);
+  }
+
+  .btn-nexus-delete-v2 {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-nexus-delete-v2:hover {
+    background: #ef4444;
+    color: #fff;
+  }
+</style>

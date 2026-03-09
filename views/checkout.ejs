@@ -1,0 +1,404 @@
+<link rel="stylesheet" href="/premium-ui.css">
+
+<main class="checkout-page-new"
+  style="padding: 120px 0; background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.05) 0%, transparent 70%);">
+  <div class="checkout-container container">
+    <div class="section-header center-text mb-12 flex flex-col items-center">
+      <h1 class="checkout-title text-prism h-glitch text-5xl"
+        data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Secure Finalization' : 'تأكيد العملية النهائي' %>">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Secure Finalization' : 'تأكيد العملية النهائي' %>
+      </h1>
+      <div class="subtitle mt-3">
+        <%= lang==='en' ? 'Authorized Strategic Deployment' : 'نشر استراتيجي مفوض' %>
+      </div>
+    </div>
+
+    <% if (typeof error !=='undefined' && error) { %>
+      <div class="checkout-error glass-panel mb-8 p-6 flex items-center gap-4 reveal-on-scroll"
+        style="border-left: 4px solid #ef4444;">
+        <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+        <span class="text-red-500 font-bold">
+          <%= error %>
+        </span>
+      </div>
+      <% } %>
+
+        <% if (typeof order !=='undefined' && order && order.cart && order.cart.length> 0) { %>
+          <div class="cart-layout">
+            <!-- Left Column: Operations -->
+            <div class="checkout-left stagger-container">
+              <!-- Items Review -->
+              <div class="checkout-section feature-card-glass mb-8 reveal-on-scroll">
+                <h2 class="section-title text-prism mb-6">
+                  <i class="fas fa-list-check mr-2"></i>
+                  <%= lang==='en' ? 'Asset Audit' : 'تدقيق الأصول' %>
+                </h2>
+
+                <div class="checkout-items-list space-y-4">
+                  <% order.cart.forEach((item)=> {
+                    const productName = lang === 'en' ? (item.name_en || item.name_ar || item.name) : (item.name_ar ||
+                    item.name_en || item.name);
+                    %>
+                    <div class="cart-node-premium small"
+                      style="grid-template-columns: 80px 1fr auto; padding: 15px; border-radius: 15px;">
+                      <div class="item-image-premium" style="width: 80px; height: 80px; border-radius: 12px;">
+                        <img src="<%= item.image_url || '/images/placeholder.png' %>" alt="<%= productName %>">
+                      </div>
+                      <div class="item-data">
+                        <h4 class="font-bold text-sm">
+                          <%= productName %>
+                        </h4>
+                        <div class="flex gap-2 mt-2">
+                          <span class="badge-glass text-2xs">
+                            <%= item.platform %>
+                          </span>
+                          <span class="text-2xs opacity-50">
+                            <%= item.type %>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="item-price text-right">
+                        <div class="text-xs opacity-40">Qty: <%= item.quantity %>
+                        </div>
+                        <div class="text-prism font-black">
+                          <%= (item.price_jd * item.quantity).toFixed(2) %> JD
+                        </div>
+                      </div>
+                    </div>
+                    <% }); %>
+                </div>
+              </div>
+
+              <!-- Payment Method Cards -->
+              <div class="checkout-section feature-card-glass mb-8 reveal-on-scroll">
+                <h2 class="section-title text-prism mb-6">
+                  <i class="fas fa-credit-card mr-2"></i>
+                  <%= lang==='en' ? 'Select Acquisition Protocol' : 'اختر بروتوكول الاستحواذ' %>
+                </h2>
+
+                <div class="payment-grid-nexus" id="payment-methods-grid">
+                  <% if (typeof paymentMethods !=='undefined' && paymentMethods.length> 0) { %>
+                    <% paymentMethods.forEach(method=> {
+                      const methodName = lang === 'en' ? (method.name_en || method.name_ar) : (method.name_ar ||
+                      method.name_en);
+                      const icon = method.icon || 'fas fa-wallet';
+                      %>
+                      <div class="payment-node-card reveal-on-scroll" data-method-id="<%= method.id %>"
+                        onclick="selectPaymentCard(this)">
+                        <div class="node-check-overlay">
+                          <i class="fas fa-check"></i>
+                        </div>
+                        <div class="node-icon-vortex">
+                          <i class="<%= icon %>"></i>
+                        </div>
+                        <span class="node-label-premium">
+                          <%= methodName %>
+                        </span>
+                        <% if (method.fee_percent> 0 || method.fee_amount > 0) { %>
+                          <div class="text-2xs mt-2 opacity-40">
+                            + Fee: <%= method.fee_percent> 0 ? method.fee_percent + '%' : '' %>
+                              <%= method.fee_amount> 0 ? ' + ' + method.fee_amount + ' JD' : '' %>
+                          </div>
+                          <% } %>
+                      </div>
+                      <% }); %>
+                        <% } %>
+                </div>
+
+                <!-- Hidden Select for existing JS compatibility -->
+                <select id="payment-method-select" class="hidden">
+                  <option value="">--</option>
+                  <% paymentMethods.forEach(method=> {
+                    const methodName = lang === 'en' ? (method.name_en || method.name_ar) : (method.name_ar ||
+                    method.name_en);
+                    const cleanValue = methodName.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/\s+/g,
+                    '').substring(0, 20) || 'method' + method.id;
+                    %>
+                    <option value="<%= cleanValue %>" data-method-id="<%= method.id %>"
+                      data-fee-amount="<%= method.fee_amount || 0 %>" data-fee-percent="<%= method.fee_percent || 0 %>"
+                      data-requires-proof="<%= method.requires_proof %>">
+                    </option>
+                    <% }); %>
+                </select>
+
+                <!-- Instructions -->
+                <div class="payment-instructions-container mt-6 p-6 border border-white/5 rounded-2xl bg-black/20">
+                  <div class="instructions-placeholder text-center opacity-40 text-sm" id="instructions-placeholder">
+                    <%= lang==='en' ? 'Select a protocol to view authentication steps'
+                      : 'اختر بروتوكولاً لعرض خطوات المصادقة' %>
+                  </div>
+                  <% paymentMethods.forEach(method=> {
+                    const details = lang === 'en' ? (method.details_en || method.instructions_en || '') :
+                    (method.details_ar || method.instructions_ar || '');
+                    const methodName = lang === 'en' ? (method.name_en || method.name_ar) : (method.name_ar ||
+                    method.name_en);
+                    const cleanValue = methodName.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/\s+/g,
+                    '').substring(0, 20) || 'method' + method.id;
+                    %>
+                    <div class="payment-instruction-block hidden" data-method="<%= cleanValue %>">
+                      <div class="flex items-start gap-4">
+                        <div
+                          class="h-10 w-10 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                          <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="text-sm leading-relaxed opacity-80">
+                          <%- details.replace(/\n/g, '<br>' ) %>
+                        </div>
+                      </div>
+                    </div>
+                    <% }); %>
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="checkout-section feature-card-glass reveal-on-scroll">
+                <div class="quantum-input-group">
+                  <span class="quantum-label">
+                    <%= lang==='en' ? 'Operational Notes' : 'ملاحظات تشغيلية' %>
+                  </span>
+                  <textarea id="order-notes" class="quantum-input" rows="3"
+                    placeholder="<%= lang === 'en' ? 'Special deployment instructions...' : 'تعليمات نشر خاصة...' %>"><%= order.notes || '' %></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Summary Vortex -->
+            <aside class="checkout-right stagger-container">
+              <div class="checkout-summary-vortex reveal-on-scroll">
+                <div class="vortex-title-area">
+                  <h2 class="text-prism text-xl font-black uppercase tracking-widest">
+                    <%= lang==='en' ? 'VALUATION CORE' : 'قلب التقييم' %>
+                  </h2>
+                </div>
+
+                <div class="vortex-details space-y-4">
+                  <div class="stat-row flex justify-between opacity-60 text-sm">
+                    <span>
+                      <%= lang==='en' ? 'Gross Subtotal' : 'المجموع الإجمالي' %>
+                    </span>
+                    <span>
+                      <%= (order.subtotal_jd || 0).toFixed(2) %> JD
+                    </span>
+                  </div>
+
+                  <% if (order.discount_code) { %>
+                    <div class="stat-row flex justify-between text-cyan-400 text-sm">
+                      <span>
+                        <%= lang==='en' ? 'Signal Override (Discount)' : 'تجاوز الإشارة (خصم)' %>
+                      </span>
+                      <span>-<%= (order.discount_amount_jd || 0).toFixed(2) %> JD</span>
+                    </div>
+                    <% } %>
+
+                      <div class="stat-row flex justify-between text-red-400 text-sm hidden" id="payment-fee-row">
+                        <span>
+                          <%= lang==='en' ? 'Protocol Fee' : 'رسوم البروتوكول' %>
+                        </span>
+                        <span id="payment-fee-amount">0.00 JD</span>
+                      </div>
+
+                      <div class="vortex-total-block">
+                        <div class="text-2xs uppercase tracking-widest opacity-40 mb-2">
+                          <%= lang==='en' ? 'Authorized Total' : 'الإجمالي المفوض' %>
+                        </div>
+                        <span class="vortex-total-val text-prism" id="final-total-amount">
+                          <%= (order.total_jd || 0).toFixed(2) %> JD
+                        </span>
+                      </div>
+
+                      <!-- Discount Application -->
+                      <% if (!order.discount_code) { %>
+                        <div class="quantum-input-group mt-6">
+                          <input type="text" id="discount-code-input" class="quantum-input"
+                            placeholder="<%= lang==='en' ? 'Signal Hook (Promo)' : 'كود الخصم' %>"
+                            style="padding-right: 80px !important;">
+                          <button onclick="applyDiscount()"
+                            class="absolute right-2 top-2 bottom-2 px-4 bg-cyan-500 text-black font-bold rounded-xl hover:bg-white transition-all">
+                            <i class="fas fa-bolt"></i>
+                          </button>
+                        </div>
+                        <% } %>
+                </div>
+
+                <!-- Wallet Toggle -->
+                <% if (typeof walletBalance !=='undefined' && walletBalance> 0) { %>
+                  <div class="wallet-nexus mt-8 p-4 border border-cyan-500/20 rounded-2xl bg-cyan-500/5">
+                    <label class="flex items-center justify-between cursor-pointer">
+                      <div class="flex items-center gap-3">
+                        <i class="fas fa-wallet text-cyan-400"></i>
+                        <span class="text-xs font-bold uppercase">
+                          <%= lang==='en' ? 'Drain Wallet' : 'سحب من المحفظة' %>
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-4">
+                        <span class="text-xs opacity-60 font-mono">
+                          <%= walletBalance.toFixed(2) %> JD
+                        </span>
+                        <input type="checkbox" id="use-wallet-checkbox" class="hidden">
+                        <div class="toggle-switch-nexus" onclick="toggleWallet()">
+                          <div class="toggle-knob"></div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <% } %>
+
+                    <!-- Action Forms -->
+                    <div class="submission-nexus mt-10">
+                      <!-- Proof Required Form -->
+                      <form id="checkout-form-proof" action="/checkout/submit" method="POST"
+                        enctype="multipart/form-data" class="hidden bounce-in">
+                        <input type="hidden" name="payment_method_id" id="proof-payment-method-id">
+                        <input type="hidden" name="use_wallet" id="proof-use-wallet" value="0">
+
+                        <div class="proof-node mb-6">
+                          <div class="quantum-input-group">
+                            <span class="quantum-label">
+                              <%= lang==='en' ? 'Authentication Proof' : 'إثبات المصادقة' %>
+                            </span>
+                            <label for="proof-file"
+                              class="quantum-input flex items-center justify-between cursor-pointer">
+                              <span id="proof-file-name" class="opacity-40 text-xs">Choose evidence file...</span>
+                              <i class="fas fa-upload opacity-40"></i>
+                            </label>
+                            <input type="file" id="proof-file" name="proof" class="hidden" onchange="handleFile(this)">
+                          </div>
+                        </div>
+
+                        <button type="submit" class="btn-premium primary w-full h-16 text-lg">
+                          <%= lang==='en' ? 'DEPLOY PAYMENT' : 'نشر الدفعة' %>
+                            <i class="fas fa-rocket ml-3"></i>
+                        </button>
+                      </form>
+
+                      <!-- No Proof Required Form -->
+                      <form id="checkout-form-no-proof" action="/checkout/submit" method="POST"
+                        class="hidden bounce-in">
+                        <input type="hidden" name="payment_method_id" id="no-proof-payment-method-id">
+                        <input type="hidden" name="use_wallet" id="no-proof-use-wallet" value="0">
+
+                        <button type="submit" class="btn-premium primary w-full h-16 text-lg">
+                          <%= lang==='en' ? 'FINALIZE PROTOCOL' : 'إنهاء البروتوكول' %>
+                            <i class="fas fa-check-double ml-3"></i>
+                        </button>
+                      </form>
+
+                      <div class="placeholder-action text-center opacity-20 text-xs uppercase tracking-tighter"
+                        id="no-method-placeholder">
+                        Select acquire protocol to finalize
+                      </div>
+                    </div>
+              </div>
+            </aside>
+          </div>
+          <% } else { %>
+            <div class="checkout-empty glass-panel p-20 text-center reveal-on-scroll">
+              <i class="fas fa-ghost text-6xl opacity-20 mb-6"></i>
+              <p class="text-xl opacity-60 mb-8">
+                <%= lang==='en' ? 'Order data stream has gone cold.' : 'انقطع تدفق بيانات الطلب.' %>
+              </p>
+              <a href="/cart" class="btn-crystal secondary px-10 h-14 uppercase tracking-widest">Return to Nexus</a>
+            </div>
+            <% } %>
+  </div>
+</main>
+
+<style>
+  .toggle-switch-nexus {
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    position: relative;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .toggle-switch-nexus.active {
+    background: var(--accent-cyan);
+    border-color: rgba(6, 182, 212, 0.5);
+    /* shadow removed */
+  }
+
+  .toggle-knob {
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .toggle-switch-nexus.active .toggle-knob {
+    left: 22px;
+    /* shadow removed */
+  }
+
+  .badge-glass {
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--accent-cyan);
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  window.checkoutData = {
+    order: <% - typeof order !== 'undefined' && order ? JSON.stringify(order) : 'null' %>,
+    paymentMethods: <% - typeof paymentMethods !== 'undefined' && paymentMethods ? JSON.stringify(paymentMethods) : '[]' %>,
+    walletBalance: <% - typeof walletBalance !== 'undefined' ? walletBalance : 0 %>,
+    lang: <% - JSON.stringify(typeof lang !== 'undefined' && lang === 'en' ? 'en' : 'ar') %>
+    };
+
+  function selectPaymentCard(el) {
+    const methodId = el.dataset.methodId;
+    document.querySelectorAll('.payment-node-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+
+    // Sync with hidden select
+    const select = document.getElementById('payment-method-select');
+    const option = Array.from(select.options).find(o => o.dataset.methodId === methodId);
+    if (option) {
+      select.value = option.value;
+      select.dispatchEvent(new Event('change'));
+    }
+
+    document.getElementById('no-method-placeholder').style.display = 'none';
+  }
+
+  function toggleWallet() {
+    const checkbox = document.getElementById('use-wallet-checkbox');
+    const switchEl = document.querySelector('.toggle-switch-nexus');
+    checkbox.checked = !checkbox.checked;
+    switchEl.classList.toggle('active', checkbox.checked);
+    checkbox.dispatchEvent(new Event('change'));
+  }
+
+  function handleFile(input) {
+    const label = document.getElementById('proof-file-name');
+    if (input.files && input.files[0]) {
+      label.textContent = input.files[0].name;
+      label.classList.remove('opacity-40');
+      label.classList.add('text-cyan-400', 'font-bold');
+    } else {
+      label.textContent = 'Choose evidence file...';
+      label.classList.add('opacity-40');
+</script>
+<script src="/checkout.js"></script>
+<script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.GZAnalytics && window.checkoutData && window.checkoutData.order) {
+          window.GZAnalytics.trackEvent('checkout_start', {
+            order_id: window.checkoutData.order.id,
+            total_jd: window.checkoutData.order.total_jd
+          });
+        }
+      });
+</script>

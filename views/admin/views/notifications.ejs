@@ -1,0 +1,219 @@
+<div class="view-header animate-fade-in">
+    <div class="header-content">
+        <h2 class="view-title">
+            <i class="fas fa-bell title-icon"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Notifications' : 'الإشعارات' %>
+        </h2>
+        <p class="view-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'View system alerts and activity logs.'
+                : 'عرض تنبيهات النظام وسجلات النشاط.' %>
+        </p>
+    </div>
+</div>
+
+<div class="notifications-container animate-slide-up">
+    <% if (typeof notifications !=='undefined' && notifications.length> 0) { %>
+        <div class="logs-grid">
+            <% notifications.forEach(log=> { %>
+                <div class="log-card glass-card">
+                    <div class="log-type-indicator <%= log.type %>"></div>
+                    <div class="log-content">
+                        <div class="log-header">
+                            <span class="log-timestamp">
+                                <%= new Date(log.created_at).toLocaleString() %>
+                            </span>
+                            <span class="log-tag">
+                                <%= log.type.toUpperCase() %>
+                            </span>
+                        </div>
+                        <p class="log-message">
+                            <%= log.message %>
+                        </p>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+        <% } else { %>
+            <div class="nexus-empty-state glass-card">
+                <div class="radar-scan">
+                    <div class="radar-line"></div>
+                    <div class="radar-circle"></div>
+                    <div class="radar-circle"></div>
+                </div>
+                <h3 class="empty-title">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'No Notifications' : 'لا توجد إشعارات' %>
+                </h3>
+                <p class="empty-desc">
+                    <%= typeof lang !=='undefined' && lang==='en'
+                        ? 'There are no notifications to display at the moment.'
+                        : 'لا توجد إشعارات لعرضها في الوقت الحالي.' %>
+                </p>
+            </div>
+            <% } %>
+</div>
+
+<style>
+    .notifications-container {
+        padding-top: 20px;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nexus-empty-state {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 30px;
+        background: rgba(15, 23, 42, 0.2);
+    }
+
+    .radar-scan {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        margin-bottom: 30px;
+        border: 2px solid rgba(6, 182, 212, 0.2);
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .radar-line {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 50%;
+        height: 2px;
+        background: linear-gradient(to right, transparent, #06b6d4);
+        transform-origin: left center;
+        animation: rotate 3s linear infinite;
+        /* shadow removed */
+    }
+
+    .radar-circle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(6, 182, 212, 0.1);
+        border-radius: 50%;
+    }
+
+    .radar-circle:nth-child(2) {
+        width: 40%;
+        height: 40%;
+    }
+
+    .radar-circle:nth-child(3) {
+        width: 70%;
+        height: 70%;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .empty-title {
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+    }
+
+    .empty-desc {
+        color: #64748b;
+        font-size: 1rem;
+        max-width: 400px;
+        line-height: 1.6;
+    }
+
+    .logs-grid {
+        display: grid;
+        gap: 15px;
+    }
+
+    .log-card {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        border-radius: 15px;
+        background: rgba(15, 23, 42, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .log-type-indicator {
+        width: 4px;
+        border-radius: 2px;
+        background: #64748b;
+    }
+
+    .log-type-indicator.error {
+        background: #ef4444;
+        /* shadow removed */
+    }
+
+    .log-type-indicator.success {
+        background: #10b981;
+        /* shadow removed */
+    }
+
+    .log-type-indicator.warning {
+        background: #f59e0b;
+        /* shadow removed */
+    }
+
+    .log-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .log-timestamp {
+        color: #64748b;
+        font-size: 0.8rem;
+        font-family: monospace;
+    }
+
+    .log-tag {
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+    }
+
+    .log-message {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slide-up {
+        animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+</style>

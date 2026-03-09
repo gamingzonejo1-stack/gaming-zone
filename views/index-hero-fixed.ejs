@@ -1,0 +1,134 @@
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-wrapper">
+            <div class="hero-left">
+                <h1 class="hero-title hero-title-glow" id="hero-title">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Digital accounts & products at the best prices'
+                        : 'حسابات وألعاب رقمية بأرخص الأسعار' %>
+                </h1>
+                <p class="hero-platforms fade-in-delay-1">PS5 • PS4 • Xbox • PC</p>
+                <p class="hero-description fade-in-delay-2">
+                    <%= typeof lang !=='undefined' && lang==='en'
+                        ? 'Best offers on PlayStation 5, PlayStation 4, Xbox, PC, and PS Plus accounts'
+                        : 'أفضل العروض على حسابات PlayStation 5, PlayStation 4, Xbox, PC, و PS Plus' %>
+                </p>
+
+                <!-- Trust Block with Animated Counter -->
+                <div class="trust-block fade-in-delay-2"
+                    dir="<%= typeof lang !== 'undefined' && lang === 'en' ? 'ltr' : 'rtl' %>">
+                    <div class="trust-badge">
+                        <% if (typeof lang !=='undefined' && lang==='en' ) { %>
+                            <span class="trust-label">Trusted by</span>
+                            <span class="trust-counter" id="trust-counter" dir="ltr">0</span>
+                            <span class="trust-label-suffix">customers</span>
+                            <% } else { %>
+                                <span class="trust-label">موثوق به من أكثر من</span>
+                                <span class="trust-counter" id="trust-counter-ar" dir="ltr">0</span>
+                                <span class="trust-label-suffix">عميل</span>
+                                <% } %>
+                    </div>
+                    <div class="rating-badge">
+                        <span class="rating-star-icon">★</span>
+                        <span class="rating-value">4.8/5</span>
+                    </div>
+                </div>
+
+                <!-- Category Cards Row with SVG Icons -->
+                <div class="hero-categories fade-in-delay-3">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <div class="category-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Digital Products' : 'منتجات رقمية' %>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </div>
+                        <div class="category-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Games' : 'ألعاب' %>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="category-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? '1000+ Customers' : 'أكثر من 1000 عميل' %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hero-cta fade-in-delay-4">
+                    <a href="#hot-deals" class="btn btn-primary btn-lg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2v20M17 7l-5-5-5 5M17 17l-5 5-5-5"></path>
+                        </svg>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Hot Deals' : 'عروض نار' %>
+                    </a>
+                    <a href="/products" class="btn btn-secondary btn-lg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Browse Games' : 'تصفح الألعاب' %>
+                    </a>
+                </div>
+
+                <!-- Trust Bullets Row with SVG Icons -->
+                <div class="trust-strip fade-in-delay-5">
+                    <div class="trust-item trust-item-1">
+                        <span class="trust-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </span>
+                        <span class="trust-text">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Fast Delivery' : 'تسليم سريع' %>
+                        </span>
+                    </div>
+                    <div class="trust-item trust-item-2">
+                        <span class="trust-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </span>
+                        <span class="trust-text">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Warranty Based on Account Type'
+                                : 'ضمان حسب نوع الحساب' %>
+                        </span>
+                    </div>
+                    <div class="trust-item trust-item-3">
+                        <span class="trust-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="trust-text">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Fast Support' : 'دعم سريع' %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

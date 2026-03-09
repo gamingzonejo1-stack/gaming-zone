@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Aurora Demo - Mayer Gaming</title>
+    <link rel="stylesheet" href="design-tokens.css">
+    <link rel="stylesheet" href="visual-effects.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="product-cards.css">
+    <link rel="stylesheet" href="premium-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--gradient-aurora);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: nexus-pulse 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .color-card {
+            background: var(--glass-medium);
+            backdrop-filter: var(--blur-lg);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow-aurora);
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .swatch-primary {
+            background: var(--color-primary);
+        }
+
+        .swatch-secondary {
+            background: var(--color-secondary);
+        }
+
+        .swatch-accent {
+            background: var(--color-accent);
+        }
+
+        .swatch-highlight {
+            background: var(--color-highlight);
+        }
+
+        .products-preview {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            background: var(--gradient-text-aurora);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .button-showcase {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 60px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Quantum Aurora Background System -->
+    <div class="quantum-particles-container">
+        <div class="quantum-particles"></div>
+    </div>
+    <div class="aurora-mesh"></div>
+    <div class="holo-orb holo-orb-1"></div>
+    <div class="holo-orb holo-orb-2"></div>
+    <div class="holo-orb holo-orb-3"></div>
+    <div class="holo-orb holo-orb-4"></div>
+
+    <div class="demo-container">
+        <!-- Hero Section -->
+        <div class="hero nexus-slide-up">
+            <h1>Quantum Aurora</h1>
+            <p>Your Mayer Gaming has been transformed with ultra-premium colors and stunning effects</p>
+            <div class="button-showcase">
+                <button class="btn-premium primary ripple">
+                    <i class="fas fa-rocket"></i> Primary Button
+                </button>
+                <button class="btn-premium secondary ripple">
+                    <i class="fas fa-star"></i> Secondary Button
+                </button>
+                <button class="btn-premium outline ripple">
+                    <i class="fas fa-heart"></i> Outline Button
+                </button>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <h2 class="section-title nexus-slide-up">Color Palette</h2>
+        <div class="color-palette">
+            <div class="color-card nexus-slide-up" style="animation-delay: 0.1s">
+                <div class="color-swatch swatch-primary"></div>
+                <h3>Electric Teal</h3>
+                <p style="color: var(--text-muted);">#0DE8DF</p>
+                <p style="font-size: 0.9rem;">Primary actions & highlights</p>
+            </div>
+
+            <div class="color-card nexus-slide-up" style="animation-delay: 0.2s">
+                <div class="color-swatch swatch-secondary"></div>
+                <h3>Deep Purple</h3>
+                <p style="color: var(--text-muted);">#8B5CF6</p>
+                <p style="font-size: 0.9rem;">Secondary elements</p>
+            </div>
+
+            <div class="color-card nexus-slide-up" style="animation-delay: 0.3s">
+                <div class="color-swatch swatch-accent"></div>
+                <h3>Golden Amber</h3>
+                <p style="color: var(--text-muted);">#FFAA00</p>
+                <p style="font-size: 0.9rem;">Special offers & badges</p>
+            </div>
+
+            <div class="color-card nexus-slide-up" style="animation-delay: 0.4s">
+                <div class="color-swatch swatch-highlight"></div>
+                <h3>Neon Pink</h3>
+                <p style="color: var(--text-muted);">#FF0080</p>
+                <p style="font-size: 0.9rem;">Hot deals & highlights</p>
+            </div>
+        </div>
+
+        <!-- Sample Product Cards -->
+        <h2 class="section-title nexus-slide-up">Product Card Preview</h2>
+        <div class="products-grid">
+            <div class="product-card nexus-slide-up" style="animation-delay: 0.1s">
+                <div class="hot-badge">HOT</div>
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, rgba(13, 232, 223, 0.2), rgba(139, 92, 246, 0.2)); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-gamepad" style="font-size: 4rem; color: var(--color-primary);"></i>
+                </div>
+                <a href="#" class="product-link">
+                    <div class="product-header">
+                        <h3 class="product-name">Premium Gaming Account</h3>
+                        <div class="product-badges">
+                            <span class="badge-platform">PS5</span>
+                            <span class="badge-type">Primary</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="product-card-footer">
+                    <div class="product-price-container">
+                        <span class="product-price-sale">49.99 JD</span>
+                        <span class="product-price-original">79.99 JD</span>
+                    </div>
+                    <div class="product-card-actions">
+                        <a href="#" class="btn-details">Details</a>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card nexus-slide-up" style="animation-delay: 0.2s">
+                <div class="best-seller-badge">BEST</div>
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(255, 0, 128, 0.2)); display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-xbox" style="font-size: 4rem; color: var(--color-secondary);"></i>
+                </div>
+                <a href="#" class="product-link">
+                    <div class="product-header">
+                        <h3 class="product-name">Xbox Game Pass Ultimate</h3>
+                        <div class="product-badges">
+                            <span class="badge-platform">Xbox</span>
+                            <span class="badge-type">Subscription</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="product-card-footer">
+                    <div class="product-price-container">
+                        <span class="product-price">29.99 JD</span>
+                    </div>
+                    <div class="product-card-actions">
+                        <a href="#" class="btn-details">Details</a>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card nexus-slide-up" style="animation-delay: 0.3s">
+                <div class="product-image"
+                    style="background: linear-gradient(135deg, rgba(255, 170, 0, 0.2), rgba(13, 232, 223, 0.2)); display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-steam" style="font-size: 4rem; color: var(--color-accent);"></i>
+                </div>
+                <a href="#" class="product-link">
+                    <div class="product-header">
+                        <h3 class="product-name">Steam Wallet Code</h3>
+                        <div class="product-badges">
+                            <span class="badge-platform">PC</span>
+                            <span class="badge-type">Digital</span>
+                        </div>
+                    </div>
+                </a>
+                <div class="product-card-footer">
+                    <div class="product-price-container">
+                        <span class="product-price">19.99 JD</span>
+                    </div>
+                    <div class="product-card-actions">
+                        <a href="#" class="btn-details">Details</a>
+                        <button class="btn-add-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Badges -->
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 60px; flex-wrap: wrap;">
+            <span class="premium-badge info">
+                <i class="fas fa-bolt"></i> Fast Delivery
+            </span>
+            <span class="premium-badge success">
+                <i class="fas fa-check-circle"></i> Verified
+            </span>
+            <span class="premium-badge warning">
+                <i class="fas fa-fire"></i> Hot Deal
+            </span>
+            <span class="premium-badge error">
+                <i class="fas fa-exclamation-triangle"></i> Limited
+            </span>
+        </div>
+    </div>
+
+    <script src="animations.js"></script>
+</body>
+
+</html>

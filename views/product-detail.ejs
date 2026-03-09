@@ -1,0 +1,385 @@
+<div class="product-page">
+    <div class="product-layout container">
+        <!-- Gallery Section -->
+        <div class="product-gallery reveal-on-scroll">
+            <div class="main-image-portal glass-panel"
+                style="border-radius: 24px; overflow: hidden; background: rgba(15, 23, 42, 0.4);">
+                <img id="mainImage"
+                    src="<%= (typeof selectedVariant !== 'undefined' && selectedVariant && selectedVariant.image_url) ? selectedVariant.image_url : product.image_url %>"
+                    alt="<%= lang === 'en' ? product.name_en : product.name_ar %>"
+                    onerror="this.src='/images/placeholder.png'">
+                <div class="portal-glow"></div>
+            </div>
+
+            <% if (images && images.length> 0) { %>
+                <div class="thumbnail-nexus">
+                    <% images.forEach((img, idx)=> { %>
+                        <div class="thumb-node <%= idx === 0 ? 'active' : '' %>"
+                            onclick="updateMainImage('<%= img.image_url %>')">
+                            <img src="<%= img.image_url %>" alt="Thumbnail">
+                        </div>
+                        <% }); %>
+                </div>
+                <% } %>
+        </div>
+
+        <!-- Info / Purchase Section -->
+        <div class="product-core stagger-container">
+            <div class="product-header-block reveal-on-scroll">
+                <h1 class="text-prism h-glitch"
+                    data-text="<%= lang === 'en' ? (product.name_en || product.name_ar) : (product.name_ar || product.name_en) %>">
+                    <%= lang==='en' ? (product.name_en || product.name_ar) : (product.name_ar || product.name_en) %>
+                </h1>
+
+                <div class="product-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-star filled"></i>
+                        <span>
+                            <%= (product.avgRating || 0).toFixed(1) %>
+                        </span>
+                        <small>(<%= product.reviewCount %>
+                                <%= lang==='en' ? 'Reviews' : 'تقييم' %>)</small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>
+                            <%= lang==='en' ? '500+ Sold' : 'باع أكثر من 500' %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Nexus -->
+            <div class="price-nexus reveal-on-scroll">
+                <div class="price-display">
+                    <span id="displayPrice" class="amount">--.--</span>
+                    <span class="currency">JD</span>
+                    <span id="oldPrice" class="price-old" style="display: none;">--.-- JD</span>
+                </div>
+                <div id="stockStatus" class="stock-ticker">
+                    <i class="fas fa-circle"></i>
+                    <span class="status-text">
+                        <%= lang==='en' ? 'Checking stock...' : 'جاري التحقق...' %>
+                    </span>
+                </div>
+                <!-- Interactive Savings Badge -->
+                <div id="savingsBadge" class="premium-glass"
+                    style="display: none; padding: 8px 15px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.05); color: #10b981; font-weight: 800; font-size: 0.8rem;">
+                    <i class="fas fa-tag mr-2"></i>
+                    <span id="savingsAmount"></span>
+                    <%= lang==='en' ? 'SAVED' : 'توفير' %>
+                </div>
+            </div>
+
+            <div class="divider-neon"></div>
+
+            <!-- Variation Matrix -->
+            <div class="variation-nexus reveal-on-scroll"
+                data-translations-in-stock="<%= lang === 'en' ? 'IN STOCK' : 'متوفر' %>"
+                data-translations-depleted="<%= lang === 'en' ? 'DEPLETED' : 'نفذت الكمية' %>"
+                data-variations='<%- JSON.stringify(variations || []) %>'
+                data-initial='<%- JSON.stringify(selectedVariant || (variations && variations.length > 0 ? variations[0] : null)) %>'>
+
+                <!-- Platform Segment: The Console Tiles -->
+                <div class="v-segment">
+                    <label class="filter-label">
+                        <i class="fas fa-gamepad mr-2"></i>
+                        <%= lang==='en' ? 'SELECT PLATFORM' : 'اختر المنصة' %>
+                    </label>
+                    <div class="v-grid-tiles" id="platformOptions">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Type Segment: The Crystal Pills -->
+                <div class="v-segment" style="margin-top: 25px;">
+                    <label class="filter-label">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        <%= lang==='en' ? 'ACCESS PROTOCOL' : 'بروتوكول الوصول' %>
+                    </label>
+                    <div class="v-pill-group" id="typeOptions">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase Actions -->
+            <div class="action-nexus reveal-on-scroll" style="margin-top: 30px;">
+                <% if (typeof user !=='undefined' && user) { %>
+                    <button id="addToCartBtn" class="btn-premium primary" onclick="handleAddToCart()"
+                        style="width: 100%; height: 60px;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <%= lang==='en' ? 'ADD TO CART' : 'أضف للسلة' %>
+                    </button>
+                    <% } else { %>
+                        <div class="login-prompt glass-panel" style="padding: 20px; text-align: center;">
+                            <p style="margin-bottom: 15px;">
+                                <%= lang==='en' ? 'Login to purchase this item' : 'سجل دخولك لتتمكن من الشراء' %>
+                            </p>
+                            <a href="/login" class="btn-premium secondary">
+                                <%= lang==='en' ? 'LOGIN' : 'دخول' %>
+                            </a>
+                        </div>
+                        <% } %>
+            </div>
+
+            <!-- Delivery Info -->
+            <div class="delivery-shield reveal-on-scroll">
+                <div class="shield-item">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <strong>
+                            <%= lang==='en' ? 'Instant Delivery' : 'تسليم فوري' %>
+                        </strong>
+                        <p>
+                            <%= lang==='en' ? 'Recieve via email within seconds' : 'استلم عبر البريد خلال ثوانٍ' %>
+                        </p>
+                    </div>
+                </div>
+                <div class="shield-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>
+                            <%= lang==='en' ? 'Full Warranty' : 'ضمان كامل' %>
+                        </strong>
+                        <p>
+                            <%= lang==='en' ? 'Guaranteed by Gaming Zone' : 'مضمون من قبل Gaming Zone' %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description & Reviews Tabs -->
+    <div class="product-intel container reveal-on-scroll">
+        <div class="intel-tabs">
+            <button class="intel-tab active" onclick="switchIntel('description')">
+                <%= lang==='en' ? 'DETAILS' : 'التفاصيل' %>
+            </button>
+            <button class="intel-tab" onclick="switchIntel('reviews')">
+                <%= lang==='en' ? 'REVIEWS' : 'التقييمات' %> (<%= product.reviewCount %>)
+            </button>
+        </div>
+
+        <div id="intel-description" class="intel-content active glass-panel">
+            <div class="desc-text" dir="<%= lang === 'ar' ? 'rtl' : 'ltr' %>">
+                <%- lang==='en' ? (product.description_en || product.description_ar) : (product.description_ar ||
+                    product.description_en) %>
+            </div>
+        </div>
+
+        <div id="intel-reviews" class="intel-content glass-panel">
+            <div class="reviews-nexus">
+                <% if (reviews && reviews.length> 0) { %>
+                    <% reviews.forEach(review=> { %>
+                        <div class="review-node">
+                            <div class="review-header">
+                                <span class="reviewer">
+                                    <%= review.user_name %>
+                                </span>
+                                <div class="review-stars">
+                                    <% for(let i=1; i<=5; i++) { %>
+                                        <i class="fas fa-star <%= i <= review.rating ? 'filled' : '' %>"></i>
+                                        <% } %>
+                                </div>
+                                <span class="review-date">
+                                    <%= new Date(review.created_at).toLocaleDateString(lang==='en' ? 'en-US' : 'ar-JO' )
+                                        %>
+                                </span>
+                            </div>
+                            <p class="review-comment">
+                                <%= review.comment %>
+                            </p>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div class="no-intel">
+                                    <i class="fas fa-comment-slash"></i>
+                                    <p>
+                                        <%= lang==='en' ? 'No reviews yet. Be the first to strike!'
+                                            : 'لا توجد تقييمات بعد. كن أول من يضع بصمته!' %>
+                                    </p>
+                                </div>
+                                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Matrix Data & Logic -->
+<script>
+    const matrixData = document.querySelector('.variation-nexus');
+    const variations = JSON.parse(matrixData.dataset.variations || '[]');
+    const initialVariant = JSON.parse(matrixData.dataset.initial || 'null');
+    let selectedPlatform = initialVariant ? initialVariant.platform : null;
+    let selectedType = initialVariant ? initialVariant.type : null;
+    let activeVariant = initialVariant;
+
+    function initMatrix() {
+        if (!variations || variations.length === 0) return;
+
+        const platforms = [...new Set(variations.map(v => v.platform))];
+        const pContainer = document.getElementById('platformOptions');
+        pContainer.innerHTML = '';
+
+        platforms.forEach(p => {
+            const tile = document.createElement('div');
+            tile.className = `v-tile ${selectedPlatform === p ? 'active' : ''}`;
+
+            // Map icons based on platform name
+            let icon = 'fa-cube';
+            const lowP = p.toLowerCase();
+            if (lowP.includes('ps') || lowP.includes('playstation')) icon = 'fa-playstation';
+            else if (lowP.includes('xbox')) icon = 'fa-xbox';
+            else if (lowP.includes('pc') || lowP.includes('steam') || lowP.includes('epic')) icon = 'fa-desktop';
+
+            tile.innerHTML = `
+                <div class="tile-glow"></div>
+                <i class="fab ${icon} tile-icon"></i>
+                <span class="tile-label">${p}</span>
+                <div class="active-indicator"></div>
+            `;
+            tile.onclick = () => selectPlatform(p);
+            pContainer.appendChild(tile);
+        });
+
+        updateTypes();
+        renderActiveVariant();
+    }
+
+    function updateTypes() {
+        const tContainer = document.getElementById('typeOptions');
+        tContainer.innerHTML = '';
+
+        const filtered = variations.filter(v => v.platform === selectedPlatform);
+
+        filtered.forEach(v => {
+            const isEn = <%= lang === 'en' ? 'true' : 'false' %>;
+            const displayName = isEn ? (v.type_en || v.type) : (v.type_ar || v.type);
+            const pill = document.createElement('div');
+            pill.className = `v-pill ${selectedType === v.type ? 'active' : ''}`;
+            pill.setAttribute('data-type', v.type.toLowerCase());
+
+            const isPrimary = v.type.toLowerCase().includes('primary') || v.type.includes('أساسي');
+            const desc = isPrimary ? (isEn ? 'ELITE ACCESS' : 'وصول النخبة') : (isEn ? 'STEALTH ACCESS' : 'وصول خفي');
+            const icon = isPrimary ? 'fa-shield-alt' : 'fa-user-ninja';
+
+            pill.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; z-index: 2;">
+                    <i class="fas ${icon}" style="font-size: 1.2rem; color: var(--v-color);"></i>
+                    <div style="display: flex; flex-direction: column;">
+                        <span class="pill-text">${displayName}</span>
+                        <span class="pill-desc">${desc}</span>
+                    </div>
+                </div>
+            `;
+            pill.onclick = () => selectType(v.type);
+            tContainer.appendChild(pill);
+        });
+    }
+
+    function selectPlatform(p) {
+        selectedPlatform = p;
+        // Auto-select first available type for this platform
+        const availableVariations = variations.filter(v => v.platform === p);
+        if (availableVariations.length > 0) {
+            selectedType = availableVariations[0].type;
+        }
+        initMatrix();
+    }
+
+    function selectType(t) {
+        selectedType = t;
+        activeVariant = variations.find(v => v.platform === selectedPlatform && v.type === t);
+        initMatrix();
+    }
+
+    function renderActiveVariant() {
+        if (!activeVariant) return;
+
+        const matrixEl = document.querySelector('.variation-nexus');
+        const inStockText = matrixEl.dataset.translationsInStock;
+        const depletedText = matrixEl.dataset.translationsDepleted;
+
+        // Update Price
+        const priceValue = (activeVariant.on_sale && activeVariant.sale_price_jd) ? activeVariant.sale_price_jd : activeVariant.price_jd;
+        const price = (priceValue !== null && priceValue !== undefined) ? Number(priceValue) : 0;
+        const oldPriceVal = activeVariant.old_price_jd || (activeVariant.on_sale ? activeVariant.price_jd : null);
+
+        document.getElementById('displayPrice').innerText = price.toFixed(2);
+        const oldPriceEl = document.getElementById('oldPrice');
+        const savingsBadge = document.getElementById('savingsBadge');
+
+        if (oldPriceVal && oldPriceVal > price) {
+            oldPriceEl.innerText = oldPriceVal.toFixed(2) + ' JD';
+            oldPriceEl.style.display = 'block';
+
+            // Show Savings
+            const savings = oldPriceVal - price;
+            document.getElementById('savingsAmount').innerText = savings.toFixed(2) + ' JD';
+            savingsBadge.style.display = 'inline-flex';
+        } else {
+            oldPriceEl.style.display = 'none';
+            savingsBadge.style.display = 'none';
+        }
+
+        // Update Stock
+        const statusEl = document.getElementById('stockStatus');
+        const textEl = statusEl.querySelector('.status-text');
+        const cartBtn = document.getElementById('addToCartBtn');
+
+        if (activeVariant.stock > 0) {
+            statusEl.className = 'stock-ticker in-stock';
+            textEl.innerText = `${inStockText} (${activeVariant.stock})`;
+            if (cartBtn) cartBtn.disabled = false;
+        } else {
+            statusEl.className = 'stock-ticker out-of-stock';
+            textEl.innerText = depletedText;
+            if (cartBtn) cartBtn.disabled = true;
+        }
+
+        // Update Image if variant has specific image
+        if (activeVariant.image_url) {
+            updateMainImage(activeVariant.image_url);
+        }
+    }
+
+    function updateMainImage(url) {
+        document.getElementById('mainImage').src = url;
+    }
+
+    function switchIntel(tab) {
+        document.querySelectorAll('.intel-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.intel-content').forEach(c => c.classList.remove('active'));
+
+        window.event.currentTarget.classList.add('active');
+        document.getElementById('intel-' + tab).classList.add('active');
+    }
+
+    function handleAddToCart() {
+        if (!activeVariant) return;
+        addToCart(activeVariant.id, document.getElementById('addToCartBtn'));
+    }
+
+    function handleBuyNow() {
+        if (!activeVariant) return;
+        // Assuming there's an instant purchase flow or direct add and redirect
+        window.location.href = '/checkout/single/' + activeVariant.id;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initMatrix();
+
+        // Analytics & Memory Tracking
+        if (window.GZAnalytics) {
+            window.GZAnalytics.trackProductView({
+                id: <%= product.id %>,
+                name_en: "<%= (product.name_en || product.name || '').replace(/" / g, '\\"') %> ",
+            name_ar: "<%= (product.name_ar || product.name || '').replace(/" / g, '\\"') %> ",
+    price: <%= product.price_jd || 0 %>,
+        image_url: "<%= product.image_url %>"
+            });
+        }
+    });
+</script>

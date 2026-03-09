@@ -1,0 +1,583 @@
+<div class="chatbot-nexus nexus-view-in">
+    <!-- Header -->
+    <div class="nexus-glass-header animate-fade-in">
+        <div class="header-content">
+            <div class="title-cluster">
+                <h1 class="premium-title">
+                    <i class="fas fa-robot"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Chatbot Settings' : 'إعدادات المحادثة الآلية' %>
+                </h1>
+                <div class="title-underline"></div>
+            </div>
+            <p class="premium-subtitle">
+                <%= typeof lang !=='undefined' && lang==='en'
+                    ? 'Configure the automated chatbot, quick actions, and FAQ responses.'
+                    : 'إعداد المحادثة الآلية والإجراءات السريعة والأسئلة الشائعة.' %>
+            </p>
+        </div>
+    </div>
+
+    <!-- General Settings -->
+    <div class="nexus-card neon-border global-settings-card">
+        <div class="card-header-v2">
+            <div class="header-title">
+                <i class="fas fa-cog icon-glow"></i>
+                <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'General Settings' : 'الإعدادات العامة' %>
+                </span>
+            </div>
+            <div class="header-status">
+                <span class="pulse-indicator <%= settings.is_enabled ? 'online' : 'offline' %>"></span>
+                <span class="status-name">
+                    <%= settings.is_enabled ? (typeof lang !=='undefined' && lang==='en' ? 'ACTIVE' : 'مفعّل' ) :
+                        (typeof lang !=='undefined' && lang==='en' ? 'DISABLED' : 'معطّل' ) %>
+                </span>
+            </div>
+        </div>
+        <div class="card-body-v2">
+            <form action="/admin/chatbot/settings" method="POST" class="nexus-form-v2">
+                <div class="protocol-toggle">
+                    <label class="nexus-switch-v2">
+                        <input type="checkbox" name="is_enabled" <%=settings.is_enabled ? 'checked' : '' %>>
+                        <span class="slider-v2"></span>
+                    </label>
+                    <div class="toggle-text">
+                        <span class="main-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Enable Chatbot' : 'تفعيل المحادثة الآلية'
+                                %>
+                        </span>
+                        <span class="sub-label">
+                            <%= typeof lang !=='undefined' && lang==='en'
+                                ? 'Allows the chatbot to automatically respond to customer messages.'
+                                : 'يتيح للمحادثة الآلية الرد تلقائياً على رسائل العملاء.' %>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-grid-v2">
+                    <div class="form-group-v2">
+                        <label><i class="fas fa-comment-dots"></i>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Base Welcome (Arabic)'
+                                : 'رسالة الترحيب (العربية)' %>
+                        </label>
+                        <textarea name="welcome_ar" rows="3" class="nexus-input-v2 ar-dir"
+                            placeholder="أهلاً بك في Gaming Zone..."><%= settings.welcome_message_ar %></textarea>
+                    </div>
+                    <div class="form-group-v2">
+                        <label><i class="fas fa-comment-dots"></i>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Base Welcome (English)'
+                                : 'رسالة الترحيب (الإنجليزية)' %>
+                        </label>
+                        <textarea name="welcome_en" rows="3" class="nexus-input-v2"
+                            placeholder="Welcome to Gaming Zone..."><%= settings.welcome_message_en %></textarea>
+                    </div>
+                </div>
+                <div class="sync-action">
+                    <button type="submit" class="btn-initiate">
+                        <i class="fas fa-save"></i>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Save Settings' : 'حفظ الإعدادات' %>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="nexus-grid-main">
+        <!-- Quick Actions -->
+        <div class="nexus-card glass-panel">
+            <div class="card-header-v2">
+                <div class="header-title">
+                    <i class="fas fa-bolt icon-glow"></i>
+                    <span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Quick Actions' : 'إجراءات سريعة' %>
+                    </span>
+                </div>
+                <button onclick="document.getElementById('add-reply-modal').style.display='flex'"
+                    class="btn-mini-nexus"><i class="fas fa-plus"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Add Action' : 'إضافة إجراء' %>
+                </button>
+            </div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table v2">
+                    <thead>
+                        <tr>
+                            <th>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Label' : 'التسمية' %>
+                            </th>
+                            <th>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Type' : 'النوع' %>
+                            </th>
+                            <th>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Order' : 'الترتيب' %>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% replies.forEach(r=> { %>
+                            <tr>
+                                <td>
+                                    <div class="label-cluster">
+                                        <span class="label-ar">
+                                            <%= r.label_ar %>
+                                        </span>
+                                        <span class="label-en">
+                                            <%= r.label_en %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="type-capsule">
+                                        <%= r.action_type %>
+                                    </span>
+                                </td>
+                                <td class="weight-cell">
+                                    <%= r.display_order %>
+                                </td>
+                                <td class="actions-cell">
+                                    <form action="/admin/chatbot/replies/<%= r.id %>/delete" method="POST"
+                                        data-confirm-msg="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Delete this action?' : '\u0647\u0644 \u062a\u0631\u064a\u062f \u062d\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u061f' %>"
+                                        onsubmit="return confirm(this.dataset.confirmMsg)">
+                                        <button type="submit" class="nexus-btn-icon trash">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ Answers -->
+        <div class="nexus-card glass-panel">
+            <div class="card-header-v2">
+                <div class="header-title">
+                    <i class="fas fa-question-circle icon-glow"></i>
+                    <span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ Answers' : 'الأسئلة الشائعة' %>
+                    </span>
+                </div>
+                <button onclick="document.getElementById('add-faq-modal').style.display='flex'"
+                    class="btn-mini-nexus"><i class="fas fa-plus"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Add FAQ' : 'إضافة سؤال' %>
+                </button>
+            </div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table v2">
+                    <thead>
+                        <tr>
+                            <th>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Keyword' : 'الكلمة المفتاحية' %>
+                            </th>
+                            <th>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Status' : 'الحالة' %>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (typeof chatFaqs !=='undefined' && chatFaqs && chatFaqs.length> 0) { %>
+                            <% chatFaqs.forEach(f=> { %>
+                                <tr>
+                                    <td>
+                                        <div class="vector-cluster">
+                                            <span class="vector-ar">
+                                                <%= f.keyword_ar %>
+                                            </span>
+                                            <span class="vector-en">
+                                                <%= f.keyword_en %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-marker <%= f.is_active ? 'active' : 'idle' %>">
+                                            <%= f.is_active ? (typeof lang !=='undefined' && lang==='en' ? 'ACTIVE'
+                                                : 'مفعّل' ) : (typeof lang !=='undefined' && lang==='en' ? 'DISABLED'
+                                                : 'معطّل' ) %>
+                                        </span>
+                                    </td>
+                                    <td class="actions-cell">
+                                        <form action="/admin/chatbot/faqs/<%= f.id %>/delete" method="POST"
+                                            onsubmit="return confirm('Delete this FAQ entry?')">
+                                            <button type="submit" class="nexus-btn-icon trash">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="3" class="empty-state">
+                                                <%= typeof lang !=='undefined' && lang==='en'
+                                                    ? 'No FAQ entries added yet.' : 'لم تتم إضافة أسئلة شائعة بعد.' %>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Quick Action -->
+<div id="add-reply-modal" class="modal-overlay">
+    <div class="modal-content-v2 nexus-card glass-modal">
+        <div class="modal-header-v2">
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Add Quick Action' : 'إضافة إجراء سريع' %>
+            </h3>
+            <p>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Create a new quick action button for the chatbot.'
+                    : 'إنشاء زر إجراء سريع جديد للمحادثة الآلية.' %>
+            </p>
+        </div>
+        <form action="/admin/chatbot/replies/add" method="POST" class="nexus-form-v2">
+            <div class="form-grid-2">
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Label (Arabic)' : 'التسمية (العربية)' %>
+                    </label>
+                    <input type="text" name="label_ar" class="nexus-input-v2 ar-dir" placeholder="أدخل التسمية..."
+                        required>
+                </div>
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Label (English)' : 'التسمية (الإنجليزية)' %>
+                    </label>
+                    <input type="text" name="label_en" class="nexus-input-v2" placeholder="Enter label..." required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Action Type' : 'نوع الإجراء' %>
+                    </label>
+                    <select name="action_type" class="nexus-input-v2">
+                        <option value="faq">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ Answer' : 'إجابة سؤال شائع' %>
+                        </option>
+                        <option value="support_ticket">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Create Support Ticket' : 'إنشاء تذكرة دعم'
+                                %>
+                        </option>
+                        <option value="view_products">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'View Products' : 'عرض المنتجات' %>
+                        </option>
+                        <option value="check_order">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Track Order' : 'تتبع الطلب' %>
+                        </option>
+                        <option value="view_wallet">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Check Balance' : 'التحقق من الرصيد' %>
+                        </option>
+                        <option value="contact_whatsapp">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Contact via WhatsApp' : 'تواصل عبر واتساب'
+                                %>
+                        </option>
+                        <option value="check_warranty">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Check Warranty' : 'التحقق من الضمان' %>
+                        </option>
+                        <option value="tech_support">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Technical Support' : 'الدعم الفني' %>
+                        </option>
+                        <option value="business_inquiry">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Business Inquiry' : 'استفسار تجاري' %>
+                        </option>
+                        <option value="privacy_policy">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Privacy Policy' : 'سياسة الخصوصية' %>
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Value (Optional)' : 'القيمة (اختياري)' %>
+                    </label>
+                    <input type="text" name="action_value" class="nexus-input-v2"
+                        placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'e.g. ID, URL' : 'مثلاً: معرف, رابط' %>">
+                </div>
+            </div>
+
+            <div class="form-group-v2">
+                <label>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+                </label>
+                <input type="number" name="order" class="nexus-input-v2" value="0">
+            </div>
+
+            <div class="modal-actions-v2">
+                <button type="button" onclick="document.getElementById('add-reply-modal').style.display='none'"
+                    class="btn-abort">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Cancel' : 'إلغاء' %>
+                </button>
+                <button type="submit" class="btn-initiate">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Add Action' : 'إضافة إجراء' %>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Add FAQ -->
+<div id="add-faq-modal" class="modal-overlay">
+    <div class="modal-content-v2 nexus-card glass-modal" style="max-width: 700px;">
+        <div class="modal-header-v2">
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Add FAQ Entry' : 'إضافة سؤال شائع' %>
+            </h3>
+            <p>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Link a keyword to an automated chatbot response.'
+                    : 'ربط كلمة مفتاحية برد آلي للمحادثة.' %>
+            </p>
+        </div>
+        <form action="/admin/chatbot/faqs/add" method="POST" class="nexus-form-v2">
+            <div class="form-grid-2">
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Keyword (Arabic)'
+                            : 'الكلمة المفتاحية (العربية)' %>
+                    </label>
+                    <input type="text" name="keyword_ar" class="nexus-input-v2 ar-dir" placeholder="الكلمة المفتاحية..."
+                        required>
+                </div>
+                <div class="form-group-v2">
+                    <label>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Keyword (English)'
+                            : 'الكلمة المفتاحية (الإنجليزية)' %>
+                    </label>
+                    <input type="text" name="keyword_en" class="nexus-input-v2" placeholder="Enter keyword..." required>
+                </div>
+            </div>
+
+            <div class="form-group-v2">
+                <label>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Answer (Arabic)' : 'الإجابة (العربية)' %>
+                </label>
+                <textarea name="answer_ar" rows="3" class="nexus-input-v2 ar-dir" required></textarea>
+            </div>
+            <div class="form-group-v2">
+                <label>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Answer (English)' : 'الإجابة (الإنجليزية)' %>
+                </label>
+                <textarea name="answer_en" rows="3" class="nexus-input-v2" required></textarea>
+            </div>
+
+            <div class="modal-actions-v2">
+                <button type="button" onclick="document.getElementById('add-faq-modal').style.display='none'"
+                    class="btn-abort">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Cancel' : 'إلغاء' %>
+                </button>
+                <button type="submit" class="btn-initiate">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Add FAQ' : 'إضافة سؤال' %>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .global-settings-card {
+        margin-bottom: 30px;
+    }
+
+    .card-body-v2 {
+        padding: 30px;
+    }
+
+    .protocol-toggle {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .toggle-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .toggle-text .main-label {
+        font-weight: 800;
+        font-size: 1rem;
+        color: #fff;
+    }
+
+    .toggle-text .sub-label {
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .nexus-switch-v2 {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .nexus-switch-v2 input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider-v2 {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 34px;
+        transition: .4s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .slider-v2:before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 3px;
+        background: white;
+        transition: .4s;
+        border-radius: 50%;
+        /* shadow removed */
+    }
+
+    input:checked+.slider-v2 {
+        background: var(--gz-gradient-nexus);
+    }
+
+    input:checked+.slider-v2:before {
+        transform: translateX(30px);
+    }
+
+    .pulse-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .pulse-indicator.online {
+        background: #10b981;
+        /* shadow removed */
+    }
+
+    .pulse-indicator.offline {
+        background: #ef4444;
+        /* shadow removed */
+    }
+
+    .status-name {
+        font-size: 0.7rem;
+        font-weight: 900;
+        color: #64748b;
+        letter-spacing: 1px;
+    }
+
+    .form-grid-v2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group-v2 label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--nexus-cyan);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .sync-action {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 30px;
+    }
+
+    .label-cluster,
+    .vector-cluster {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .label-ar,
+    .vector-ar {
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .label-en,
+    .vector-en {
+        color: #64748b;
+        font-size: 0.75rem;
+    }
+
+    .type-capsule {
+        background: rgba(6, 182, 212, 0.1);
+        color: var(--nexus-cyan);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.65rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .status-marker {
+        font-size: 0.65rem;
+        font-weight: 900;
+        padding: 4px 10px;
+        border-radius: 6px;
+    }
+
+    .status-marker.active {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+
+    .status-marker.idle {
+        background: rgba(244, 63, 94, 0.1);
+        color: #ef4444;
+    }
+
+    .btn-mini-nexus {
+        background: rgba(6, 182, 212, 0.1);
+        color: var(--nexus-cyan);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-mini-nexus:hover {
+        background: var(--nexus-cyan);
+        color: #000;
+    }
+
+    .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .actions-cell {
+        text-align: right;
+    }
+</style>

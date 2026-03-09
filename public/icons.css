@@ -1,0 +1,463 @@
+/* =========================================
+   CUSTOM ICONS STYLESHEET
+   Mayer Gaming - Premium Icon Animations
+   ========================================= */
+
+/* Base Icon Styles */
+.icon-glow {
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+.icon-pulse {
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+.icon-spin {
+    animation: iconSpin 3s linear infinite;
+}
+
+.icon-bounce {
+    animation: iconBounce 1s ease infinite;
+}
+
+.icon-float {
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* Icon with gradient */
+.icon-gradient {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom SVG Icon Container */
+.custom-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.custom-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.custom-icon.lg {
+    width: 32px;
+    height: 32px;
+}
+
+.custom-icon.xl {
+    width: 48px;
+    height: 48px;
+}
+
+.custom-icon.xxl {
+    width: 64px;
+    height: 64px;
+}
+
+/* Icon Box - for section headers */
+.icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: 15px;
+}
+
+.icon-box i,
+.icon-box svg {
+    font-size: 1.3rem;
+    color: var(--accent-cyan);
+}
+
+.icon-box.purple {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+}
+
+.icon-box.purple i,
+.icon-box.purple svg {
+    color: var(--accent-purple);
+}
+
+.icon-box.gold {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+}
+
+.icon-box.gold i,
+.icon-box.gold svg {
+    color: #fbbf24;
+}
+
+.icon-box.red {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(248, 113, 113, 0.2));
+}
+
+.icon-box.red i,
+.icon-box.red svg {
+    color: var(--accent-red);
+}
+
+.icon-box.green {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(74, 222, 128, 0.2));
+}
+
+.icon-box.green i,
+.icon-box.green svg {
+    color: #22c55e;
+}
+
+/* Status Icons */
+.status-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-icon.pending {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.status-icon.pending i {
+    animation: iconSpin 2s linear infinite;
+}
+
+.status-icon.processing {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.status-icon.processing i {
+    animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+.status-icon.delivered,
+.status-icon.completed {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-icon.cancelled,
+.status-icon.failed {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Info Label Icons */
+.info-label-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-label-icon i,
+.info-label-icon svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+/* Animated Gaming Icons */
+.gaming-icon-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gaming-icon-container::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+    animation: iconGlow 2s ease-in-out infinite;
+}
+
+/* Decorative floating icons */
+.floating-icon {
+    position: absolute;
+    opacity: 0.6;
+    animation: iconFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.floating-icon:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.floating-icon:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.floating-icon:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.floating-icon:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+.floating-icon:nth-child(5) {
+    animation-delay: 2s;
+}
+
+/* Icon Animations */
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes iconSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes iconBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+}
+
+@keyframes iconGlow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* Hero Decorative Icons */
+.hero-icon-decoration {
+    position: absolute;
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    opacity: 0.3;
+    animation: heroIconFloat 6s ease-in-out infinite;
+    text-shadow: 0 0 20px currentColor;
+}
+
+.hero-icon-decoration.icon-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+    color: var(--accent-purple);
+}
+
+.hero-icon-decoration.icon-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+    color: var(--accent-cyan);
+}
+
+.hero-icon-decoration.icon-3 {
+    bottom: 30%;
+    left: 8%;
+    animation-delay: 2s;
+    color: var(--accent-pink);
+}
+
+.hero-icon-decoration.icon-4 {
+    bottom: 15%;
+    right: 5%;
+    animation-delay: 3s;
+    color: #fbbf24;
+}
+
+@keyframes heroIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.3;
+    }
+
+    25% {
+        transform: translateY(-20px) rotate(10deg) scale(1.1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-5deg) scale(1);
+        opacity: 0.4;
+    }
+
+    75% {
+        transform: translateY(-25px) rotate(5deg) scale(1.05);
+        opacity: 0.5;
+    }
+}
+
+/* Page Title Icons */
+.page-title-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-title-icon .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(139, 92, 246, 0.3));
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    /* shadow removed */
+}
+
+.page-title-icon .icon-wrapper i,
+.page-title-icon .icon-wrapper svg {
+    font-size: 1.8rem;
+    color: var(--accent-cyan);
+}
+
+/* Order Card Enhanced Icons */
+.order-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(6, 182, 212, 0.15);
+    margin-right: 10px;
+}
+
+.order-icon-badge i {
+    font-size: 0.9rem;
+    color: var(--accent-cyan);
+}
+
+/* Empty State Icons */
+.empty-state-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-state-icon .icon-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    animation: emptyIconPulse 3s ease-in-out infinite;
+}
+
+.empty-state-icon .icon-container i {
+    font-size: 3rem;
+    color: var(--accent-cyan);
+    opacity: 0.5;
+}
+
+@keyframes emptyIconPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        border-color: rgba(6, 182, 212, 0.3);
+    }
+}
+
+/* Card Header with Icon */
+.card-header-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-header-icon .header-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-header-icon .header-icon i {
+    font-size: 1.1rem;
+    color: var(--accent-cyan);
+}

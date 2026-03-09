@@ -1,0 +1,23 @@
+<div class="message-container"
+    style="max-width: 600px; margin: 100px auto; padding: 40px; background: rgba(30,41,59,0.5); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px; text-align: center; /* blur removed for perf */">
+    <% if (typeof type !=='undefined' && type==='success' ) { %>
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 20px;"></i>
+        <% } else if (typeof type !=='undefined' && type==='error' ) { %>
+            <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #ef4444; margin-bottom: 20px;"></i>
+            <% } else { %>
+                <i class="fas fa-info-circle" style="font-size: 4rem; color: #3b82f6; margin-bottom: 20px;"></i>
+                <% } %>
+
+                    <h2 style="color: #f1f5f9; margin-bottom: 15px; font-size: 1.8rem;">
+                        <%= title %>
+                    </h2>
+
+                    <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px;">
+                        <%= message %>
+                    </p>
+
+                    <a href="/" class="btn-primary"
+                        style="display: inline-block; padding: 12px 30px; border-radius: 8px; font-weight: 600; text-decoration: none; background: linear-gradient(135deg, #34d399, #10b981); color: #fff; border: none; transition: transform 0.2s, box-shadow 0.2s;">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Return to Home' : 'العودة للصفحة الرئيسية' %>
+                    </a>
+</div>

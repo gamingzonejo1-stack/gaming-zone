@@ -1,0 +1,130 @@
+<div class="cms-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title"
+          data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Narrative Architect' : 'مهندس السرد' %>">
+          <i class="fas fa-pen-nib"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Narrative Architect' : 'مهندس السرد' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en'
+          ? 'Orchestrate the core identity and global messaging of the Nexus.'
+          : 'تنسيق الهوية الأساسية والرسائل العالمية لـ Nexus.' %>
+      </p>
+    </div>
+  </div>
+
+  <div class="nexus-card editor-card">
+    <form action="/admin/about/save" method="POST" class="nexus-form">
+      <div class="dual-row header-fields">
+        <div class="form-group">
+          <label>Identity Header (Arabic)</label>
+          <input type="text" name="title_ar" value="<%= typeof page !== 'undefined' && page ? page.title_ar : '' %>"
+            required class="nexus-input">
+        </div>
+        <div class="form-group">
+          <label>Identity Header (English)</label>
+          <input type="text" name="title_en" value="<%= typeof page !== 'undefined' && page ? page.title_en : '' %>"
+            required class="nexus-input">
+        </div>
+      </div>
+
+      <div class="narrative-grid">
+        <div class="narrative-pane ar-pane">
+          <div class="pane-header">
+            <i class="fas fa-language"></i>
+            <span>ARABIC MANIFESTO</span>
+          </div>
+          <textarea name="content_ar" rows="15" required class="nexus-textarea"
+            placeholder="أدخل محتوى صفحة من نحن هنا..."><%= typeof page !== 'undefined' && page ? page.content_ar : '' %></textarea>
+        </div>
+        <div class="narrative-pane en-pane">
+          <div class="pane-header">
+            <i class="fas fa-globe"></i>
+            <span>ENGLISH MANIFESTO</span>
+          </div>
+          <textarea name="content_en" rows="15" required class="nexus-textarea"
+            placeholder="Input the English narrative here..."><%= typeof page !== 'undefined' && page ? page.content_en : '' %></textarea>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="admin-btn-primary full-width">
+          <i class="fas fa-save"></i> COMMIT NARRATIVE
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .editor-card {
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .header-fields {
+    margin-bottom: 30px;
+  }
+
+  .narrative-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .narrative-pane {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+
+  .pane-header {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pane-header i {
+    color: var(--admin-accent-cyan);
+    font-size: 0.9rem;
+  }
+
+  .pane-header span {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+    letter-spacing: 1.5px;
+  }
+
+  .nexus-textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 20px;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    resize: vertical;
+    min-height: 400px;
+  }
+
+  .nexus-textarea:focus {
+    outline: none;
+    background: rgba(34, 211, 238, 0.02);
+  }
+
+  .ar-pane .nexus-textarea {
+    text-align: right;
+    direction: rtl;
+    font-family: 'Inter', sans-serif;
+  }
+</style>

@@ -1,0 +1,93 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@gamingzone.local",
+      "password_hash": "$2b$10$4epSz1mnl1bFThUzJ1YIjO.e3vukJ8jVdv4OCfNxk031CGallWO3.",
+      "role": "superadmin",
+      "is_active": 1,
+      "created_at": "2025-12-13 10:38:48"
+    },
+    {
+      "id": 2,
+      "username": "Admin",
+      "email": "gamingzonejo1@gmail.com",
+      "password_hash": "$2b$10$w/2Hhh1yAIz1RoJYqtULjOrlpO7EOdW9Lxu7pAvP88VHeHGEIiTfG",
+      "role": "superadmin",
+      "is_active": 1,
+      "created_at": "2025-12-15 09:56:21"
+    },
+    {
+      "id": 4,
+      "username": "admin1",
+      "email": "ameramayerh2005@gmail.com",
+      "password_hash": "$2b$10$GzUEIB5p0x4PRAS.pusY2us.2LJXxaTF30YfSiCo0QIREBlM15zYW",
+      "role": "products",
+      "is_active": 1,
+      "created_at": "2025-12-17 02:40:47"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "superadmin",
+      "can_manage_products": 1,
+      "can_manage_orders": 1,
+      "can_manage_tickets": 1,
+      "can_manage_discounts": 1,
+      "can_manage_pages": 1,
+      "can_manage_admins": 1,
+      "can_manage_site": 1
+    },
+    {
+      "role": "products",
+      "can_manage_products": 1,
+      "can_manage_orders": 0,
+      "can_manage_tickets": 0,
+      "can_manage_discounts": 0,
+      "can_manage_pages": 0,
+      "can_manage_admins": 0,
+      "can_manage_site": 0
+    },
+    {
+      "role": "manager",
+      "can_manage_products": 1,
+      "can_manage_orders": 1,
+      "can_manage_tickets": 1,
+      "can_manage_discounts": 1,
+      "can_manage_pages": 1,
+      "can_manage_admins": 0,
+      "can_manage_site": 0
+    },
+    {
+      "role": "discounts",
+      "can_manage_products": 0,
+      "can_manage_orders": 0,
+      "can_manage_tickets": 0,
+      "can_manage_discounts": 1,
+      "can_manage_pages": 0,
+      "can_manage_admins": 0,
+      "can_manage_site": 0
+    },
+    {
+      "role": "support",
+      "can_manage_products": 0,
+      "can_manage_orders": 0,
+      "can_manage_tickets": 1,
+      "can_manage_discounts": 0,
+      "can_manage_pages": 0,
+      "can_manage_admins": 0,
+      "can_manage_site": 0
+    },
+    {
+      "role": "orders",
+      "can_manage_products": 0,
+      "can_manage_orders": 1,
+      "can_manage_tickets": 0,
+      "can_manage_discounts": 0,
+      "can_manage_pages": 0,
+      "can_manage_admins": 0,
+      "can_manage_site": 0
+    }
+  ]
+}

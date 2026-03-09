@@ -1,0 +1,415 @@
+<div class="promo-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title"
+          data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Incentive Array' : 'مصفوفة الحوافز' %>">
+          <i class="fas fa-gift"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Incentive Array' : 'مصفوفة الحوافز' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en'
+          ? 'Forging secure cryptographic tokens for value distribution across the network.'
+          : 'صياغة رموز مشفرة آمنة لتوزيع القيمة عبر الشبكة.' %>
+      </p>
+    </div>
+    <div class="header-controls">
+      <div class="search-orb">
+        <input type="text"
+          placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Probe tokens...' : 'فحص الرموز...' %>">
+        <i class="fas fa-search"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forge Surface (Create New) -->
+  <div class="nexus-card forge-card">
+    <div class="card-header-v2">
+      <i class="fas fa-hammer"></i>
+      <h3>Token Forge</h3>
+    </div>
+    <form id="promo-create-form" class="nexus-form">
+      <div class="dual-row">
+        <div class="form-group">
+          <label>Token Signature (Code)</label>
+          <input type="text" id="promo_code" name="code" required placeholder="e.g., NEXUS-2024"
+            style="text-transform: uppercase;" class="nexus-input">
+        </div>
+        <div class="form-group">
+          <label>Incentive Protocol (Type)</label>
+          <select id="promo_type" name="type" required onchange="togglePromoFields()" class="nexus-select">
+            <option value="WALLET_CREDIT">WALLET_CREDIT</option>
+            <option value="FREE_PRODUCT">FREE_PRODUCT</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row nexus-dynamic-row" id="wallet-amount-row">
+        <div class="form-group">
+          <label>Credit Magnitude (JD)</label>
+          <div class="input-glow-wrapper">
+            <input type="number" id="promo_amount" name="amountJD" step="0.01" min="0.01" placeholder="10.00">
+            <span class="input-suffix">JD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row nexus-dynamic-row" id="product-row" style="display: none;">
+        <div class="form-group">
+          <label>Target Object (Product)</label>
+          <select id="promo_product" name="productId" class="nexus-select">
+            <option value="">-- SELECT PRODUCT --</option>
+            <% if (typeof products !=='undefined' && products) { %>
+              <% products.forEach(product=> { %>
+                <option value="<%= product.id %>">
+                  <%= typeof lang !=='undefined' && lang==='en' ? (product.name_en || product.name_ar) :
+                    (product.name_ar || product.name_en) %>
+                </option>
+                <% }); %>
+                  <% } %>
+          </select>
+        </div>
+      </div>
+
+      <div class="dual-row">
+        <div class="form-group">
+          <label>Deployment Cap (Max Uses)</label>
+          <input type="number" id="promo_max_uses" name="maxUses" min="0" value="0" class="nexus-input">
+          <small class="hint">0 = INF (Infinite)</small>
+        </div>
+        <div class="form-group">
+          <label>Auto-Close Date</label>
+          <input type="datetime-local" id="promo_expires" name="expiresAt" class="nexus-input">
+        </div>
+      </div>
+
+      <div class="toggle-nexus-v2">
+        <label class="nexus-switch">
+          <input type="checkbox" id="promo_active" name="isActive" checked>
+          <span class="slider"></span>
+        </label>
+        <span>INITIATE PROTOCOL IMMEDIATELY</span>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="admin-btn-primary full-width">
+          <i class="fas fa-microchip"></i> FORGE TOKEN
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Live Tokens Stream -->
+  <div class="tokens-list">
+    <div class="grid-header">
+      <i class="fas fa-terminal"></i>
+      <h3>Active Token Sequences</h3>
+    </div>
+
+    <% if (typeof promoCodes !=='undefined' && promoCodes && promoCodes.length> 0) { %>
+      <div class="tokens-grid">
+        <% promoCodes.forEach((promo, index)=> { %>
+          <div class="token-card status-<%= promo.isActive === 1 ? 'active' : 'inactive' %> animate-slide-up"
+            style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+            <div class="token-glow"></div>
+            <div class="token-header">
+              <div class="token-code-display">
+                <code><%= promo.code %></code>
+                <span class="token-type-label">
+                  <%= promo.type %>
+                </span>
+              </div>
+              <div class="token-status">
+                <span class="status-dot"></span>
+                <span class="status-text">
+                  <%= promo.isActive===1 ? 'LIVE' : 'OFFLINE' %>
+                </span>
+              </div>
+            </div>
+
+            <div class="token-body">
+              <div class="token-value-intel">
+                <label>Distributing Value</label>
+                <div class="val">
+                  <% if (promo.type==='WALLET_CREDIT' ) { %>
+                    <span class="amt">
+                      <%= promo.amountJD ? promo.amountJD.toFixed(2) : '0.00' %>
+                    </span>
+                    <span class="curr">JD</span>
+                    <% } else { %>
+                      <span class="prod-name">
+                        <%= promo.product ? (typeof lang !=='undefined' && lang==='en' ? (promo.product.name_en ||
+                          promo.product.name_ar) : (promo.product.name_ar || promo.product.name_en)) : 'MISSING_DATA' %>
+                      </span>
+                      <% } %>
+                </div>
+              </div>
+              <div class="token-metrics">
+                <div class="metric">
+                  <label>EXHAUSTION</label>
+                  <div class="metric-val">
+                    <span class="used">
+                      <%= promo.usesCount || 0 %>
+                    </span>
+                    <span class="sep">/</span>
+                    <span class="total">
+                      <%= promo.maxUses> 0 ? promo.maxUses : '∞' %>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="token-actions">
+              <button onclick="togglePromo(<%= promo.id %>, <%= promo.isActive === 1 ? 0 : 1 %>)"
+                class="btn-token-toggle">
+                <i class="fas <%= promo.isActive === 1 ? 'fa-power-off' : 'fa-bolt' %>"></i>
+                <%= promo.isActive===1 ? 'KILL' : 'WAKE' %>
+              </button>
+              <button onclick="deletePromo(<%= promo.id %>)" class="btn-token-delete">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+          <% }); %>
+      </div>
+      <% } else { %>
+        <div class="nexus-empty-state">
+          <div class="empty-glow"></div>
+          <i class="fas fa-key"></i>
+          <h3>No Tokens Generated</h3>
+          <p>The cryptographic incentive array is currently empty.</p>
+        </div>
+        <% } %>
+  </div>
+</div>
+
+<style>
+  .forge-card {
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nexus-dynamic-row {
+    margin: 15px 0;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .toggle-nexus-v2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .toggle-nexus-v2 span {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+    letter-spacing: 1px;
+  }
+
+  .tokens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .token-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    /* blur removed for perf */
+    transition: 0.3s;
+  }
+
+  .token-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(34, 211, 238, 0.3);
+  }
+
+  .token-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .token-code-display code {
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 900;
+    display: block;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+
+  .token-type-label {
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: var(--admin-accent-cyan);
+    text-transform: uppercase;
+    margin-top: 5px;
+    display: block;
+  }
+
+  .token-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    font-weight: 900;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .status-active .status-dot {
+    background: #10b981;
+    /* shadow removed */
+  }
+
+  .status-active .status-text {
+    color: #10b981;
+  }
+
+  .status-inactive .status-dot {
+    background: #ef4444;
+  }
+
+  .status-inactive .status-text {
+    color: #ef4444;
+  }
+
+  .token-body {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .token-value-intel label,
+  .token-metrics label {
+    font-size: 0.55rem;
+    font-weight: 900;
+    color: var(--admin-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .val {
+    margin-bottom: 15px;
+  }
+
+  .amt {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .curr {
+    font-size: 0.8rem;
+    color: var(--admin-accent-cyan);
+    margin-left: 5px;
+    font-weight: 800;
+  }
+
+  .prod-name {
+    font-size: 0.9rem;
+    color: #fff;
+    font-weight: 700;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .metric-val {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sep {
+    color: var(--admin-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .total {
+    font-size: 0.8rem;
+    color: var(--admin-text-muted);
+  }
+
+  .token-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .btn-token-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-token-toggle:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .btn-token-delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-token-delete:hover {
+    background: #ef4444;
+    color: #fff;
+  }
+
+  .token-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(34, 211, 238, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,29 @@
+<section class="auth-section">
+  <div class="auth-card">
+    <h1 class="auth-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Change Phone Number' : 'تغيير رقم الهاتف' %></h1>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <p class="verify-info">
+      <%= typeof lang !== 'undefined' && lang === 'en' 
+        ? 'Enter your new phone number. A verification code will be sent to your email.'
+        : 'أدخل رقم الهاتف الجديد. سيتم إرسال كود التحقق إلى بريدك الإلكتروني.' %>
+    </p>
+
+    <form action="/account/change-phone" method="POST" class="auth-form">
+      <div class="form-group auth-form-group">
+        <label for="new_phone" class="auth-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'New Phone Number' : 'رقم الهاتف الجديد' %></label>
+        <input type="tel" id="new_phone" name="new_phone" class="auth-input" required placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'e.g., +962 7XX XXX XXX' : 'مثال: +962 7XX XXX XXX' %>">
+      </div>
+      
+      <button type="submit" class="auth-primary-btn"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Send Verification Code' : 'إرسال كود التحقق' %></button>
+    </form>
+    
+    <div class="auth-links">
+      <a href="/account" class="auth-link-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Account' : 'العودة إلى الحساب' %></a>
+    </div>
+  </div>
+</section>
+

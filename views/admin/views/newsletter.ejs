@@ -1,0 +1,590 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<div class="newsletter-nexus nexus-view-in">
+    <!-- Header -->
+    <div class="nexus-glass-header animate-fade-in">
+        <div class="header-content">
+            <div class="title-cluster">
+                <h1 class="premium-title">
+                    <i class="fas fa-paper-plane"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Newsletter' : 'النشرة البريدية' %>
+                </h1>
+                <div class="title-underline"></div>
+            </div>
+            <p class="premium-subtitle">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Create and send email campaigns to your subscribers.'
+                    : 'إنشاء وإرسال حملات بريدية إلى المشتركين.' %>
+            </p>
+        </div>
+        <div class="header-controls">
+            <button onclick="testNewsletterSMTP()" class="admin-btn-secondary">
+                <i class="fas fa-plug"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Status Check' : 'فحص الحالة' %>
+            </button>
+            <button onclick="document.getElementById('create-campaign-modal').style.display='flex'"
+                class="admin-btn-primary">
+                <i class="fas fa-plus-circle"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'New Campaign' : 'حملة جديدة' %>
+            </button>
+        </div>
+    </div>
+
+    <!-- SMTP REAL-TIME LOGS (Enhanced) -->
+    <div id="smtp-diagnostic-log" class="diagnostic-panel" style="display: none;">
+        <div class="diag-header">
+            <span class="pulse-indicator"></span>
+            <span>SMTP LOG</span>
+            <button onclick="this.parentElement.parentElement.style.display='none'" class="diag-close">&times;</button>
+        </div>
+        <div id="diag-content" class="diag-content">
+            <div class="diag-line">> Waiting for test...</div>
+        </div>
+    </div>
+
+    <div class="nexus-grid-main">
+        <!-- Campaign History -->
+        <div class="nexus-card-stack">
+            <div class="nexus-card neon-border">
+                <div class="card-header-v2">
+                    <div class="header-title">
+                        <i class="fas fa-history icon-glow"></i>
+                        <span>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Campaign History' : 'سجل الحملات' %>
+                        </span>
+                    </div>
+                    <div class="header-meta">
+                        <span class="count-badge">
+                            <%= campaigns.length %>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Campaigns' : 'حملة' %>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table v2">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Subject' : 'الموضوع' %>
+                                </th>
+                                <th>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Status' : 'الحالة' %>
+                                </th>
+                                <th>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Recipients' : 'المستلمون' %>
+                                </th>
+                                <th>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Date' : 'التاريخ' %>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% campaigns.forEach((c, index)=> { %>
+                                <tr class="campaign-row animate-slide-up"
+                                    style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+                                    <td class="campaign-subject">
+                                        <div class="subject-wrap">
+                                            <span class="subject-en">〈 <%= c.subject_en %> 〉</span>
+                                            <span class="subject-ar">
+                                                <%= c.subject_ar %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="status-indicator">
+                                            <span
+                                                class="status-dot <%= c.status.toLowerCase().includes('sent') ? 'delivered' : 'sending' %>"></span>
+                                            <span class="status-text">
+                                                <%= c.status %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="reach-cell">
+                                        <div class="reach-info">
+                                            <i class="fas fa-users-viewfinder"></i>
+                                            <span>
+                                                <%= subscribers.length %>
+                                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Subscribers'
+                                                        : 'مشترك' %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="timestamp-cell">
+                                        <span class="date">
+                                            <%= new Date(c.created_at).toLocaleDateString() %>
+                                        </span>
+                                        <span class="time">
+                                            <%= new Date(c.created_at).toLocaleTimeString([], {hour: '2-digit' ,
+                                                minute:'2-digit'}) %>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% if (campaigns.length===0) { %>
+                                        <tr>
+                                            <td colspan="4" class="empty-state">
+                                                <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+                                                <div class="empty-text">
+                                                    <%= typeof lang !=='undefined' && lang==='en' ? 'No campaigns yet.'
+                                                        : 'لا توجد حملات بعد.' %>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscribers -->
+        <div class="nexus-side-matrix">
+            <div class="nexus-card glass-panel">
+                <div class="card-header-v2">
+                    <div class="header-title">
+                        <i class="fas fa-users icon-glow"></i>
+                        <span>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Subscribers' : 'المشتركون' %>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="audience-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+                        </span>
+                        <span class="stat-value cyan-text">
+                            <%= subscribers.filter(s=> s.is_active).length %>
+                        </span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Total' : 'الإجمالي' %>
+                        </span>
+                        <span class="stat-value">
+                            <%= subscribers.length %>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="subscriber-nexus-list">
+                    <% subscribers.forEach(s=> { %>
+                        <div class="citizen-item">
+                            <div class="citizen-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="citizen-details">
+                                <span class="citizen-email">
+                                    <%= s.email %>
+                                </span>
+                                <span class="citizen-tag <%= s.is_active ? 'active' : 'revoked' %>">
+                                    <%= s.is_active ? (typeof lang !=='undefined' && lang==='en' ? 'ACTIVE' : 'نشط' ) :
+                                        (typeof lang !=='undefined' && lang==='en' ? 'UNSUBSCRIBED' : 'ملغي' ) %>
+                                </span>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Campaign Modal -->
+<div id="create-campaign-modal" class="modal-overlay">
+    <div class="modal-content-v2 nexus-card glass-modal">
+        <div class="modal-header-v2">
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Create Campaign' : 'إنشاء حملة' %>
+            </h3>
+            <p>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Write your campaign content in both languages.'
+                    : 'اكتب محتوى الحملة باللغتين.' %>
+            </p>
+        </div>
+
+        <form action="/admin/newsletter/campaigns/add" method="POST" class="nexus-form-v2">
+            <div class="form-section">
+                <div class="section-label">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'English Content' : 'المحتوى بالإنجليزية' %>
+                </div>
+                <input type="text" name="subject_en" class="nexus-input-v2"
+                    placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Email subject line...' : 'عنوان الرسالة...' %>"
+                    required>
+                <textarea name="content_en" rows="5" class="nexus-input-v2"
+                    placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Email body...' : 'نص الرسالة...' %>"
+                    required></textarea>
+            </div>
+
+            <div class="form-section ar-section">
+                <div class="section-label">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Arabic Content' : 'المحتوى بالعربية' %>
+                </div>
+                <input type="text" name="subject_ar" class="nexus-input-v2 ar-dir"
+                    placeholder="عنوان الرسالة (بالعربية)..." required>
+                <textarea name="content_ar" rows="5" class="nexus-input-v2 ar-dir"
+                    placeholder="محتوى الرسالة (بالعربية)..." required></textarea>
+            </div>
+
+            <div class="modal-actions-v2">
+                <button type="button" onclick="document.getElementById('create-campaign-modal').style.display='none'"
+                    class="btn-abort">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Cancel' : 'إلغاء' %>
+                </button>
+                <button type="submit" class="btn-initiate">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Send Campaign' : 'إرسال الحملة' %>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    async function testNewsletterSMTP() {
+        const diagPanel = document.getElementById('smtp-diagnostic-log');
+        const diagContent = document.getElementById('diag-content');
+        diagPanel.style.display = 'block';
+        diagContent.innerHTML = '<div class="diag-line loading">Testing SMTP connection...</div>';
+
+        try {
+            const res = await fetch('/admin/newsletter/test-smtp', { method: 'POST' });
+            const data = await res.json();
+
+            diagContent.innerHTML = '';
+            data.logs.forEach(logObj => {
+                const line = document.createElement('div');
+                const isError = logObj.type === 'error' || logObj.type === 'warn';
+                line.className = 'diag-line ' + (isError ? 'err' : 'info');
+                line.textContent = `[${logObj.time || ''}] > ${logObj.msg || logObj}`;
+                diagContent.appendChild(line);
+            });
+
+            if (data.success) {
+                Swal.fire({
+                    title: 'SMTP Connected',
+                    text: 'Test email sent successfully.',
+                    icon: 'success',
+                    background: '#0f172a',
+                    color: '#fff'
+                });
+            } else {
+                Swal.fire({
+                    title: 'Connection Failed',
+                    text: 'SMTP connection failed. Check your settings.',
+                    icon: 'error',
+                    background: '#0f172a',
+                    color: '#fff'
+                });
+            }
+        } catch (e) {
+            diagContent.innerHTML += '<div class="diag-line err">Error: ' + e.message + '</div>';
+        }
+    }
+</script>
+
+<style>
+    :root {
+        --nexus-cyan: #06b6d4;
+        --nexus-blue: #3b82f6;
+        --nexus-red: #ef4444;
+        --nexus-glass: rgba(15, 23, 42, 0.6);
+        --nexus-border: rgba(34, 211, 238, 0.15);
+    }
+
+    .nexus-grid-main {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .card-header-v2 {
+        padding: 24px;
+        border-bottom: 1px solid var(--nexus-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .icon-glow {
+        color: var(--nexus-cyan);
+        filter: drop-shadow(0 0 5px var(--nexus-cyan));
+    }
+
+    /* Campaign Row Improvements */
+    .campaign-row {
+        transition: background 0.3s;
+    }
+
+    .campaign-subject .subject-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .subject-en {
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .subject-ar {
+        color: var(--admin-text-secondary);
+        font-size: 0.8rem;
+        direction: rtl;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+
+    .status-dot.delivered {
+        background: #10b981;
+        /* shadow removed */
+    }
+
+    .status-dot.sending {
+        background: #f59e0b;
+        /* shadow removed */
+    }
+
+    /* Audience Matrix */
+    .audience-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .stat-box {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-label {
+        display: block;
+        font-size: 0.7rem;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 900;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .subscriber-nexus-list {
+        padding: 15px;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+
+    .citizen-item {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border: 1px solid transparent;
+        transition: 0.3s;
+    }
+
+    .citizen-item:hover {
+        background: rgba(6, 182, 212, 0.05);
+        border-color: var(--nexus-border);
+        transform: translateX(5px);
+    }
+
+    .citizen-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(30, 41, 59, 0.8);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--nexus-cyan);
+    }
+
+    .citizen-email {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e2e8f0;
+    }
+
+    .citizen-tag {
+        font-size: 0.6rem;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+    }
+
+    .citizen-tag.active {
+        color: #10b981;
+    }
+
+    .citizen-tag.revoked {
+        color: #ef4444;
+    }
+
+    /* Diagnostic Panel */
+    .diagnostic-panel {
+        background: #020617;
+        border: 1px solid var(--nexus-cyan);
+        border-radius: 16px;
+        margin-bottom: 30px;
+        font-family: 'JetBrains Mono', monospace;
+        overflow: hidden;
+        /* shadow removed */
+    }
+
+    .diag-header {
+        background: #1e293b;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 0.75rem;
+        color: var(--nexus-cyan);
+    }
+
+    .pulse-indicator {
+        width: 10px;
+        height: 10px;
+        background: var(--nexus-cyan);
+        border-radius: 50%;
+        animation: pulse-ring 1.5s infinite;
+    }
+
+    @keyframes pulse-ring {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(2.5);
+            opacity: 0;
+        }
+    }
+
+    .diag-content {
+        padding: 20px;
+        max-height: 250px;
+        overflow-y: auto;
+        color: #94a3b8;
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    .diag-line.err {
+        color: var(--nexus-red);
+    }
+
+    .diag-line.info {
+        color: var(--nexus-cyan);
+    }
+
+    /* Modal V2 */
+    .modal-content-v2 {
+        width: 100%;
+        max-width: 800px;
+        padding: 0;
+        background: rgba(10, 15, 28, 0.95);
+    }
+
+    .modal-header-v2 {
+        padding: 30px;
+        border-bottom: 1px solid var(--nexus-border);
+    }
+
+    .nexus-form-v2 {
+        padding: 30px;
+    }
+
+    .form-section {
+        margin-bottom: 40px;
+    }
+
+    .section-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--nexus-cyan);
+        margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .nexus-input-v2 {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--nexus-border);
+        border-radius: 12px;
+        padding: 15px;
+        color: #f1f5f9;
+        margin-bottom: 15px;
+        transition: 0.3s;
+    }
+
+    .nexus-input-v2:focus {
+        border-color: var(--nexus-cyan);
+        /* shadow removed */
+    }
+
+    .ar-dir {
+        direction: rtl;
+        text-align: right;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .modal-actions-v2 {
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .btn-abort {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+    }
+
+    .btn-initiate {
+        background: var(--gz-gradient-nexus);
+        color: #fff;
+        padding: 12px 35px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 800;
+        cursor: pointer;
+        /* shadow removed */
+    }
+</style>

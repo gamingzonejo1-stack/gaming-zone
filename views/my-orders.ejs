@@ -1,0 +1,485 @@
+<section class="orders-section py-20 min-h-screen">
+  <div class="container container-nexus">
+    <!-- Enhanced Page Title with Icon -->
+    <div class="page-title-icon mb-12 flex items-center gap-6 reveal-on-scroll">
+      <div class="icon-nexus">
+        <div class="pulse-aura"></div>
+        <i class="fas fa-history icon-main"></i>
+      </div>
+      <div>
+        <h1 class="page-title text-prism h-glitch"
+          data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'ORDER DEPLOYMENTS' : 'سجل العمليات' %>">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'ORDER DEPLOYMENTS' : 'سجل العمليات' %>
+        </h1>
+        <p class="subtitle mt-1">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Operational history of your digital arsenal'
+            : 'السجل التشغيلي لترسانتك الرقمية' %>
+        </p>
+      </div>
+    </div>
+
+    <% if (typeof orders !=='undefined' && orders.length> 0) { %>
+      <div class="orders-matrix stagger-container">
+        <% orders.forEach(order=> { %>
+          <div class="order-nexus-card glass-panel premium-border reveal-on-scroll">
+            <div
+              class="card-status-strip <%= (order.status || '').toLowerCase().includes('complete') ? 'success' : 'pending' %>">
+            </div>
+
+            <div class="order-main-layout">
+              <!-- Column 1: Asset Identification -->
+              <div class="asset-identity">
+                <div class="asset-frame premium-border">
+                  <% if (order.image_url) { %>
+                    <img src="<%= order.image_url %>" class="asset-img" alt="Asset Preview">
+                    <% } else if (order.image_path) { %>
+                      <img src="/uploads/<%= order.image_path %>" class="asset-img" alt="Asset Preview">
+                      <% } else { %>
+                        <div class="asset-placeholder"><i class="fas fa-box"></i></div>
+                        <% } %>
+                </div>
+                <div class="asset-meta mt-4">
+                  <span class="ref-num">#<%= order.order_number || order.id %></span>
+                  <span class="date-tag"><i class="fas fa-calendar-alt mr-1"></i>
+                    <%= new Date(order.created_at).toLocaleDateString(lang==='en' ? 'en-US' : 'ar-JO' ) %>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Column 2: Operation Details -->
+              <div class="operation-details">
+                <h3 class="asset-name text-prism">
+                  <%= typeof lang !=='undefined' && lang==='en' ? (order.name_en || order.name_ar || order.product_name)
+                    : (order.name_ar || order.name_en || order.product_name) %>
+                </h3>
+
+                <div class="specs-grid mt-6">
+                  <div class="spec-node">
+                    <span class="spec-label">
+                      <%= lang==='en' ? 'SYSTEM' : 'النظام' %>
+                    </span>
+                    <span class="spec-val"><i class="fas fa-gamepad"></i>
+                      <%= order.platform || '—' %>
+                    </span>
+                  </div>
+                  <div class="spec-node">
+                    <span class="spec-label">
+                      <%= lang==='en' ? 'SECTOR' : 'النوع' %>
+                    </span>
+                    <span class="spec-val text-primary"><i class="fas fa-layer-group"></i>
+                      <%= typeof translateAccountType !=='undefined' ? translateAccountType(order.type || '—' ) :
+                        (order.type || '—' ) %>
+                    </span>
+                  </div>
+                  <div class="spec-node">
+                    <span class="spec-label">
+                      <%= lang==='en' ? 'UNITS' : 'الوحدات' %>
+                    </span>
+                    <span class="spec-val">
+                      <%= order.quantity || 1 %>
+                    </span>
+                  </div>
+                  <div class="spec-node">
+                    <span class="spec-label">
+                      <%= lang==='en' ? 'CREDITS' : 'الرصيد' %>
+                    </span>
+                    <span class="spec-val font-black">
+                      <%= (order.total_jd || 0).toFixed(2) %> JD
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Live Progress Tracking -->
+                <% if (order.status) { %>
+                  <div class="order-tracking-nexus mt-8">
+                    <%- include('partials/order-progress', { status: order.status, lang: typeof lang !=='undefined' ?
+                      lang : 'ar' }) %>
+                  </div>
+                  <% } %>
+              </div>
+
+              <!-- Column 3: Authorization Status -->
+              <div class="auth-status-nexus">
+                <!-- Operation Status -->
+                <div class="status-orb-group">
+                  <% const statusLower=order.status ? order.status.toLowerCase() : 'new' ; let statusText=order.status
+                    || (lang==='en' ? 'New' : 'جديد' ); let statusClass='pending' ; if (statusLower.includes('process')
+                    || statusLower.includes('confirm')) { statusClass='processing' ; } else if
+                    (statusLower.includes('deliver') || statusLower.includes('complet') || statusLower.includes('done'))
+                    { statusClass='delivered' ; } else if (statusLower.includes('cancel') ||
+                    statusLower.includes('reject') || statusLower.includes('fail')) { statusClass='cancelled' ; } %>
+                    <div class="orb-badge <%= statusClass %>">
+                      <span class="orb-glow"></span>
+                      <span class="orb-text">
+                        <%= typeof translateOrderStatus !=='undefined' ? translateOrderStatus(order.status ||
+                          (lang==='en' ? 'New' : 'جديد' ) ) : statusText %>
+                      </span>
+                    </div>
+                </div>
+
+                <!-- Payment Authorization -->
+                <div class="payment-auth-bracket mt-4">
+                  <span class="auth-label">
+                    <%= lang==='en' ? 'Authorization' : 'التفويض' %>
+                  </span>
+                  <% const paymentLower=order.payment_status ? order.payment_status.toLowerCase() : 'waiting' ; let
+                    pLabel=order.payment_status || (lang==='en' ? 'Awaiting' : 'بانتظار التأكيد' ); let pClass='pending'
+                    ; if (paymentLower.includes('paid') || paymentLower.includes('confirm')) { pClass='success' ; } else
+                    if (paymentLower.includes('fail') || paymentLower.includes('reject')) { pClass='error' ; } %>
+                    <div class="auth-check <%= pClass %>">
+                      <i
+                        class="fas <%= pClass === 'success' ? 'fa-check-double' : (pClass === 'error' ? 'fa-times' : 'fa-hourglass-half') %>"></i>
+                      <span>
+                        <%= pLabel %>
+                      </span>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+      </div>
+      <% } else { %>
+        <div class="orders-empty-state glass-panel premium-border reveal-on-scroll">
+          <div class="void-center">
+            <div class="void-rings">
+              <div class="ring"></div>
+              <div class="ring"></div>
+            </div>
+            <i class="fas fa-scroll-old void-icon"></i>
+          </div>
+          <h2 class="text-prism text-3xl font-black mb-4">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'NO DEPLOYMENTS DETECTED' : 'لا توجد سجلات مكتشفة' %>
+          </h2>
+          <p class="opacity-50 mb-10 max-w-sm mx-auto">
+            <%= typeof lang !=='undefined' && lang==='en'
+              ? 'Your operational history is currently empty. Visit the nexus to initiate your first deployment.'
+              : 'سجل عملياتك فارغ حالياً. قم بزيارة المتجر لبدء أول عملية لك.' %>
+          </p>
+          <a href="/products" class="btn-premium primary px-12 h-14">
+            <i class="fas fa-external-link-alt mr-2"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'ACCESS MARKETPLACE' : 'الدخول للمتجر' %>
+          </a>
+        </div>
+        <% } %>
+  </div>
+</section>
+
+<style>
+  .orders-section {
+    background: radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.03) 0%, transparent 50%);
+  }
+
+  .icon-nexus {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 12px;
+  }
+
+  .icon-main {
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    z-index: 2;
+  }
+
+  .pulse-aura {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 12px;
+    animation: nexus-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes nexus-pulse {
+    0% {
+      transform: scale(0.9);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  .order-nexus-card {
+    position: relative;
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .order-nexus-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(6, 182, 212, 0.3);
+  }
+
+  .card-status-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .card-status-strip.success {
+    background: #10b981;
+    /* shadow removed */
+  }
+
+  .card-status-strip.pending {
+    background: #f59e0b;
+    /* shadow removed */
+  }
+
+  .order-main-layout {
+    display: grid;
+    grid-template-columns: 180px 1fr 200px;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .asset-frame {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .asset-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .order-nexus-card:hover .asset-img {
+    transform: scale(1.1);
+  }
+
+  .asset-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ref-num {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--accent-cyan);
+  }
+
+  .date-tag {
+    font-size: 0.7rem;
+    opacity: 0.4;
+  }
+
+  .asset-name {
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .spec-node {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .spec-label {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  .spec-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .orb-badge {
+    position: relative;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    overflow: hidden;
+  }
+
+  .orb-glow {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+
+  .orb-badge.delivered .orb-glow {
+    background: #10b981;
+    /* shadow removed */
+  }
+
+  .orb-badge.processing .orb-glow {
+    background: #06b6d4;
+    /* shadow removed */
+    animation: auth-pulse 2s infinite;
+  }
+
+  .orb-badge.pending .orb-glow {
+    background: #f59e0b;
+    /* shadow removed */
+  }
+
+  .orb-badge.cancelled .orb-glow {
+    background: #ef4444;
+    /* shadow removed */
+  }
+
+  .auth-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    opacity: 0.3;
+    margin-bottom: 8px;
+    display: block;
+    text-align: center;
+  }
+
+  .auth-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .auth-check.success {
+    color: #10b981;
+  }
+
+  .auth-check.error {
+    color: #ef4444;
+  }
+
+  @keyframes auth-pulse {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Empty State Void */
+  .orders-empty-state {
+    text-align: center;
+    padding: 120px 60px;
+    border-radius: 40px;
+  }
+
+  .void-center {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .void-rings .ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+  }
+
+  .void-rings .ring:nth-child(1) {
+    border-top: 2px solid var(--accent-cyan);
+    animation: rotate-portal 10s linear infinite;
+  }
+
+  .void-icon {
+    font-size: 3.5rem;
+    opacity: 0.2;
+  }
+
+  @media (max-width: 1100px) {
+    .order-main-layout {
+      grid-template-columns: 140px 1fr;
+    }
+
+    .auth-status-nexus {
+      grid-column: 1 / span 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .specs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .order-main-layout {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .asset-frame {
+      width: 120px;
+      margin: 0 auto;
+    }
+
+    .specs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .auth-status-nexus {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+</style>

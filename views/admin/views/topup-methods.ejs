@@ -1,0 +1,223 @@
+<div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+        <div class="title-cluster">
+            <h1 class="premium-title"
+                data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Top-up Gateways' : 'بوابات الشحن' %>">
+                <i class="fas fa-money-check-alt"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Top-up Gateways' : 'بوابات الشحن' %>
+            </h1>
+            <div class="title-underline"></div>
+        </div>
+        <p class="premium-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en'
+                ? 'Configure protocols for citizen wallet synchronization and asset liquidity.'
+                : 'تكوين بروتوكولات مزامنة محفظة المواطنين وسيولة الأصول.' %>
+        </p>
+    </div>
+    <div class="header-controls">
+        <div class="search-orb">
+            <input type="text"
+                placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Scan gateways...' : 'مسح البوابات...' %>">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+</div>
+
+<div class="add-product-card">
+    <h2>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Add New Top-up Method' : 'إضافة طريقة شحن جديدة' %>
+    </h2>
+    <form action="/admin/topup-methods/add" method="POST" class="product-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tm_name_ar">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Name (Arabic)' : 'الاسم (عربي)' %> *
+                </label>
+                <input type="text" id="tm_name_ar" name="name_ar" required>
+            </div>
+            <div class="form-group">
+                <label for="tm_name_en">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Name (English)' : 'الاسم (إنجليزي)' %> *
+                </label>
+                <input type="text" id="tm_name_en" name="name_en" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tm_details_ar">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Details/Instructions (Arabic)'
+                        : 'التفاصيل/التعليمات (عربي)' %>
+                </label>
+                <textarea id="tm_details_ar" name="details_ar" rows="3"
+                    placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Payment instructions...' : 'تعليمات الدفع...' %>"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="tm_details_en">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Details/Instructions (English)'
+                        : 'التفاصيل/التعليمات (إنجليزي)' %>
+                </label>
+                <textarea id="tm_details_en" name="details_en" rows="3"
+                    placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Payment instructions...' : 'Payment instructions...' %>"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tm_fee_amount">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Fixed Fee (JD)' : 'رسوم ثابتة (JD)' %>
+                </label>
+                <input type="number" id="tm_fee_amount" name="fee_amount" step="0.01" value="0" min="0">
+            </div>
+            <div class="form-group">
+                <label for="tm_fee_percent">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Percentage Fee (%)' : 'رسوم نسبة مئوية (%)' %>
+                </label>
+                <input type="number" id="tm_fee_percent" name="fee_percent" step="0.01" value="0" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="tm_display_order">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+                </label>
+                <input type="number" id="tm_display_order" name="display_order" value="0" min="0">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="requires_proof" checked>
+                    <span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Requires Payment Proof' : 'يتطلب إثبات دفع' %>
+                    </span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="active" checked>
+                    <span>
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+                    </span>
+                </label>
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Add Top-up Method' : 'إضافة طريقة شحن' %>
+        </button>
+    </form>
+</div>
+
+<div class="products-list">
+    <h2>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Current Top-up Methods' : 'طرق الشحن الحالية' %>
+    </h2>
+    <% if (typeof topupMethods !=='undefined' && topupMethods && topupMethods.length> 0) { %>
+        <div class="products-table">
+            <% topupMethods.forEach((method, index)=> { %>
+                <div class="product-row animate-slide-up" data-id="<%= method.id %>"
+                    style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+                    <form action="/admin/topup-methods/update/<%= method.id %>" method="POST" class="edit-product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Name (AR)' : 'الاسم (عربي)' %>
+                                </label>
+                                <input type="text" name="name_ar" value="<%= method.name_ar || '' %>" required>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Name (EN)' : 'الاسم (إنجليزي)' %>
+                                </label>
+                                <input type="text" name="name_en" value="<%= method.name_en || '' %>" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Details (AR)' : 'التفاصيل (عربي)'
+                                        %>
+                                </label>
+                                <textarea name="details_ar" rows="2"><%= method.details_ar || '' %></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Details (EN)'
+                                        : 'التفاصيل (إنجليزي)' %>
+                                </label>
+                                <textarea name="details_en" rows="2"><%= method.details_en || '' %></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Fixed Fee (JD)' : 'رسوم ثابتة (JD)'
+                                        %>
+                                </label>
+                                <input type="number" name="fee_amount" value="<%= method.fee_amount || 0 %>" step="0.01"
+                                    min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Percentage Fee (%)'
+                                        : 'رسوم نسبة مئوية (%)' %>
+                                </label>
+                                <input type="number" name="fee_percent" value="<%= method.fee_percent || 0 %>"
+                                    step="0.01" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+                                </label>
+                                <input type="number" name="display_order" value="<%= method.display_order || 0 %>"
+                                    min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="requires_proof" <%=method.requires_proof===1
+                                        ? 'checked' : '' %>>
+                                    <span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'Requires Proof' : 'يتطلب إثبات'
+                                            %>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="active" <%=method.active===1 ? 'checked' : '' %>>
+                                    <span>
+                                        <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Save' : 'حفظ' %>
+                                </button>
+                                <button type="button" class="btn-delete"
+                                    onclick="deleteTopupMethod('<%= method.id %>')">
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Delete' : 'حذف' %>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <% }); %>
+        </div>
+        <% } else { %>
+            <p>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'No top-up methods added yet.'
+                    : 'لم تتم إضافة طرق شحن بعد.' %>
+            </p>
+            <% } %>
+</div>
+
+<script>
+    function deleteTopupMethod(id) {
+        if (confirm('<%= typeof lang !== "undefined" && lang === "en" ? "Are you sure you want to delete this method?" : "هل أنت متأكد من حذف هذه الطريقة؟" %>')) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/admin/topup-methods/delete/' + id;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>

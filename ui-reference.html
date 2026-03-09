@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Reference | Gaming Zone</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/premium-ui.css">
+    <link rel="stylesheet" href="/design-tokens.css">
+    <link rel="stylesheet" href="/animations.css">
+    <link rel="stylesheet" href="/icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* Fallback variables if CSS files aren't loaded correctly */
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --gradient-primary: linear-gradient(135deg, #06b6d4, #8b5cf6);
+        }
+
+        body {
+            padding: 40px;
+            background: #0a0a1a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        section {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 30px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .component-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+        }
+
+        /* Hero Preview Hack */
+        .hero-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-preview h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        pre {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            width: 100%;
+            overflow-x: auto;
+            color: #a5d6ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 style="font-family: 'Orbitron', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 10px;">
+            DESIGN SYSTEM</h1>
+        <p style="text-align: center; color: rgba(255,255,255,0.5);">Reference & Cheat Sheet for Gaming Zone Components
+        </p>
+    </header>
+
+    <section id="buttons">
+        <h2>Button Collection</h2>
+        <div class="grid">
+            <div class="component-box">
+                <span class="label">Primary Premium</span>
+                <button class="btn-premium primary">EXPLORE NOW</button>
+                <pre>&lt;button class="btn-premium primary"&gt;EXPLORE NOW&lt;/button&gt;</pre>
+            </div>
+            <div class="component-box">
+                <span class="label">Secondary Crystal</span>
+                <button class="btn-crystal secondary">VIEW COLLECTION</button>
+                <pre>&lt;button class="btn-crystal secondary"&gt;VIEW&lt;/button&gt;</pre>
+            </div>
+            <div class="component-box">
+                <span class="label">Danger / Hot Deal</span>
+                <button class="btn-danger">DELETE ITEM</button>
+                <pre>&lt;button class="btn-danger"&gt;DELETE&lt;/button&gt;</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="icons">
+        <h2>Icon Styles</h2>
+        <div class="grid">
+            <div class="component-box" style="align-items: center;">
+                <span class="label">Glow Icon</span>
+                <i class="fas fa-fire icon-glow" style="color: #ef4444; font-size: 2rem;"></i>
+                <pre>&lt;i class="fas fa-fire icon-glow"&gt;&lt;/i&gt;</pre>
+            </div>
+            <div class="component-box" style="align-items: center;">
+                <span class="label">Pulse Icon</span>
+                <i class="fas fa-bolt icon-pulse" style="color: #06b6d4; font-size: 2rem;"></i>
+                <pre>&lt;i class="fas fa-bolt icon-pulse"&gt;&lt;/i&gt;</pre>
+            </div>
+            <div class="component-box" style="align-items: center;">
+                <span class="label">Gradient Icon</span>
+                <i class="fas fa-microchip icon-gradient" style="font-size: 2rem;"></i>
+                <pre>&lt;i class="fas fa-microchip icon-gradient"&gt;&lt;/i&gt;</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="hero">
+        <h2>Hero Section Snippet</h2>
+        <div class="hero-preview">
+            <div class="hero-wrapper">
+                <h1>DIGITAL WORLD <span style="color: #06b6d4;">REAL IMPACT</span></h1>
+                <p style="max-width: 600px; margin: 0 auto 30px; color: rgba(255,255,255,0.7);">The ultimate destination
+                    for premium gaming assets and digital products. Official keys, instant delivery.</p>
+                <div class="hero-cta">
+                    <button class="btn-premium primary">Store</button>
+                    <button class="btn-crystal secondary" style="margin-left: 10px;">Support</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="badges">
+        <h2>Badges & Labels</h2>
+        <div class="grid">
+            <div class="component-box">
+                <span class="label">Hot Deal</span>
+                <div class="badge-float badge-hot" style="position: relative; top: 0; left: 0;">HOT DEAL</div>
+            </div>
+            <div class="component-box">
+                <span class="label">Best Seller</span>
+                <div class="badge-float badge-new" style="position: relative; top: 0; left: 0;">BEST SELLER</div>
+            </div>
+            <div class="component-box">
+                <span class="label">Glass Badge</span>
+                <span class="badge-glass cyan">CYAN LABEL</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p
+            style="text-align: center; padding-top: 40px; color: rgba(255,255,255,0.2); font-family: 'Orbitron', sans-serif;">
+            GAMING ZONE UI SYSTEM &copy; 2024 </p>
+    </footer>
+
+</body>
+
+</html>

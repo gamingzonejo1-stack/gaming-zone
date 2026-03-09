@@ -1,0 +1,2604 @@
+/* ============================================
+   Mayer Gaming - PREMIUM UI COMPONENTS
+   Glassmorphism Style with Neon Accents
+   ============================================ */
+
+/* -----------------------------------
+   SCROLL PROGRESS BAR
+   ----------------------------------- */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    width: 0%;
+    z-index: 9999;
+    /* shadow removed */
+    transition: width 0.1s linear;
+}
+
+/* -----------------------------------
+   BUTTONS - GLASS STYLE
+   ----------------------------------- */
+.btn-premium,
+.btn-crystal,
+.btn-liquid-chrome {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    background: var(--glass-bg-light);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    overflow: hidden;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+.btn-premium::before,
+.btn-crystal::before,
+.btn-liquid-chrome::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.btn-premium:hover,
+.btn-crystal:hover,
+.btn-liquid-chrome:hover {
+    border-color: transparent;
+    /* shadow removed */
+    transform: translateY(-2px);
+}
+
+.btn-premium:hover::before,
+.btn-crystal:hover::before,
+.btn-liquid-chrome:hover::before {
+    opacity: 1;
+}
+
+.btn-premium:active,
+.btn-crystal:active,
+.btn-liquid-chrome:active {
+    transform: translateY(0);
+}
+
+/* Primary Variant - Always Gradient */
+.btn-crystal.primary,
+.btn-premium.primary {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    /* shadow removed */
+}
+
+.btn-crystal.primary:hover,
+.btn-premium.primary:hover {
+    /* shadow removed */
+}
+
+/* Secondary Variant - Glass Outline */
+.btn-crystal.secondary,
+.btn-clean-outline {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease, background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+.btn-crystal.secondary:hover,
+.btn-clean-outline:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: rgba(6, 182, 212, 0.1);
+    /* shadow removed */
+}
+
+/* Danger Button */
+.btn-danger {
+    background: var(--gradient-danger);
+    color: var(--text-primary);
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    /* shadow removed */
+}
+
+/* Icon Button */
+.btn-icon {
+    padding: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Small Variant */
+.btn-premium.small,
+.btn-crystal.small,
+.btn-clean-outline.small {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+/* -----------------------------------
+   INPUTS - GLASS STYLE
+   ----------------------------------- */
+.input-glass,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--glass-bg-light);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+.input-glass:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background: var(--glass-bg-medium);
+    border-color: var(--accent-cyan);
+    /* shadow removed */
+}
+
+.input-glass::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+select option {
+    background: var(--bg-secondary);
+}
+
+/* ============================================
+   CART & CHECKOUT NEXUS (PREMIUM OVERHAUL)
+   ============================================ */
+.cart-node-premium {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 32px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.cart-node-premium:hover {
+    transform: scale(1.02) translateX(10px);
+    background: var(--glass-bg-light);
+    border-color: rgba(6, 182, 212, 0.3);
+    /* shadow removed */
+}
+
+.cart-node-premium::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.8s;
+}
+
+.cart-node-premium:hover::after {
+    transform: translateX(100%);
+}
+
+.item-image-premium {
+    width: 140px;
+    height: 140px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #000;
+    position: relative;
+}
+
+.item-image-premium img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-node-premium:hover .item-image-premium img {
+    transform: scale(1.15);
+}
+
+/* --- PAYMENT SELECTION NODES --- */
+.payment-grid-nexus {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.payment-node-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+}
+
+.payment-node-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+    transition: height 0.4s;
+}
+
+.payment-node-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-8px);
+    border-color: rgba(6, 182, 212, 0.3);
+}
+
+.payment-node-card.active {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: var(--accent-cyan);
+    /* shadow removed */
+}
+
+.payment-node-card.active::before {
+    height: 100%;
+    opacity: 0.05;
+}
+
+.node-check-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.payment-node-card.active .node-check-overlay {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.node-icon-vortex {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.payment-node-card:hover .node-icon-vortex,
+.payment-node-card.active .node-icon-vortex {
+    color: var(--accent-cyan);
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.5));
+}
+
+.node-label-premium {
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+/* --- CHECKOUT SUMMARY VORTEX --- */
+.checkout-summary-vortex {
+    background: var(--glass-bg-dark);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 40px;
+    position: sticky;
+    top: 100px;
+    /* blur removed for perf */
+}
+
+.vortex-title-area {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.vortex-total-block {
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle at center, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+    border-radius: 20px;
+    margin: 30px 0;
+}
+
+.vortex-total-val {
+    font-size: 3rem;
+    font-weight: 950;
+    letter-spacing: -1px;
+    display: block;
+}
+
+/* --- QUANTUM INPUTS --- */
+.quantum-input-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.quantum-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 18px 25px !important;
+    color: #fff !important;
+    font-size: 1rem !important;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.quantum-input:focus {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--accent-cyan) !important;
+    /* shadow removed */
+    outline: none !important;
+}
+
+.quantum-label {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: var(--bg-primary);
+    padding: 0 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+/* -----------------------------------
+   PRODUCT CARD ENHANCEMENTS
+   ----------------------------------- */
+.type-badge-glass {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+}
+
+.type-label {
+    opacity: 0.5;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.account-type-val {
+    font-weight: 800;
+    color: var(--accent-cyan);
+}
+
+.account-type-val.type-secondary {
+    color: var(--accent-purple);
+}
+
+.btn-cyber-action {
+    position: relative;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-cyber-action:hover {
+    background: var(--accent-cyan);
+    color: #000;
+    /* shadow removed */
+    transform: translateY(-2px);
+}
+
+.btn-glitch-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
+    transition: 0.5s;
+}
+
+.btn-cyber-action:hover .btn-shimmer {
+    left: 100%;
+}
+
+.btn-login-required {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* -----------------------------------
+   ACCOUNT SECTION REDESIGN
+   ----------------------------------- */
+.account-vortex-header {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.account-vortex-header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dash-sidebar-premium {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    /* blur removed for perf */
+}
+
+.dash-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.dash-nav-link i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.dash-nav-link:hover,
+.dash-nav-link.active {
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--accent-cyan);
+    border-left: 3px solid var(--accent-cyan);
+}
+
+.stat-card-premium {
+    background: var(--glass-bg-light);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.stat-card-premium:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.3);
+}
+
+.shortcut-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.shortcut-node {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    text-align: center;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    color: white;
+    text-decoration: none;
+}
+
+.shortcut-node i {
+    font-size: 1.8rem;
+    color: var(--accent-cyan);
+    margin-bottom: 12px;
+}
+
+.shortcut-node:hover {
+    background: rgba(6, 182, 212, 0.05);
+    border-color: var(--accent-cyan);
+    transform: translateY(-5px);
+    /* shadow removed */
+}
+
+/* Input with Icon */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .input-icon {
+    position: absolute;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition-fast);
+}
+
+.input-wrapper input {
+    padding-left: 48px;
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--accent-cyan);
+}
+
+/* -----------------------------------
+   BADGES - GLASS NEON
+   ----------------------------------- */
+.badge-glass {
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    border-radius: var(--radius-pill);
+    display: inline-block;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+.badge-glass.cyan,
+.highlight-cyan {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    /* shadow removed */
+}
+
+.badge-glass.purple,
+.highlight-indigo {
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    /* shadow removed */
+}
+
+.badge-glass.pink {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+    /* shadow removed */
+}
+
+.badge-glass.green {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    /* shadow removed */
+}
+
+/* Floating Badges */
+.badge-float {
+    position: absolute;
+    top: 12px;
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    z-index: 5;
+}
+
+.badge-float.left {
+    left: 12px;
+}
+
+.badge-float.right {
+    right: 12px;
+}
+
+.badge-hot {
+    background: var(--gradient-danger);
+    color: white;
+    /* shadow removed */
+}
+
+.badge-new {
+    background: var(--gradient-primary);
+    color: white;
+    /* shadow removed */
+}
+
+/* ============================================
+   PREMIUM 3D GLASS LABEL SWITCHER
+   "The Artifact" - 3D Rotating Glass Box
+   ============================================ */
+/* ============================================
+   CLASSIC NEXUS (TYPICAL GLOBE)
+   "The Global Symbol" - Familiar & Premium
+   ============================================ */
+.global-nexus.classic-theme {
+    position: relative;
+    margin-right: 20px;
+}
+
+.nexus-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.classic-globe {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.4));
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hologram-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Grid Line Animation */
+.grid-arc {
+    transform-origin: center;
+    animation: rotateGrid 10s linear infinite;
+}
+
+.grid-arc:nth-child(2) {
+    animation-duration: 15s;
+}
+
+.grid-arc:nth-child(3) {
+    animation-duration: 20s;
+}
+
+.nexus-trigger:hover .classic-globe {
+    transform: scale(1.1) rotate(10deg);
+    color: #fff;
+    filter: drop-shadow(0 0 12px var(--accent-cyan));
+}
+
+@keyframes rotateGrid {
+    0% {
+        transform: scaleX(1);
+        stroke-width: 0.5;
+    }
+
+    50% {
+        transform: scaleX(-1);
+        stroke-width: 1;
+    }
+
+    100% {
+        transform: scaleX(1);
+        stroke-width: 0.5;
+    }
+}
+
+/* ============================================
+   CLASSIC GLOBE (EXACT GRID)
+   "The Absolute Global" - Accurate & Animated
+   ============================================ */
+.global-nexus.classic-globe-theme {
+    position: relative;
+    margin-right: 20px;
+}
+
+.nexus-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.typical-grid-globe {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.3));
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hologram-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Beautiful Unique Animation: Shimmering Grid */
+.anim-meridian {
+    transform-origin: center;
+    animation: meridianShimmer 8s ease-in-out infinite alternate;
+}
+
+.anim-parallel {
+    transform-origin: center;
+    animation: parallelShimmer 10s ease-in-out infinite alternate;
+}
+
+@keyframes meridianShimmer {
+    0% {
+        transform: scaleX(0.6);
+        opacity: 0.2;
+        stroke-width: 0.5;
+    }
+
+    50% {
+        transform: scaleX(1.2);
+        opacity: 0.6;
+        stroke-width: 1.5;
+    }
+
+    100% {
+        transform: scaleX(0.8);
+        opacity: 0.3;
+        stroke-width: 0.5;
+    }
+}
+
+@keyframes parallelShimmer {
+    0% {
+        transform: scaleY(0.6);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: scaleY(1.1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scaleY(0.7);
+        opacity: 0.2;
+    }
+}
+
+.globe-datum {
+    animation: datumPulse 2s ease-in-out infinite;
+}
+
+@keyframes datumPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        filter: blur(0px);
+    }
+
+    50% {
+        opacity: 1;
+        filter: blur(2px) drop-shadow(0 0 5px #fff);
+    }
+}
+
+.nexus-trigger:hover .typical-grid-globe {
+    transform: scale(1.15) rotate(5deg);
+    color: #fff;
+    filter: drop-shadow(0 0 10px var(--accent-cyan));
+}
+
+/* ============================================
+   KINETIC MAP (CONTINENTAL ROTATION)
+   "The Explorer" - Dynamic & Deep
+   ============================================ */
+.global-nexus.kinetic-theme {
+    position: relative;
+    margin-right: 20px;
+}
+
+.kinetic-map {
+    width: 34px;
+    height: 34px;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Spherical Clipping */
+    background: rgba(6, 182, 212, 0.05);
+    /* shadow removed */
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.globe-shell {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.landmass-container {
+    padding-top: 15%;
+    display: flex;
+    width: 200%;
+    /* Enough for two groups */
+    height: 100%;
+    animation: spinLandmass 12s linear infinite;
+}
+
+.landmass-svg {
+    width: 50%;
+    /* Each group is half of container */
+    height: 80%;
+    color: var(--accent-cyan);
+}
+
+.landmass-svg path {
+    filter: drop-shadow(0 0 2px currentColor);
+}
+
+.globe-atmosphere {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    /* shadow removed */
+    border: 1px solid rgba(6, 182, 212, 0.1);
+    z-index: 10;
+    pointer-events: none;
+    animation: atmospherePulse 3s ease-in-out infinite alternate;
+}
+
+.nexus-trigger:hover .kinetic-map {
+    transform: scale(1.15) rotate(5deg);
+    color: #fff;
+}
+
+@keyframes spinLandmass {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes atmospherePulse {
+    from {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* ============================================
+   POLYGLOT NEXUS (FUNCTIONAL & NEURAL)
+   "The Global Communicator" - Clear & Premium
+   ============================================ */
+.global-nexus.polyglot-theme {
+    position: relative;
+    margin-inline-end: 15px;
+    z-index: 1000;
+}
+
+.polyglot-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(6, 182, 212, 0.05);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    padding: 6px 14px 6px 8px;
+    border-radius: 30px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.polyglot-globe {
+    width: 28px;
+    height: 28px;
+    position: relative;
+    color: var(--accent-cyan);
+    filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.3));
+}
+
+.globe-glyphs {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.glyph {
+    position: absolute;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: #fff;
+    opacity: 0;
+    animation: glyphFlicker 6s infinite;
+    text-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.glyph:nth-child(2) {
+    animation-delay: 3s;
+}
+
+@keyframes glyphFlicker {
+
+    0%,
+    45%,
+    55%,
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(2px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1) translateY(0);
+    }
+}
+
+.util-arc {
+    animation: arcPulse 4s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+.util-arc:nth-child(even) {
+    animation-delay: -2s;
+}
+
+@keyframes arcPulse {
+    from {
+        opacity: 0.3;
+        stroke-width: 1;
+    }
+
+    to {
+        opacity: 0.8;
+        stroke-width: 1.8;
+    }
+}
+
+.current-lang {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.5px;
+    font-family: var(--font-mono);
+}
+
+.micro-chevron {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+    transition: transform 0.4s ease;
+}
+
+.nexus-trigger:hover .polyglot-pill {
+    background: rgba(6, 182, 212, 0.12);
+    border-color: var(--accent-cyan);
+    transform: translateY(-2px);
+    /* shadow removed */
+}
+
+.global-nexus:hover .micro-chevron {
+    transform: rotate(180deg);
+    color: var(--accent-cyan);
+}
+
+/* Redesigned Menu Items */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.item-visual {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 182, 212, 0.1);
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.item-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item .item-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.menu-item .item-code {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.menu-item:hover {
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(6, 182, 212, 0.3);
+    transform: translateX(5px);
+}
+
+.menu-item.active {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: var(--accent-cyan);
+}
+
+.menu-item.active .item-visual {
+    background: var(--accent-cyan);
+    color: #000;
+}
+
+/* ============================================
+   AURORA GLOBE (SIMPLE & BEAUTIFUL)
+   "The Liquid Core" - Pure Light
+   ============================================ */
+.global-nexus.aurora-theme {
+    position: relative;
+    margin-right: 20px;
+}
+
+.nexus-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.aurora-sphere {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    /* shadow removed */
+    overflow: visible;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+/* Liquid Aurora Effect */
+.globe-aurora {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg,
+            rgba(6, 182, 212, 0.8),
+            rgba(139, 92, 246, 0.8),
+            rgba(6, 182, 212, 0.8));
+    background-size: 200% 200%;
+    animation: auroraFlow 4s ease infinite;
+    filter: blur(4px);
+    opacity: 0.6;
+}
+
+/* Orbital Ring */
+.globe-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140%;
+    height: 4px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(15deg);
+    /* shadow removed */
+    animation: ringOrbit 6s linear infinite;
+    pointer-events: none;
+}
+
+.nexus-trigger:hover .aurora-sphere {
+    transform: scale(1.15) rotate(15deg);
+    /* shadow removed */
+}
+
+.nexus-trigger:hover .globe-aurora {
+    opacity: 1;
+    filter: blur(2px);
+}
+
+/* Animations */
+@keyframes auroraFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes ringOrbit {
+    0% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg);
+    }
+}
+
+/* The Dropdown Menu */
+.nexus-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 220px;
+    background: rgba(10, 15, 28, 0.95);
+    /* blur removed for perf */
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 14px;
+    padding: 12px;
+    /* shadow removed */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    z-index: 1000;
+}
+
+.global-nexus:hover .nexus-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.menu-header {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    padding: 0 10px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+}
+
+.menu-item .item-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.menu-item .item-code {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.menu-item:hover {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.2);
+    transform: translateX(-5px);
+}
+
+.menu-item[dir="rtl"]:hover {
+    transform: translateX(5px);
+}
+
+.menu-item.active,
+.menu-item.ar-active {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: var(--accent-cyan);
+}
+
+.menu-item.active .item-label,
+.menu-item.ar-active .item-label {
+    color: var(--accent-cyan);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .nexus-menu {
+        right: -60px;
+    }
+}
+
+/* ============================================
+   SUPERNOVA NEXUS (HIGH VISIBILITY)
+   "The Singular Point" - Intense & Cinematic
+   ============================================ */
+.global-nexus.supernova-theme {
+    position: relative;
+    margin-right: 25px;
+    z-index: 1000;
+}
+
+.nexus-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.supernova-globe {
+    width: 34px;
+    height: 34px;
+    position: relative;
+    filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Liquid Glass Core Fill */
+.globe-glass-core {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(6, 182, 212, 0.3),
+            rgba(6, 182, 212, 0.05) 60%,
+            transparent);
+    /* blur removed for perf */
+    z-index: 1;
+    animation: corePulse 4s ease-in-out infinite alternate;
+}
+
+/* Kinetic Orbital Nodes */
+.orbital-nodes {
+    position: absolute;
+    inset: -6px;
+    z-index: 10;
+    pointer-events: none;
+    animation: masterRotate 8s linear infinite;
+}
+
+.node {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    /* shadow removed */
+}
+
+.node.n1 {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.node.n2 {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* High-Contrast Grid Animation */
+.supernova-arc {
+    animation: supernovaShimmer 3s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+.supernova-arc:nth-child(even) {
+    animation-delay: -1.5s;
+}
+
+@keyframes supernovaShimmer {
+    0% {
+        opacity: 0.5;
+        stroke-width: 1.5;
+        filter: drop-shadow(0 0 2px rgba(6, 182, 212, 0.3));
+    }
+
+    100% {
+        opacity: 1;
+        stroke-width: 2.8;
+        filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.8));
+    }
+}
+
+@keyframes corePulse {
+    from {
+        transform: scale(0.95);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@keyframes masterRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nexus-trigger:hover .supernova-globe {
+    transform: scale(1.2) rotate(10deg);
+    color: #fff;
+    filter: drop-shadow(0 0 15px var(--accent-cyan));
+}
+
+.nexus-trigger:hover .globe-glass-core {
+    background: radial-gradient(circle at 30% 30%,
+            rgba(6, 182, 212, 0.5),
+            rgba(6, 182, 212, 0.1) 60%,
+            transparent);
+}
+
+/* ============================================
+   AURORA GLOBE (SIMPLE & BEAUTIFUL)
+   "The Liquid Core" - Pure Light
+   ============================================ */
+.global-nexus.aurora-theme {
+    position: relative;
+    margin-right: 20px;
+}
+
+.nexus-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.aurora-sphere {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    /* shadow removed */
+    overflow: visible;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+/* Liquid Aurora Effect */
+.globe-aurora {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg,
+            rgba(6, 182, 212, 0.8),
+            rgba(139, 92, 246, 0.8),
+            rgba(6, 182, 212, 0.8));
+    background-size: 200% 200%;
+    animation: auroraFlow 4s ease infinite;
+    filter: blur(4px);
+    opacity: 0.6;
+}
+
+/* Orbital Ring */
+.globe-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140%;
+    height: 4px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(15deg);
+    /* shadow removed */
+    animation: ringOrbit 6s linear infinite;
+    pointer-events: none;
+}
+
+.nexus-trigger:hover .aurora-sphere {
+    transform: scale(1.15) rotate(15deg);
+    /* shadow removed */
+}
+
+.nexus-trigger:hover .globe-aurora {
+    opacity: 1;
+    filter: blur(2px);
+}
+
+/* Animations */
+@keyframes auroraFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes ringOrbit {
+    0% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg);
+    }
+}
+
+/* The Dropdown Menu */
+.nexus-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 220px;
+    background: rgba(10, 15, 28, 0.95);
+    /* blur removed for perf */
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 14px;
+    padding: 12px;
+    /* shadow removed */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    z-index: 1000;
+}
+
+.global-nexus:hover .nexus-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.menu-header {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    padding: 0 10px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+}
+
+.menu-item .item-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.menu-item .item-code {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.menu-item:hover {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.2);
+    transform: translateX(-5px);
+}
+
+.menu-item[dir="rtl"]:hover {
+    transform: translateX(5px);
+}
+
+.menu-item.active,
+.menu-item.ar-active {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: var(--accent-cyan);
+}
+
+.menu-item.active .item-label,
+.menu-item.ar-active .item-label {
+    color: var(--accent-cyan);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .nexus-menu {
+        right: -60px;
+    }
+}
+
+/* ============================================
+   HYPERSPEED SLIDER (ICON TOGGLE)
+   "The Pill v2" - Calligraphic & Code
+   ============================================ */
+.crystal-slider {
+    position: relative;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.slider-track {
+    position: relative;
+    width: 90px;
+    height: 34px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px;
+    /* blur removed for perf */
+    /* shadow removed */
+}
+
+/* The Sliding Highlighter */
+.slider-highlighter {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 42px;
+    height: 28px;
+    border-radius: 16px;
+    background: var(--glass-bg-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    /* shadow removed */
+    z-index: 1;
+}
+
+.slider-highlighter.pos-left {
+    /* Arabic */
+    transform: translateX(0);
+    background: var(--accent-purple);
+    /* shadow removed */
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+.slider-highlighter.pos-right {
+    /* English */
+    transform: translateX(44px);
+    background: var(--accent-cyan);
+    /* shadow removed */
+    border-color: rgba(6, 182, 212, 0.5);
+}
+
+/* Icons & Text */
+.slider-option {
+    position: relative;
+    z-index: 2;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    /* Default muted */
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.slider-option:hover {
+    opacity: 1;
+    color: #fff;
+}
+
+.slider-option.active {
+    opacity: 1;
+    color: #fff;
+}
+
+/* Arabic Icon (SVG) */
+.slider-option .lang-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2px;
+}
+
+/* English Text (Code Font) */
+.slider-option .code-font {
+    font-family: 'Courier New', monospace;
+    /* Fallback */
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: -0.5px;
+}
+
+/* ============================================
+   REALITY RIPPLE (PAGE TRANSITION)
+   "The Cyber-Wipe"
+   ============================================ */
+#reality-ripple-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+#reality-ripple-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    /* Block clicks during transition */
+}
+
+.ripple-wave {
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 182, 212, 0.1);
+    /* Subtle cyan tint */
+    /* blur removed for perf */
+    /* Start clear */
+    transform: scale(1);
+    opacity: 0;
+}
+
+#reality-ripple-overlay.active .ripple-wave {
+    animation: realityRippleAnim 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes realityRippleAnim {
+    0% {
+        /* blur removed for perf */
+        background: rgba(6, 182, 212, 0);
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    40% {
+        /* blur removed for perf */
+        background: rgba(6, 182, 212, 0.2);
+        /* Peak distort */
+        transform: scale(1.1);
+        /* Slight zoom feeling */
+        opacity: 1;
+    }
+
+    100% {
+        /* blur removed for perf */
+        /* Stay blurred for reload */
+        background: #0f172a;
+        /* Fade to solid dark for clean load */
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .crystal-slider {
+        margin: 5px auto;
+    }
+}
+
+/* ============================================
+   ZENITH PORTAL (ABSTRACT QUANTUM CORE)
+   "The Detonator" - No text, pure mechanic
+   ============================================ */
+.zenith-portal {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    perspective: 800px;
+    z-index: 50;
+}
+
+/* --- THE QUANTUM CORE (Idle State) --- */
+.zenith-core-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.zenith-core {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    transform-style: preserve-3d;
+    animation: coreIdle 4s linear infinite;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.zenith-core::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #000;
+    clip-path: inherit;
+    z-index: 1;
+}
+
+.zenith-core::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    background: #fff;
+    clip-path: inherit;
+    z-index: 2;
+    animation: corePulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Core Facets (The "Fragments") */
+.core-facet {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0.3;
+}
+
+.core-facet.f1 {
+    transform: rotateX(60deg) rotateZ(45deg);
+}
+
+.core-facet.f2 {
+    transform: rotateY(60deg) rotateZ(-45deg);
+}
+
+.core-facet.f3 {
+    transform: rotateX(-60deg);
+}
+
+/* The Detonation (Hover State) */
+.zenith-portal:hover .zenith-core-wrapper {
+    transform: scale(0);
+    opacity: 0;
+}
+
+/* --- THE HOLOGRAM FIELD (Active State) --- */
+.zenith-hologram-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zenith-portal:hover .zenith-hologram-field {
+    pointer-events: auto;
+}
+
+/* Shard (The Language Option) */
+.zenith-shard {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    /* blur removed for perf */
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    /* shadow removed */
+    z-index: 10;
+}
+
+/* Shard Deployment Positions */
+.zenith-portal:hover .zenith-shard.ar {
+    opacity: 1;
+    transform: translateX(-24px) translateY(24px) scale(1);
+    border-color: rgba(139, 92, 246, 0.5);
+    /* Purple */
+}
+
+.zenith-portal:hover .zenith-shard.en {
+    opacity: 1;
+    transform: translateX(24px) translateY(24px) scale(1);
+    border-color: rgba(6, 182, 212, 0.5);
+    /* Cyan */
+}
+
+/* Shard Hover Effects */
+.zenith-shard:hover {
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 20;
+    transform: scale(1.2) !important;
+    /* Override deployment transform */
+}
+
+.zenith-shard.ar:hover {
+    /* shadow removed */
+    border-color: var(--accent-purple);
+}
+
+.zenith-shard.en:hover {
+    /* shadow removed */
+    border-color: var(--accent-cyan);
+}
+
+/* Active State */
+.zenith-shard.active {
+    background: var(--glass-bg-light);
+    border-color: #fff;
+    /* shadow removed */
+}
+
+/* SVG Sigils */
+.shard-sigil {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.zenith-shard.ar .shard-sigil {
+    color: var(--accent-purple);
+}
+
+.zenith-shard.en .shard-sigil {
+    color: var(--accent-cyan);
+}
+
+.zenith-shard:hover .shard-sigil {
+    transform: scale(1.1) rotate(10deg);
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+/* Animations */
+@keyframes coreIdle {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(180deg);
+    }
+}
+
+@keyframes corePulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .zenith-portal {
+        margin: 0 auto;
+    }
+
+    .zenith-portal:hover .zenith-shard.ar {
+        transform: translateX(-35px);
+    }
+
+    .zenith-portal:hover .zenith-shard.en {
+        transform: translateX(35px);
+    }
+}
+
+/* ============================================
+   HOLOGRAPHIC LANGUAGE SPHERE (FINAL FORM)
+   "The Core" - Rotating 3D Wireframe & Orbitals
+   ============================================ */
+.lang-portal {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    perspective: 1000px;
+    z-index: 50;
+    /* Ensure it's above other nav items */
+}
+
+/* Central Sphere Container */
+.lang-sphere-trigger {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.6);
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    /* shadow removed */
+}
+
+.lang-portal:hover .lang-sphere-trigger {
+    transform: scale(1.1);
+    border-color: var(--accent-cyan);
+    /* shadow removed */
+}
+
+/* The Wireframe Globe */
+.lang-globe-svg {
+    width: 24px;
+    height: 24px;
+    color: var(--accent-cyan);
+    animation: globeSpin 20s linear infinite;
+    opacity: 0.8;
+}
+
+.lang-portal:hover .lang-globe-svg {
+    animation-duration: 4s;
+    /* Speed up on hover */
+    filter: drop-shadow(0 0 5px var(--accent-cyan));
+    opacity: 1;
+}
+
+@keyframes globeSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Inner Core Glow */
+.sphere-core {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    /* shadow removed */
+    animation: corePulse 2s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Orbital System (The Menu) */
+.lang-orbit-system {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    /* Let clicks pass through when closed */
+}
+
+.lang-planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    /* Start hidden at center */
+    /* blur removed for perf */
+    z-index: -1;
+}
+
+.planet-glyph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+}
+
+/* Hover State: Expand Orbit */
+.lang-portal:hover .lang-orbit-system {
+    pointer-events: auto;
+}
+
+.lang-portal:hover .lang-planet {
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Planet Positions showing on Hover */
+.lang-portal:hover .lang-planet:nth-child(1) {
+    /* Arabic */
+    transform: translate(-50%, -50%) rotate(225deg) translate(45px) rotate(-225deg);
+    /* 45px distance, rotated to bottom-left */
+}
+
+.lang-portal:hover .lang-planet:nth-child(2) {
+    /* English */
+    transform: translate(-50%, -50%) rotate(315deg) translate(45px) rotate(-315deg);
+    /* 45px distance, rotated to bottom-right */
+}
+
+/* Active/Hover states for Planets */
+.lang-planet:hover {
+    background: var(--glass-bg-light);
+    border-color: #fff;
+    /* shadow removed */
+    transform: translate(-50%, -50%) rotate(var(--angle)) translate(50px) rotate(calc(var(--angle) * -1)) scale(1.1) !important;
+    /* Move slightly further out on hover */
+}
+
+.lang-planet.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    /* shadow removed */
+}
+
+.lang-planet.active .planet-glyph {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.lang-planet[data-lang="ar"]:hover,
+.lang-planet.active[href*="ar"] {
+    /* shadow removed */
+    /* Purple for Arabic */
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .lang-portal {
+        margin: 0 auto 10px;
+    }
+
+    .lang-portal:hover .lang-planet:nth-child(1) {
+        /* Arabic */
+        transform: translate(-50%, -50%) translate(-40px, 0);
+    }
+
+    .lang-portal:hover .lang-planet:nth-child(2) {
+        /* English */
+        transform: translate(-50%, -50%) translate(40px, 0);
+    }
+}
+
+/* -----------------------------------
+   FEATURE CARDS - DEEP GLASS
+   ----------------------------------- */
+.holo-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.feature-card-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+    /* shadow removed */
+}
+
+.feature-card-glass:hover {
+    transform: translateY(-8px);
+    /* shadow removed */
+    background: var(--glass-bg-light);
+    border-color: var(--glass-border-hover);
+}
+
+/* Header Gradient Line */
+.feature-card-glass::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-primary);
+    opacity: 0.5;
+    transition: opacity var(--transition-normal);
+}
+
+.feature-card-glass:hover::before {
+    opacity: 1;
+    /* shadow removed */
+}
+
+.feature-icon-box {
+    width: 70px;
+    height: 70px;
+    background: var(--glass-bg-light);
+    border-radius: 50%;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    border: 1px solid var(--glass-border);
+}
+
+.feature-card-glass:hover .feature-icon-box {
+    background: var(--gradient-primary);
+    color: white;
+    transform: scale(1.1) rotate(10deg);
+    /* shadow removed */
+    border-color: transparent;
+}
+
+.feature-title {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.feature-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* -----------------------------------
+   STAT BOXES
+   ----------------------------------- */
+.stat-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+/* -----------------------------------
+   HELPER UTILITIES
+   ----------------------------------- */
+.text-prism {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.text-fire {
+    color: var(--accent-red);
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.w-full {
+    width: 100%;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+/* -----------------------------------
+   RATINGS
+   ----------------------------------- */
+.product-rating {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.star-filled {
+    color: var(--accent-yellow);
+    font-size: 0.8rem;
+}
+
+.star-empty {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* -----------------------------------
+   LOADING OVERLAY
+   ----------------------------------- */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 26, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    /* blur removed for perf */
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--glass-border);
+    border-top-color: var(--accent-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* -----------------------------------
+   TOAST NOTIFICATIONS
+   ----------------------------------- */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    /* shadow removed */
+    animation: toastIn 0.3s ease;
+    /* blur removed for perf */
+    -webkit-/* blur removed for perf */
+}
+
+@keyframes toastIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.hiding {
+    animation: toastOut 0.3s ease forwards;
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.toast.success {
+    border-left: 3px solid var(--accent-green);
+}
+
+.toast.error {
+    border-left: 3px solid var(--accent-red);
+}
+
+.toast.warning {
+    border-left: 3px solid var(--accent-yellow);
+}
+
+.toast.info {
+    border-left: 3px solid var(--accent-cyan);
+}
+
+.toast-message {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   NEWSLETTER NEXUS
+   ============================================ */
+.newsletter-nexus {
+    padding: 60px 0;
+}
+
+.newsletter-box {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    /* shadow removed */
+}
+
+.newsletter-box h2 {
+    margin-bottom: 15px;
+}
+
+.newsletter-box p {
+    color: var(--text-muted, #94a3b8);
+    margin-bottom: 30px;
+}
+
+.newsletter-form .input-group-cyber {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-wrap: nowrap;
+}
+
+.newsletter-form .input-group-cyber input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.newsletter-form .input-group-cyber input:focus {
+    border-color: var(--neon-blue, #2BCAFF);
+    /* shadow removed */
+}
+
+.newsletter-form .input-group-cyber button {
+    padding: 14px 30px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+    .newsletter-form .input-group-cyber {
+        flex-direction: column;
+    }
+
+    .newsletter-form .input-group-cyber input,
+    .newsletter-form .input-group-cyber button {
+        width: 100%;
+    }
+}

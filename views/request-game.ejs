@@ -1,0 +1,62 @@
+<section class="request-game-section">
+  <div class="container">
+    <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Request a Game' : 'طلب إضافة لعبة' %></h1>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+    
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="success-message"><%= success %></div>
+    <% } %>
+    
+    <div class="request-game-card">
+      <form method="POST" action="/request-game" class="request-game-form">
+        <div class="form-group">
+          <label for="name"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Game Name' : 'اسم اللعبة' %> *</label>
+          <input type="text" id="name" name="name" required placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'e.g., FIFA 25, GTA VI' : 'مثال: FIFA 25, GTA VI' %>">
+        </div>
+        
+        <div class="form-group">
+          <label for="platform"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Platform' : 'المنصة' %> *</label>
+          <select id="platform" name="platform" required>
+            <option value=""><%= typeof lang !== 'undefined' && lang === 'en' ? '-- Select Platform --' : '-- اختر المنصة --' %></option>
+            <option value="PS4">PS4</option>
+            <option value="PS5">PS5</option>
+            <option value="PC">PC</option>
+            <option value="Xbox">Xbox</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="region"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Region (Optional)' : 'المنطقة (اختياري)' %></label>
+          <input type="text" id="region" name="region" placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'e.g., Middle East, US, EU' : 'مثال: الشرق الأوسط، أمريكا، أوروبا' %>">
+        </div>
+        
+        <div class="form-group">
+          <label for="edition"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Edition/Type (Optional)' : 'النوع/الإصدار (اختياري)' %></label>
+          <select id="edition" name="edition">
+            <option value=""><%= typeof lang !== 'undefined' && lang === 'en' ? '-- Select Type --' : '-- اختر النوع --' %></option>
+            <option value="primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Primary Activation' : 'تفعيل رئيسي' %></option>
+            <option value="secondary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Secondary Activation' : 'تفعيل ثانوي' %></option>
+            <option value="full-access"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Full Access' : 'تحكم كامل' %></option>
+            <option value="subscription"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Subscription' : 'اشتراك' %></option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="budget"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Target Price/Budget (Optional)' : 'السعر المستهدف/الميزانية (اختياري)' %></label>
+          <input type="number" id="budget" name="budget" step="0.01" min="0" placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'e.g., 25.00' : 'مثال: 25.00' %>">
+        </div>
+        
+        <div class="form-group">
+          <label for="notes"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Additional Notes (Optional)' : 'ملاحظات إضافية (اختياري)' %></label>
+          <textarea id="notes" name="notes" rows="4" placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Any additional information...' : 'أي معلومات إضافية...' %>"></textarea>
+        </div>
+        
+        <button type="submit" class="btn-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Submit Request' : 'إرسال الطلب' %></button>
+      </form>
+    </div>
+  </div>
+</section>
+

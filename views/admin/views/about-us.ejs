@@ -1,0 +1,56 @@
+<div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+        <div class="title-cluster">
+            <h1 class="premium-title"
+                data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Identity Forge' : 'صياغة الهوية' %>">
+                <i class="fas fa-info-circle"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Identity Forge' : 'صياغة الهوية' %>
+            </h1>
+            <div class="title-underline"></div>
+        </div>
+        <p class="premium-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Refine the core narrative and organizational ethos.'
+                : 'تحسين السرد الأساسي والأخلاقيات التنظيمية.' %>
+        </p>
+    </div>
+</div>
+
+<div class="about-editor">
+    <form action="/admin/about/save" method="POST" class="about-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title_ar">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Title (Arabic)' : 'العنوان (عربي)' %>
+                </label>
+                <input type="text" id="title_ar" name="title_ar"
+                    value="<%= typeof page !== 'undefined' && page ? page.title_ar : '' %>" required>
+            </div>
+            <div class="form-group">
+                <label for="title_en">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Title (English)' : 'العنوان (إنجليزي)' %>
+                </label>
+                <input type="text" id="title_en" name="title_en"
+                    value="<%= typeof page !== 'undefined' && page ? page.title_en : '' %>" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="content_ar">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Content (Arabic)' : 'المحتوى (عربي)' %>
+                </label>
+                <textarea id="content_ar" name="content_ar" rows="10"
+                    required><%= typeof page !== 'undefined' && page ? page.content_ar : '' %></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content_en">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Content (English)' : 'المحتوى (إنجليزي)' %>
+                </label>
+                <textarea id="content_en" name="content_en" rows="10"
+                    required><%= typeof page !== 'undefined' && page ? page.content_en : '' %></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Save' : 'حفظ' %>
+        </button>
+    </form>
+</div>

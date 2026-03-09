@@ -1,0 +1,36 @@
+<section class="auth-section">
+  <div class="auth-card">
+    <h1 class="auth-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verify Email Change' : 'التحقق من تغيير البريد الإلكتروني' %></h1>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <p class="verify-info">
+      <%= typeof lang !== 'undefined' && lang === 'en' 
+        ? 'A verification code has been sent to your new email address. Please enter the code below.'
+        : 'تم إرسال كود التحقق إلى عنوان بريدك الإلكتروني الجديد. يرجى إدخال الكود أدناه.' %>
+    </p>
+    
+    <p class="verify-email">
+      <strong><%= typeof lang !== 'undefined' && lang === 'en' ? 'Email:' : 'البريد:' %></strong> <%= typeof pendingEmail !== 'undefined' ? pendingEmail : '' %>
+    </p>
+
+    <form action="/account/verify-email-otp" method="POST" class="auth-form">
+      <div class="form-group auth-form-group">
+        <label for="otp" class="auth-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verification Code' : 'كود التحقق' %></label>
+        <input type="text" id="otp" name="otp" class="auth-input" required placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter 6-digit code' : 'أدخل الكود المكون من 6 أرقام' %>" maxlength="6" pattern="[0-9]{6}">
+      </div>
+      
+      <button type="submit" class="auth-primary-btn"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verify & Change Email' : 'التحقق وتغيير البريد' %></button>
+    </form>
+    
+    <div class="auth-links">
+      <form action="/account/resend-email-otp" method="POST" style="display: inline;">
+        <button type="submit" class="auth-link-secondary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Resend Code' : 'إعادة إرسال الكود' %></button>
+      </form>
+      <a href="/account" class="auth-link-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Account' : 'العودة إلى الحساب' %></a>
+    </div>
+  </div>
+</section>
+

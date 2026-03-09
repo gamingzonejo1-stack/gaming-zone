@@ -1,0 +1,45 @@
+LINE 1871: "                                                                          onclick=\"changeAdminUsername(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+LINE 1872: "                                                                          \\\\'\")%>')\" class=\"btn-change-username\""
+---
+LINE 1900: "                                                                            onclick=\"deleteAdmin(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+LINE 1901: "                                                                            \\\\'\") %>')\" class=\"btn-delete\""
+LINE 1902: "                                                                            style=\"background: #ef4444; color: white;"
+---
+LINE 3818: "  function deleteAdmin(adminId, adminUsername) {"
+LINE 3819: "    if (!confirm('<%= typeof lang !== 'undefined' && lang === 'en' ? 'Are you sure you want to delete this admin ? This action cannot be undone.' : 'هل أنت متأكد من حذف هذا المدير؟ لا يمكن التراجع عن هذا الإجراء.' %>')) {"
+LINE 3820: "      return;"
+---
+LINE 3867: "  function changeAdminUsername(adminId, currentUsername) {"
+LINE 3868: "    const newUsername = prompt('<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter new username: ' : 'أدخل اسم المستخدم الجديد: ' %>', currentUsername);"
+LINE 3869: "    if (!newUsername || newUsername.trim() === '') {"
+---
+REPLACE LINE 1871: "                                                                          onclick=\"changeAdminUsername(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+REPLACE LINE 1872: "                                                                          \\\\'\")%>')\" class=\"btn-change-username\""
+---
+REPLACE LINE 1900: "                                                                            onclick=\"deleteAdmin(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+REPLACE LINE 1901: "                                                                            \\\\'\") %>')\" class=\"btn-delete\""
+---
+REPLACE LINE 2143: "                                                                              onclick=\"showWalletModal(<%= user.id %>, '<%= (user.name || user.email || '').replace(/'/g, \""
+REPLACE LINE 2144: "                                                                              \\\\'\") %>', <%= typeof user.store_credit"
+---
+REPLACE LINE 2178: "                                                                                    onclick=\"deleteUser(<%= user.id %>, '<%= (user.name || user.email || '').replace(/'/g, \""
+REPLACE LINE 2179: "                                                                                    \\\\'\") %>')\" class=\"btn-delete\""
+---
+REPLACE LINE 2189: "                                                                                    onclick=\"resetUserPassword(<%= user.id %>, '<%= (user.email || '').replace(/'/g, \""
+REPLACE LINE 2190: "                                                                                    \\\\'\") %>')\" class=\"btn-reset\""
+---
+ENDS_WITH_QUOTE LINE 1871: "                                                                          onclick=\"changeAdminUsername(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+NEXT LINE 1872: "                                                                          \\\\'\")%>')\" class=\"btn-change-username\""
+---
+ENDS_WITH_QUOTE LINE 1900: "                                                                            onclick=\"deleteAdmin(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, \""
+NEXT LINE 1901: "                                                                            \\\\'\") %>')\" class=\"btn-delete\""
+---
+ENDS_WITH_QUOTE LINE 2143: "                                                                              onclick=\"showWalletModal(<%= user.id %>, '<%= (user.name || user.email || '').replace(/'/g, \""
+NEXT LINE 2144: "                                                                              \\\\'\") %>', <%= typeof user.store_credit"
+---
+ENDS_WITH_QUOTE LINE 2178: "                                                                                    onclick=\"deleteUser(<%= user.id %>, '<%= (user.name || user.email || '').replace(/'/g, \""
+NEXT LINE 2179: "                                                                                    \\\\'\") %>')\" class=\"btn-delete\""
+---
+ENDS_WITH_QUOTE LINE 2189: "                                                                                    onclick=\"resetUserPassword(<%= user.id %>, '<%= (user.email || '').replace(/'/g, \""
+NEXT LINE 2190: "                                                                                    \\\\'\") %>')\" class=\"btn-reset\""
+---

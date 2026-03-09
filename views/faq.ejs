@@ -1,0 +1,99 @@
+<link rel="stylesheet" href="/premium-ui.css">
+
+<section class="faq-page-pro current-page-content animate-fade-in"
+  style="padding: 6rem 0; background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);">
+  <div class="container" style="max-width: 900px;">
+
+    <!-- Aesthetic Header -->
+    <div class="text-center mb-16">
+      <div class="inline-block p-4 premium-glass mb-6"
+        style="border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-color: rgba(139, 92, 246, 0.3); /* shadow removed */">
+        <i class="fas fa-question-circle" style="font-size: 2.5rem; color: #a78bfa;"></i>
+      </div>
+      <h1 class="page-title text-prism" style="font-size: 3.5rem; letter-spacing: -2px; color: white;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ' : 'الأسئلة الشائعة' %>
+      </h1>
+      <p class="opacity-60" style="font-size: 1.2rem; letter-spacing: 1px; color: #a78bfa;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'FREQUENTLY ASKED QUESTIONS' : 'الأسئلة الشائعة للمستخدمين' %>
+      </p>
+    </div>
+
+    <% if (typeof faqs !=='undefined' && faqs.length> 0) { %>
+      <div class="faq-accordion-list" style="display: flex; flex-direction: column; gap: 20px;">
+        <% faqs.forEach((faq, index)=> { %>
+          <div class="faq-card-premium premium-glass"
+            style="border-radius: 20px; overflow: hidden; transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s; animation: slideUp 0.5s ease backwards <%= index * 0.1 %>s;">
+            <details class="faq-details">
+              <summary class="faq-summary"
+                style="padding: 30px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; list-style: none;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                  <span class="faq-num"
+                    style="font-family: 'Rajdhani', sans-serif; font-weight: 800; color: #a78bfa; font-size: 1.2rem; opacity: 0.5;">
+                    <%= (index + 1).toString().padStart(2, '0' ) %>
+                  </span>
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin: 0;">
+                    <%= typeof lang !=='undefined' && lang==='en' ? faq.question_en : faq.question_ar %>
+                  </h3>
+                </div>
+                <div class="faq-plus-icon" style="color: #a78bfa; transition: transform 0.3s;">
+                  <i class="fas fa-plus"></i>
+                </div>
+              </summary>
+              <div class="faq-body"
+                style="padding: 0 30px 30px 70px; color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1.1rem; border-top: 1px solid rgba(139, 92, 246, 0.1);">
+                <%= typeof lang !=='undefined' && lang==='en' ? faq.answer_en : faq.answer_ar %>
+              </div>
+            </details>
+          </div>
+          <% }); %>
+      </div>
+      <% } else { %>
+        <div class="empty-state premium-glass text-center p-20" style="border-radius: 30px;">
+          <i class="fas fa-ghost mb-6 opacity-20" style="font-size: 4rem; color: #a78bfa;"></i>
+          <h2 style="color: white; opacity: 0.5;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'No questions found in the mainframe.'
+              : 'لم يتم العثور على أسئلة في الذاكرة الرئيسية.' %>
+          </h2>
+        </div>
+        <% } %>
+
+          <!-- Help Banner -->
+          <div class="support-bridge premium-glass mt-20"
+            style="padding: 40px; border-radius: 24px; display: flex; align-items: center; justify-content: space-between; border-color: rgba(6, 182, 212, 0.2); background: linear-gradient(90deg, rgba(6, 182, 212, 0.05), transparent);">
+            <div>
+              <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 5px; color: white;">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Still need assistance?' : 'ما زلت بحاجة للمساعدة؟' %>
+              </h3>
+              <p class="opacity-60">
+                <%= typeof lang !=='undefined' && lang==='en'
+                  ? 'Our command center is online 24/7 to resolve your issues.'
+                  : 'مركز القيادة لدينا متصل بالإنترنت على مدار الساعة طوال أيام الأسبوع لحل مشكلاتك.' %>
+              </p>
+            </div>
+            <a href="/support" class="btn-premium primary"
+              style="background: var(--accent-purple); /* shadow removed */">
+              <%= typeof lang !=='undefined' && lang==='en' ? 'CONTACT SUPPORT' : 'تواصل مع الدعم' %>
+            </a>
+          </div>
+
+  </div>
+</section>
+
+<style>
+  .faq-details[open] .faq-summary {
+    background: rgba(139, 92, 246, 0.08);
+  }
+
+  .faq-details[open] .faq-plus-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-card-premium:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateX(10px);
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

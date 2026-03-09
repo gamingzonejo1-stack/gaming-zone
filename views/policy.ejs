@@ -1,0 +1,77 @@
+<section class="policy-section">
+  <div class="container">
+    <div class="policy-card">
+      <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? policy.title_en : policy.title_ar %></h1>
+      
+      <div class="policy-content">
+        <%- typeof content !== 'undefined' && content ? content.replace(/\n/g, '<br>') : (typeof lang !== 'undefined' && lang === 'en' ? policy.content_en : policy.content_ar).replace(/\n/g, '<br>') %>
+      </div>
+      
+      <div class="policy-footer">
+        <a href="/" class="btn-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Home' : 'العودة للرئيسية' %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.policy-section {
+  padding: 3rem 0;
+  min-height: 60vh;
+}
+
+.policy-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 3rem;
+}
+
+.policy-content {
+  margin: 2rem 0;
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.policy-content h2,
+.policy-content h3 {
+  color: var(--accent);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.policy-content p {
+  margin-bottom: 1rem;
+}
+
+.policy-content ul,
+.policy-content ol {
+  margin: 1rem 0;
+  padding-<%= typeof lang !== 'undefined' && lang === 'en' ? 'left' : 'right' %>: 2rem;
+}
+
+.policy-content li {
+  margin-bottom: 0.5rem;
+}
+
+.policy-footer {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .policy-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .policy-content {
+    font-size: 1rem;
+  }
+}
+</style>
+

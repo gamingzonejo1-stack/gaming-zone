@@ -1,0 +1,833 @@
+<link rel="stylesheet" href="/premium-ui.css">
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+  rel="stylesheet">
+
+<section class="payment-page current-page-content animate-fade-in" style="padding: 3rem 0;">
+  <div class="container relative z-10" style="max-width: 1340px;">
+
+    <!-- Page Header -->
+    <div style="text-align: center; margin-bottom: 50px;">
+      <div style="display: inline-flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+        <div
+          style="width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(139,92,246,0.2)); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(6,182,212,0.3);">
+          <i class="fas fa-shield-check" style="font-size: 1.4rem; color: #06b6d4;"></i>
+        </div>
+      </div>
+      <h1
+        style="font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 900; background: linear-gradient(135deg, #06b6d4, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 8px 0; letter-spacing: -0.5px;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Secure Checkout' : 'الدفع الآمن' %>
+      </h1>
+      <p
+        style="font-family: 'Inter', sans-serif; color: rgba(255,255,255,0.45); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin: 0;">
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Official Transaction Terminal' : 'محطة الدفع الرسمية' %>
+      </p>
+    </div>
+
+    <% if (typeof order !=='undefined' && order) { %>
+      <div style="display: grid; grid-template-columns: 1fr 400px; gap: 35px; align-items: start;">
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- LEFT COLUMN: Products + Gateway + Instructions -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div>
+
+          <!-- PACKAGE DETAILS CARD -->
+          <div
+            style="background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 30px; margin-bottom: 24px;">
+            <div
+              style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <div
+                style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.05)); display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-shopping-basket" style="color: #06b6d4; font-size: 0.95rem;"></i>
+              </div>
+              <h3
+                style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; color: #f1f5f9;">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Package Details' : 'تفاصيل الحزمة' %>
+              </h3>
+            </div>
+
+            <% if (typeof isCartCheckout !=='undefined' && isCartCheckout) { %>
+              <div
+                style="display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; padding-right: 8px;">
+                <% order.cart.forEach(item=> { %>
+                  <div
+                    style="display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.025); padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.04); transition: border-color 0.2s;">
+                    <img
+                      src="<%= (item.product && item.product.image_url) || (item.image_url) || '/images/placeholder.png' %>"
+                      style="width: 56px; height: 56px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.08);">
+                    <div style="flex: 1; min-width: 0;">
+                      <h4
+                        style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem; color: #e2e8f0; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        <%= (lang==='en' ? (item.product && item.product.name_en) : (item.product &&
+                          item.product.name_ar)) || item.name %>
+                      </h4>
+                      <div
+                        style="display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: rgba(255,255,255,0.4);">
+                        <span
+                          style="background: rgba(139,92,246,0.1); color: #a78bfa; padding: 2px 8px; border-radius: 6px; font-weight: 600;">
+                          <%= item.platform %>
+                        </span>
+                        <span>×<%= item.quantity %></span>
+                      </div>
+                    </div>
+                    <span
+                      style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #06b6d4; font-size: 0.95rem; white-space: nowrap;">
+                      <%= (item.price_jd * item.quantity).toFixed(2) %> JD
+                    </span>
+                  </div>
+                  <% }) %>
+              </div>
+              <% } else { %>
+                <div
+                  style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.025); padding: 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.04);">
+                  <img src="<%= order.image_url || '/images/placeholder.png' %>"
+                    style="width: 80px; height: 80px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">
+                  <div style="flex: 1;">
+                    <h4
+                      style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; color: #f1f5f9; margin: 0 0 6px 0;">
+                      <%= (lang==='en' ? order.name_en : order.name_ar) || order.name %>
+                    </h4>
+                    <span
+                      style="background: rgba(139,92,246,0.1); color: #a78bfa; padding: 3px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">
+                      <%= order.platform %>
+                    </span>
+                  </div>
+                  <span
+                    style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.2rem; color: #06b6d4;">
+                    <%= (Number(order.total_jd || order.price_jd) || 0).toFixed(2) %> JD
+                  </span>
+                </div>
+                <% } %>
+          </div>
+
+          <!-- GATEWAY SELECTION CARD -->
+          <div
+            style="background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 30px; margin-bottom: 24px;">
+            <div
+              style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <div
+                style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-credit-card" style="color: #8b5cf6; font-size: 0.95rem;"></i>
+              </div>
+              <h3
+                style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; color: #f1f5f9;">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Select Payment Method' : 'اختر طريقة الدفع' %>
+              </h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;">
+              <% paymentMethods.forEach(method=> { %>
+                <label style="cursor: pointer;">
+                  <input type="radio" name="gateway_sel" value="<%= method.id %>"
+                    onchange="handleGatewayChange('<%= method.id %>')" style="display: none;">
+                  <div class="gw-tile" id="tile-<%= method.id %>">
+                    <div class="gw-icon"><i class="fas fa-university"></i></div>
+                    <p class="gw-name">
+                      <%= lang==='en' ? method.name_en : method.name_ar %>
+                    </p>
+                    <% if (method.fee_percent> 0) { %>
+                      <span class="gw-fee">+<%= method.fee_percent %>%</span>
+                      <% } %>
+                  </div>
+                </label>
+                <% }) %>
+            </div>
+          </div>
+
+          <!-- INSTRUCTIONS PANEL (Premium Redesign) -->
+          <div id="instr-panel" class="instr-card-premium" style="display: none;">
+            <div class="instr-header">
+              <div class="instr-header-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="instr-header-text">
+                <h4>
+                  <%= lang==='en' ? 'Verified Gateway Instructions' : 'تعليمات البوابة الموثقة' %>
+                </h4>
+                <p>
+                  <%= lang==='en' ? 'Follow these steps to complete your authorization'
+                    : 'اتبع الخطوات التالية لتفويض العملية' %>
+                </p>
+              </div>
+              <div class="instr-badge">
+                <i class="fas fa-check-circle"></i>
+                <%= lang==='en' ? 'SECURE' : 'آمن' %>
+              </div>
+            </div>
+
+            <div id="instr-body-container" class="instr-body-premium">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="instr-footer">
+              <i class="fas fa-info-circle"></i>
+              <%= lang==='en' ? 'Please ensure all details match exactly before transferring.'
+                : 'يرجى التأكد من مطابقة جميع التفاصيل تماماً قبل التحويل.' %>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- RIGHT COLUMN: Wallet + Receipt + Submit -->
+        <!-- ═══════════════════════════════════════════ -->
+        <aside style="position: sticky; top: 100px;">
+
+          <!-- Wallet Toggle Card -->
+          <% if (typeof walletBalance !=='undefined' && walletBalance> 0) { %>
+            <div id="wallet-card"
+              style="background: rgba(15,23,42,0.6); border: 1px solid rgba(16,185,129,0.15); border-radius: 20px; padding: 24px; margin-bottom: 20px; border-top: 3px solid #10b981;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <span
+                  style="font-family: 'Inter', sans-serif; font-size: 0.7rem; text-transform: uppercase; color: rgba(255,255,255,0.4); letter-spacing: 2px; font-weight: 700;">
+                  <%= lang==='en' ? 'Store Credit' : 'رصيد المتجر' %>
+                </span>
+                <i class="fas fa-wallet" style="color: #10b981; font-size: 1.1rem;"></i>
+              </div>
+              <h2
+                style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 900; margin: 0 0 20px 0; color: #f1f5f9;">
+                <%= (Number(walletBalance) || 0).toFixed(2) %> <span
+                    style="font-size: 0.85rem; color: #06b6d4; font-weight: 700;">JD</span>
+              </h2>
+              <div id="wallet-usage-row"
+                style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(255,255,255,0.025); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;">
+                <span style="font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; color: #cbd5e1;">
+                  <%= lang==='en' ? 'Use store credit' : 'استخدام رصيد المحفظة' %>
+                </span>
+                <label class="switch-neon">
+                  <input type="checkbox" id="wallet_toggle" onchange="calculateLogic()">
+                  <span class="slider-neon"></span>
+                </label>
+              </div>
+            </div>
+            <% } %>
+
+              <!-- Order Summary Receipt -->
+              <div
+                style="background: rgba(15,23,42,0.6); border: 1px solid rgba(6,182,212,0.12); border-radius: 20px; padding: 28px;">
+                <h3
+                  style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #06b6d4; margin: 0 0 24px 0; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 10px;">
+                  <i class="fas fa-receipt" style="font-size: 0.8rem;"></i>
+                  <%= lang==='en' ? 'Order Summary' : 'ملخص الطلب' %>
+                </h3>
+
+                <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+                  <!-- Subtotal -->
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: rgba(255,255,255,0.5);">
+                      <%= lang==='en' ? 'Subtotal' : 'المجموع الفرعي' %>
+                    </span>
+                    <span
+                      style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.95rem; color: #e2e8f0;">
+                      <%= (Number(order.total_jd || order.price_jd) || 0).toFixed(2) %> JD
+                    </span>
+                  </div>
+
+                  <!-- Fee Row -->
+                  <div id="fee-row" style="display: none; justify-content: space-between; align-items: center;">
+                    <span
+                      style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: #eab308; display: flex; align-items: center; gap: 6px;">
+                      <i class="fas fa-percentage" style="font-size: 0.65rem; opacity: 0.6;"></i>
+                      <%= lang==='en' ? 'Gateway Fees' : 'رسوم البوابة' %>
+                    </span>
+                    <span id="fee-val"
+                      style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #eab308;">0.00 JD</span>
+                  </div>
+
+                  <!-- Credit Row -->
+                  <div id="credit-row" style="display: none; justify-content: space-between; align-items: center;">
+                    <span
+                      style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: #10b981; display: flex; align-items: center; gap: 6px;">
+                      <i class="fas fa-wallet" style="font-size: 0.65rem; opacity: 0.6;"></i>
+                      <%= lang==='en' ? 'Store Credit' : 'رصيد مستخدم' %>
+                    </span>
+                    <span id="credit-val"
+                      style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #10b981;">-0.00
+                      JD</span>
+                  </div>
+
+                  <!-- Divider -->
+                  <div
+                    style="height: 1px; background: linear-gradient(90deg, transparent, rgba(6,182,212,0.2), transparent); margin: 4px 0;">
+                  </div>
+
+                  <!-- Total Due -->
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                      <span
+                        style="display: block; font-family: 'Inter', sans-serif; font-size: 0.65rem; text-transform: uppercase; color: rgba(255,255,255,0.35); letter-spacing: 2px; margin-bottom: 4px;">
+                        <%= lang==='en' ? 'Final Amount' : 'المبلغ النهائي' %>
+                      </span>
+                      <span
+                        style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; color: #f1f5f9;">
+                        <%= lang==='en' ? 'Total Due' : 'الإجمالي المطلوب' %>
+                      </span>
+                    </div>
+                    <span id="final-due"
+                      style="font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, #06b6d4, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                      <%= (Number(order.total_jd || order.price_jd) || 0).toFixed(2) %> JD
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Payment Form -->
+                <form id="final-payment-form" method="POST" enctype="multipart/form-data"
+                  action="<%= typeof isCartCheckout !== 'undefined' && isCartCheckout ? '/payment/cart/proof' : (typeof isProductCheckout !== 'undefined' && isProductCheckout ? '/payment/product/proof' : '/payment/' + order.id + '/proof') %>">
+                  <input type="hidden" name="payment_method_id" id="form_method_id">
+                  <input type="hidden" name="use_wallet" id="form_use_wallet" value="0">
+
+                  <!-- Proof Upload Zone -->
+                  <div id="proof-upload-zone" style="display: none; margin-bottom: 20px;">
+                    <label class="proof-upload-label">
+                      <input type="file" name="proof" id="input_proof" accept="image/*" style="display: none;"
+                        onchange="updateFileLabel(this)">
+                      <div class="proof-upload-inner">
+                        <i class="fas fa-cloud-upload-alt"
+                          style="font-size: 2rem; color: #06b6d4; margin-bottom: 10px;"></i>
+                        <p id="file-status"
+                          style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.88rem; color: #cbd5e1; margin: 0 0 6px 0;">
+                          <%= lang==='en' ? 'Upload Receipt Image' : 'رفع إيصال التحويل' %>
+                        </p>
+                        <p
+                          style="font-family: 'Inter', sans-serif; font-size: 0.7rem; color: rgba(255,255,255,0.3); margin: 0;">
+                          <%= lang==='en' ? 'JPG, PNG, WEBP (Max 5MB)' : 'JPG, PNG, WEBP (بحد أقصى 5 ميجابايت)' %>
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Gate Message (before selecting gateway) -->
+                  <div id="selection-gate-msg"
+                    style="text-align: center; padding: 20px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 14px;">
+                    <i class="fas fa-lock"
+                      style="font-size: 1.5rem; color: rgba(255,255,255,0.15); display: block; margin-bottom: 10px;"></i>
+                    <span
+                      style="font-family: 'Inter', sans-serif; font-size: 0.82rem; color: rgba(255,255,255,0.35); font-style: italic;">
+                      <%= lang==='en' ? 'Select a gateway to authorize transaction' : 'اختر بوابة دفع لتفويض العملية' %>
+                    </span>
+                  </div>
+
+                  <!-- Submit -->
+                  <button type="submit" id="btn-submit-payment"
+                    style="display: none; width: 100%; height: 58px; border: none; border-radius: 14px; background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: white; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; /* shadow removed */">
+                    <span>
+                      <%= lang==='en' ? 'CONFIRM ORDER' : 'تأكيد الطلب' %>
+                    </span>
+                    <i class="fas fa-check-circle" style="margin-left: 8px;"></i>
+                  </button>
+                </form>
+              </div>
+        </aside>
+
+      </div>
+      <% } %>
+  </div>
+</section>
+
+<style>
+  /* Gateway Tiles */
+  .gw-tile {
+    padding: 22px 16px;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .gw-tile:hover {
+    border-color: rgba(6, 182, 212, 0.3);
+    background: rgba(6, 182, 212, 0.04);
+    transform: translateY(-3px);
+  }
+
+  .gw-icon {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #475569;
+    transition: color 0.25s;
+  }
+
+  .gw-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 0 0 4px 0;
+    font-size: 0.88rem;
+  }
+
+  .gw-fee {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #eab308;
+    font-weight: 600;
+  }
+
+  input:checked+.gw-tile {
+    border-color: #06b6d4;
+    background: rgba(6, 182, 212, 0.12);
+    /* shadow removed */
+    transform: translateY(-4px);
+  }
+
+  input:checked+.gw-tile .gw-icon {
+    color: #06b6d4;
+  }
+
+  /* Proof Upload Area */
+  .proof-upload-label {
+    display: block;
+    cursor: pointer;
+  }
+
+  .proof-upload-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(6, 182, 212, 0.2);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s;
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .proof-upload-label:hover .proof-upload-inner {
+    border-color: rgba(6, 182, 212, 0.5);
+    background: rgba(6, 182, 212, 0.04);
+  }
+
+  .proof-upload-inner.uploaded {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+  }
+
+  /* Neon Toggle Switch */
+  .switch-neon {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+
+  .switch-neon input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider-neon {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .35s;
+    border-radius: 34px;
+  }
+
+  .slider-neon:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .35s;
+    border-radius: 50%;
+  }
+
+  input:checked+.slider-neon {
+    background-color: #10b981;
+    /* shadow removed */
+  }
+
+  input:checked+.slider-neon:before {
+    transform: translateX(20px);
+  }
+
+  /* Submit Button Hover */
+  #btn-submit-payment:hover {
+    transform: translateY(-2px);
+    /* shadow removed */
+  }
+
+  /* Fade + Slide animation for the instructions panel */
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Custom scrollbar for cart items */
+  .cart-summary-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .cart-summary-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .cart-summary-list::-webkit-scrollbar-thumb {
+    background: rgba(6, 182, 212, 0.2);
+    border-radius: 4px;
+  }
+
+  /* Premium Instruction Card */
+  .instr-card-premium {
+    background: rgba(15, 23, 42, 0.7);
+    /* blur removed for perf */
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 24px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    position: relative;
+    /* shadow removed */
+    animation: fadeSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .instr-card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6, #06b6d4);
+    background-size: 200% auto;
+    animation: gradientFlow 5s linear infinite;
+  }
+
+  @keyframes gradientFlow {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .instr-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(to bottom, rgba(6, 182, 212, 0.05), transparent);
+  }
+
+  .instr-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(6, 182, 212, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #06b6d4;
+    font-size: 1.4rem;
+    /* shadow removed */
+  }
+
+  .instr-header-text h4 {
+    margin: 0 0 4px 0;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .instr-header-text p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
+  }
+
+  .instr-badge {
+    margin-left: auto;
+    padding: 6px 12px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 100px;
+    color: #10b981;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  [dir="rtl"] .instr-badge {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .instr-body-premium {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .instr-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .instr-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(6, 182, 212, 0.3);
+    transform: translateX(5px);
+  }
+
+  [dir="rtl"] .instr-item:hover {
+    transform: translateX(-5px);
+  }
+
+  .instr-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .instr-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .instr-value {
+    font-size: 1.05rem;
+    color: #fff;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .btn-copy-mini {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .btn-copy-mini:hover {
+    background: #06b6d4;
+    color: #fff;
+    border-color: #06b6d4;
+    /* shadow removed */
+  }
+
+  .btn-copy-mini.copied {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+  }
+
+  .instr-footer {
+    padding: 16px 24px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-style: italic;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .payment-page div[style*="grid-template-columns: 1fr 400px"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<script>
+  const baseTotal = <%- JSON.stringify(typeof order !== 'undefined' ? (order.total_jd || order.price_jd || 0) : 0) %>;
+  const allMethods = <%- JSON.stringify(typeof paymentMethods !== 'undefined' ? paymentMethods : []) %>;
+  const userCredit = <%- JSON.stringify(typeof walletBalance !== 'undefined' ? walletBalance : 0) %>;
+
+  let activeMethod = null;
+
+  function handleGatewayChange(mid) {
+    activeMethod = allMethods.find(m => m.id == mid);
+    if (!activeMethod) return;
+
+    // UI Updates
+    document.getElementById('form_method_id').value = mid;
+    document.getElementById('selection-gate-msg').style.display = 'none';
+    document.getElementById('btn-submit-payment').style.display = 'flex';
+    document.getElementById('btn-submit-payment').style.alignItems = 'center';
+    document.getElementById('btn-submit-payment').style.justifyContent = 'center';
+
+    // Instructions - handle the premium rendering
+    const instrPanel = document.getElementById('instr-panel');
+    const instrBodyContainer = document.getElementById('instr-body-container');
+    const lang = '<%= typeof lang !== "undefined" ? lang : "ar" %>';
+    let rawContent = '';
+    if (lang === 'en') {
+      rawContent = activeMethod.details_en || activeMethod.instructions_en || '';
+    } else {
+      rawContent = activeMethod.details_ar || activeMethod.instructions_ar || '';
+    }
+
+    rawContent = (rawContent || '').trim();
+
+    if (rawContent) {
+      instrPanel.style.display = 'block';
+
+      // Parse multi-line instructions into stylized items
+      const lines = rawContent.split('\n').filter(l => l.trim() !== '');
+      instrBodyContainer.innerHTML = '';
+
+      lines.forEach((line, index) => {
+        let label = (lang === 'en' ? 'Data' : 'بيانات') + ' ' + (index + 1);
+        let value = line;
+
+        // Try to split if there's a colon
+        if (line.includes(':')) {
+          const parts = line.split(':');
+          label = parts[0].trim();
+          value = parts.slice(1).join(':').trim();
+        } else if (line.includes(' - ')) {
+          const parts = line.split(' - ');
+          label = parts[0].trim();
+          value = parts.slice(1).join(' - ').trim();
+        }
+
+        const itemHtml = `
+          <div class="instr-item animate-fade-in" style="animation-delay: ${index * 0.1}s">
+            <div class="instr-content">
+              <span class="instr-label">${label}</span>
+              <span class="instr-value">${value}</span>
+            </div>
+            <button type="button" class="btn-copy-mini" onclick="copyToClipboard('${value.replace(/'/g, "\\'")}', this)" title="${lang === 'en' ? 'Copy' : 'نسخ'}">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        `;
+        instrBodyContainer.innerHTML += itemHtml;
+      });
+    } else {
+      instrPanel.style.display = 'none';
+      instrBodyContainer.innerHTML = '';
+    }
+
+    // Proof condition
+    const pZone = document.getElementById('proof-upload-zone');
+    const pInput = document.getElementById('input_proof');
+    if (activeMethod.requires_proof == 1) {
+      pZone.style.display = 'block';
+      pInput.required = true;
+    } else {
+      pZone.style.display = 'none';
+      pInput.required = false;
+    }
+
+    calculateLogic();
+  }
+
+  function calculateLogic() {
+    let feeAmount = 0;
+    if (activeMethod) {
+      if (activeMethod.fee_percent > 0) feeAmount = (baseTotal * activeMethod.fee_percent / 100);
+      else if (activeMethod.fee_amount > 0) feeAmount = activeMethod.fee_amount;
+    }
+
+    const preCredit = baseTotal + feeAmount;
+    const isUsingCredit = document.getElementById('wallet_toggle')?.checked || false;
+
+    // UI feedback for wallet toggle
+    const wRow = document.getElementById('wallet-usage-row');
+    if (wRow) {
+      if (isUsingCredit) {
+        wRow.style.borderColor = '#10b981';
+        wRow.style.background = 'rgba(16, 185, 129, 0.08)';
+      } else {
+        wRow.style.borderColor = 'rgba(255,255,255,0.05)';
+        wRow.style.background = 'rgba(255,255,255,0.025)';
+      }
+    }
+
+    let creditUsed = 0;
+    if (isUsingCredit && userCredit > 0) {
+      creditUsed = Math.min(userCredit, preCredit);
+    }
+
+    const final = Math.max(0, preCredit - creditUsed);
+
+    // Update receipt
+    document.getElementById('fee-row').style.display = feeAmount > 0 ? 'flex' : 'none';
+    document.getElementById('fee-val').textContent = feeAmount.toFixed(2) + ' JD';
+    document.getElementById('credit-row').style.display = creditUsed > 0 ? 'flex' : 'none';
+    document.getElementById('credit-val').textContent = '-' + creditUsed.toFixed(2) + ' JD';
+    document.getElementById('final-due').textContent = final.toFixed(2) + ' JD';
+
+    document.getElementById('form_use_wallet').value = isUsingCredit ? '1' : '0';
+
+    // Auto hide proof if 100% credit
+    if (final < 0.05) {
+      document.getElementById('proof-upload-zone').style.display = 'none';
+      document.getElementById('input_proof').required = false;
+    } else if (activeMethod && activeMethod.requires_proof == 1) {
+      document.getElementById('proof-upload-zone').style.display = 'block';
+      document.getElementById('input_proof').required = true;
+    }
+  }
+
+  function updateFileLabel(input) {
+    if (input.files && input.files[0]) {
+      const readyMsg = '<%= typeof lang !== "undefined" && lang === "en" ? "READY: " : "جاهز: " %>';
+      document.getElementById('file-status').textContent = readyMsg + input.files[0].name;
+      document.getElementById('file-status').style.color = '#10b981';
+      document.querySelector('.proof-upload-inner').classList.add('uploaded');
+    }
+  }
+
+  function copyToClipboard(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i>';
+      btn.classList.add('copied');
+
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>

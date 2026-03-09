@@ -1,0 +1,759 @@
+<div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+        <div class="title-cluster">
+            <h1 class="premium-title">
+                <i class="fas fa-boxes-packing"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Order Management' : 'إدارة الطلبات' %>
+            </h1>
+            <div class="title-underline"></div>
+        </div>
+        <p class="premium-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'View and manage all customer orders.'
+                : 'عرض وإدارة جميع طلبات العملاء.' %>
+        </p>
+    </div>
+    <div class="header-controls">
+        <form method="GET" action="/admin" class="search-orb">
+            <input type="hidden" name="view" value="orders">
+            <input type="text" name="q"
+                placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Search orders...' : 'بحث في الطلبات...' %>"
+                value="<%= typeof search !== 'undefined' ? search : '' %>">
+            <button type="submit" style="background:none; border:none; color:inherit; cursor:pointer;"><i
+                    class="fas fa-search"></i></button>
+        </form>
+    </div>
+</div>
+
+
+<div class="filter-controls">
+    <select name="status" class="nexus-select">
+        <option value="">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'All Statuses' : 'جميع الحالات' %>
+        </option>
+        <option value="New" <%=typeof statusFilter !=='undefined' && statusFilter==='New' ? 'selected' : '' %>>New
+        </option>
+        <option value="2FA Done" <%=typeof statusFilter !=='undefined' && statusFilter==='2FA Done' ? 'selected' : '' %>
+            >2FA Done</option>
+        <option value="Under Processing" <%=typeof statusFilter !=='undefined' && statusFilter==='Under Processing'
+            ? 'selected' : '' %>><%= typeof lang !=='undefined' && lang==='en' ? 'Under Processing' : 'قيد التحضير' %>
+        </option>
+        <option value="Delivered" <%=typeof statusFilter !=='undefined' && statusFilter==='Delivered' ? 'selected' : ''
+            %>>Delivered</option>
+        <option value="Closed" <%=typeof statusFilter !=='undefined' && statusFilter==='Closed' ? 'selected' : '' %>
+            >Closed</option>
+    </select>
+    <select name="payment_status" class="nexus-select">
+        <option value="">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Payment Filter' : 'فلتر الدفع' %>
+        </option>
+        <option value="Unpaid" <%=typeof paymentFilter !=='undefined' && paymentFilter==='Unpaid' ? 'selected' : '' %>
+            >Unpaid</option>
+        <option value="Proof Submitted" <%=typeof paymentFilter !=='undefined' && paymentFilter==='Proof Submitted'
+            ? 'selected' : '' %>>Proof Submitted</option>
+        <option value="Paid" <%=typeof paymentFilter !=='undefined' && paymentFilter==='Paid' ? 'selected' : '' %>>Paid
+        </option>
+        <option value="Rejected" <%=typeof paymentFilter !=='undefined' && paymentFilter==='Rejected' ? 'selected' : ''
+            %>>Rejected</option>
+    </select>
+    <button type="submit" class="admin-btn-primary">
+        <i class="fas fa-filter"></i>
+    </button>
+</div>
+
+<% if (typeof orders !=='undefined' && orders.length> 0) { %>
+    <div class="nexus-card table-card">
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'ORDER' : 'الطلب' %>
+                        </th>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'CUSTOMER' : 'العميل' %>
+                        </th>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'PRODUCT' : 'المنتج' %>
+                        </th>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'PAYMENT' : 'الدفع' %>
+                        </th>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'STATUS' : 'الحالة' %>
+                        </th>
+                        <th>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'ACTIONS' : 'الإجراءات' %>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach((order, index)=> { %>
+                        <tr class="order-row-v2 animate-slide-up"
+                            style="animation-delay: <%= (index * 0.03).toFixed(2) %>s;">
+                            <td class="order-num-cell">
+                                <span class="num-glow">#<%= order.order_number || order.id %></span>
+                                <span class="order-platform">
+                                    <%= order.platform || 'General' %>
+                                </span>
+                            </td>
+                            <td class="customer-cell">
+                                <div class="cust-name">
+                                    <%= order.user_name %>
+                                </div>
+                                <div class="cust-email">
+                                    <%= order.user_email %>
+                                </div>
+                            </td>
+                            <td class="product-cell-v2">
+                                <div class="prod-title">
+                                    <%= typeof lang !=='undefined' && lang==='en' ? (order.name_en || order.name_ar) :
+                                        (order.name_ar || order.name_en) %>
+                                </div>
+                                <div class="prod-meta">
+                                    <%= order.type %> | x<%= order.quantity || 1 %>
+                                </div>
+                                <div class="prod-price">
+                                    <%= order.total_jd || order.price_jd %> JD
+                                </div>
+                            </td>
+                            <td class="payment-cell">
+                                <select class="nexus-mini-select" data-order-id="<%= order.id %>"
+                                    onchange="updatePaymentStatus(this.dataset.orderId, this.value)">
+                                    <option value="Unpaid" <%=order.payment_status==='Unpaid' ? 'selected' : '' %>
+                                        >Unpaid</option>
+                                    <option value="Proof Submitted" <%=order.payment_status==='Proof Submitted'
+                                        ? 'selected' : '' %>>Proof Submitted</option>
+                                    <option value="Paid" <%=order.payment_status==='Paid' ? 'selected' : '' %>>Paid
+                                    </option>
+                                    <option value="Rejected" <%=order.payment_status==='Rejected' ? 'selected' : '' %>
+                                        >Rejected</option>
+                                </select>
+                                <% if(order.payment_status==='Proof Submitted' ) { %>
+                                    <a href="/admin/orders/<%= order.id %>/proof" class="proof-alert-btn"><i
+                                            class="fas fa-eye"></i> View Proof</a>
+                                    <% } %>
+                            </td>
+                            <td class="status-cell">
+                                <div class="status-container">
+                                    <select class="nexus-mini-select status-trigger" data-order-id="<%= order.id %>"
+                                        onchange="showStatusMessageInput(this.dataset.orderId, this.value)">
+                                        <option value="New" <%=order.status==='New' ? 'selected' : '' %>>New
+                                        </option>
+                                        <option value="2FA Done" <%=order.status==='2FA Done' ? 'selected' : '' %>
+                                            >2FA Done</option>
+                                        <option value="Under Processing" <%=order.status==='Under Processing'
+                                            ? 'selected' : '' %>>Processing</option>
+                                        <option value="Delivered" <%=order.status==='Delivered' ? 'selected' : '' %>
+                                            >Delivered</option>
+                                        <option value="Closed" <%=order.status==='Closed' ? 'selected' : '' %>
+                                            >Closed</option>
+                                    </select>
+                                    <div id="status-message-<%= order.id %>" class="status-reveal-box">
+                                        <textarea id="status-message-text-<%= order.id %>"
+                                            placeholder="Message to customer..."></textarea>
+                                        <div class="reveal-actions">
+                                            <button data-order-id="<%= order.id %>"
+                                                onclick="updateOrderStatus(this.dataset.orderId)"
+                                                class="btn-confirm">SAVE</button>
+                                            <button data-order-id="<%= order.id %>"
+                                                onclick="hideStatusMessageInput(this.dataset.orderId)"
+                                                class="btn-cancel">X</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="status-pill status-<%= order.status.toLowerCase().replace(/\s+/g, '-') %>">
+                                    <%= order.status %>
+                                </span>
+                            </td>
+                            <td class="actions-cell-v2">
+                                <div class="quick-action-group">
+                                    <button data-id="<%= order.id %>" data-product="<%= order.product_name %>"
+                                        data-num="<%= order.order_number || order.id %>"
+                                        onclick="showAccountDetailsModal(this.dataset.id, this.dataset.product, this.dataset.num)"
+                                        class="nexus-btn-circle cyan" title="Send Account">
+                                        <i class="fas fa-key"></i>
+                                    </button>
+                                    <button data-id="<%= order.id %>" onclick="deliverOrder(this.dataset.id)"
+                                        class="nexus-btn-circle green" title="Mark Delivered">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button data-id="<%= order.id %>" onclick="deleteOrder(this.dataset.id)"
+                                        class="nexus-btn-circle red" title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Cyber-UI -->
+        <%- include('../../partials/pagination', { items: orders }) %>
+    </div>
+    <% } else { %>
+        <div class="nexus-empty-state">
+            <div class="empty-glow"></div>
+            <i class="fas fa-shopping-cart"></i>
+            <h3>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'No Orders Found' : 'لا توجد طلبات' %>
+            </h3>
+            <p>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'No orders match your filters.'
+                    : 'لا توجد طلبات مطابقة للفلاتر.' %>
+            </p>
+        </div>
+        <% } %>
+            </div>
+
+            <!-- Account Details Modal Nexus -->
+            <div id="accountDetailsModal" class="modal-overlay" style="display:none;">
+                <div class="modal-content"
+                    style="background:#0f172a; border:1px solid rgba(34,211,238,0.2); border-radius:16px; max-width:600px; width:90%; max-height:90vh; overflow-y:auto; position:relative;">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-paper-plane"></i>
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'Send Account Details'
+                                : 'إرسال تفاصيل الحساب' %>
+                        </h3>
+                        <button onclick="closeAccountDetailsModal()" class="close-modal">&times;</button>
+                    </div>
+                    <form id="accountDetailsForm" onsubmit="sendAccountDetails(event)" class="nexus-form">
+                        <input type="hidden" id="modal-order-id" name="orderId">
+                        <div class="dual-row">
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Order Number' : 'رقم الطلب' %>
+                                </label>
+                                <input type="text" id="modal-order-number" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Product' : 'المنتج' %>
+                                </label>
+                                <input type="text" id="modal-product-name" readonly>
+                            </div>
+                        </div>
+                        <div class="dual-row">
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Account Email' : 'بريد الحساب' %>
+                                </label>
+                                <input type="email" id="account-email" name="email" required
+                                    placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'email@example.com' : 'email@example.com' %>">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Account Password'
+                                        : 'كلمة مرور الحساب' %>
+                                </label>
+                                <input type="text" id="account-password" name="password" required
+                                    placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Additional Notes / 2FA'
+                                    : 'ملاحظات إضافية / رمز التحقق' %>
+                            </label>
+                            <textarea id="account-notes" name="notes" rows="3"
+                                placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Additional instructions or security codes...' : 'تعليمات إضافية أو أكواد التحقق...' %>"></textarea>
+                        </div>
+                        <div class="security-panel-nexus">
+                            <div class="security-toggle">
+                                <label class="nexus-switch mini">
+                                    <input type="checkbox" id="security-notice-enabled" name="security_notice_enabled"
+                                        checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>
+                                    <%= typeof lang !=='undefined' && lang==='en' ? 'Include Security Notice'
+                                        : 'تضمين تنبيه الأمان' %>
+                                </span>
+                            </div>
+                            <textarea id="security-notice-custom" name="security_notice_custom" rows="2"
+                                placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Custom security notice (leave blank for default)' : 'تنبيه أمني مخصص (اتركه فارغاً للافتراضي)' %>"></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" onclick="closeAccountDetailsModal()" class="admin-btn-secondary">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Cancel' : 'إلغاء' %>
+                            </button>
+                            <button type="submit" class="admin-btn-primary">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'Send Details' : 'إرسال التفاصيل' %>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <style>
+                .modal-overlay {
+                    display: none;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.75);
+                    z-index: 10000;
+                    align-items: center;
+                    justify-content: center;
+                    backdrop-filter: blur(4px);
+                }
+
+                .modal-overlay .modal-content {
+                    position: relative;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    width: 90%;
+                    max-width: 600px;
+                    background: #0f172a !important;
+                    border: 1px solid rgba(34, 211, 238, 0.2) !important;
+                    border-radius: 16px;
+                    padding: 0;
+                }
+
+                #accountDetailsModal .modal-content {
+                    background: #0f172a !important;
+                }
+
+                .modal-overlay .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 24px;
+                    border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+                }
+
+                .modal-overlay .modal-header h3 {
+                    margin: 0;
+                    color: #fff;
+                    font-size: 1.1rem;
+                    font-weight: 800;
+                }
+
+                .modal-overlay .modal-header h3 i {
+                    color: var(--admin-accent-cyan, #22d3ee);
+                    margin-right: 8px;
+                }
+
+                .modal-overlay .close-modal {
+                    background: none;
+                    border: none;
+                    color: rgba(255, 255, 255, 0.5);
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    padding: 0;
+                    line-height: 1;
+                    transition: color 0.2s;
+                }
+
+                .modal-overlay .close-modal:hover {
+                    color: #ef4444;
+                }
+
+                .modal-overlay .nexus-form {
+                    padding: 24px;
+                }
+
+                .modal-overlay .dual-row {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 16px;
+                    margin-bottom: 16px;
+                }
+
+                .modal-overlay .form-group {
+                    margin-bottom: 16px;
+                }
+
+                .modal-overlay .form-group label {
+                    display: block;
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    color: rgba(255, 255, 255, 0.7);
+                    margin-bottom: 6px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .modal-overlay .form-group input,
+                .modal-overlay .form-group textarea {
+                    width: 100%;
+                    padding: 10px 14px;
+                    background: rgba(0, 0, 0, 0.3);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 8px;
+                    color: #fff;
+                    font-size: 0.9rem;
+                    font-family: inherit;
+                    transition: border-color 0.2s;
+                    box-sizing: border-box;
+                }
+
+                .modal-overlay .form-group input:focus,
+                .modal-overlay .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--admin-accent-cyan, #22d3ee);
+                }
+
+                .modal-overlay .form-group input[readonly] {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+
+                .modal-overlay .form-group textarea {
+                    resize: vertical;
+                }
+
+                .modal-overlay .modal-footer {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 12px;
+                    padding: 16px 24px;
+                    border-top: 1px solid rgba(34, 211, 238, 0.1);
+                }
+
+                .modal-overlay .admin-btn-primary {
+                    background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+                    color: #fff !important;
+                    border: none;
+                    padding: 12px 28px;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    font-weight: 800;
+                    font-size: 0.85rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                    transition: transform 0.2s, filter 0.2s;
+                }
+
+                .modal-overlay .admin-btn-primary:hover {
+                    transform: translateY(-2px);
+                    filter: brightness(1.15);
+                }
+
+                .modal-overlay .admin-btn-secondary {
+                    background: rgba(255, 255, 255, 0.08);
+                    color: #fff !important;
+                    border: 1px solid rgba(255, 255, 255, 0.15);
+                    padding: 12px 24px;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    transition: transform 0.2s, background 0.2s;
+                }
+
+                .modal-overlay .admin-btn-secondary:hover {
+                    background: rgba(255, 255, 255, 0.15);
+                    transform: translateY(-2px);
+                }
+
+                .modal-overlay .security-panel-nexus {
+                    background: rgba(6, 182, 212, 0.06);
+                    border: 1px solid rgba(6, 182, 212, 0.15);
+                    border-radius: 12px;
+                    padding: 16px;
+                    margin-bottom: 16px;
+                }
+
+                .modal-overlay .security-toggle {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 12px;
+                    color: rgba(255, 255, 255, 0.8);
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                }
+
+                .modal-overlay .nexus-switch.mini {
+                    position: relative;
+                    display: inline-block;
+                    width: 36px;
+                    height: 20px;
+                }
+
+                .modal-overlay .nexus-switch.mini input {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                }
+
+                .modal-overlay .nexus-switch.mini .slider {
+                    position: absolute;
+                    cursor: pointer;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(255, 255, 255, 0.15);
+                    border-radius: 20px;
+                    transition: background 0.3s;
+                }
+
+                .modal-overlay .nexus-switch.mini .slider::before {
+                    content: '';
+                    position: absolute;
+                    height: 14px;
+                    width: 14px;
+                    left: 3px;
+                    bottom: 3px;
+                    background: #fff;
+                    border-radius: 50%;
+                    transition: transform 0.3s;
+                }
+
+                .modal-overlay .nexus-switch.mini input:checked+.slider {
+                    background: #06b6d4;
+                }
+
+                .modal-overlay .nexus-switch.mini input:checked+.slider::before {
+                    transform: translateX(16px);
+                }
+
+                .modal-overlay .security-panel-nexus textarea {
+                    width: 100%;
+                    padding: 10px 14px;
+                    background: rgba(0, 0, 0, 0.3);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 8px;
+                    color: #fff;
+                    font-size: 0.9rem;
+                    font-family: inherit;
+                    resize: vertical;
+                    box-sizing: border-box;
+                }
+
+                .filter-card {
+                    padding: 20px;
+                    margin-bottom: 30px;
+                }
+
+                .nexus-filter-grid {
+                    display: grid;
+                    grid-template-columns: 1fr auto;
+                    gap: 20px;
+                    align-items: center;
+                }
+
+                .filter-group-main {
+                    position: relative;
+                }
+
+                .search-icon {
+                    position: absolute;
+                    left: 15px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: var(--admin-accent-cyan);
+                }
+
+                .filter-group-main input {
+                    width: 100%;
+                    padding: 12px 12px 12px 45px;
+                    background: rgba(0, 0, 0, 0.2);
+                    border: 1px solid rgba(255, 255, 255, 0.05);
+                    border-radius: 12px;
+                    color: #fff;
+                }
+
+                .filter-controls {
+                    display: flex;
+                    gap: 15px;
+                }
+
+                .order-row-v2:hover {
+                    background: rgba(34, 211, 238, 0.02);
+                }
+
+                .num-glow {
+                    display: block;
+                    font-weight: 800;
+                    color: var(--admin-accent-cyan);
+                    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+                }
+
+                .order-platform {
+                    font-size: 0.7rem;
+                    color: var(--admin-text-muted);
+                    text-transform: uppercase;
+                }
+
+                .cust-name {
+                    font-weight: 700;
+                    color: #fff;
+                }
+
+                .cust-email {
+                    font-size: 0.8rem;
+                    color: var(--admin-text-secondary);
+                }
+
+                .prod-title {
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                }
+
+                .prod-meta {
+                    font-size: 0.75rem;
+                    color: var(--admin-text-muted);
+                }
+
+                .prod-price {
+                    font-weight: 800;
+                    color: var(--admin-accent-green);
+                    margin-top: 4px;
+                }
+
+                .nexus-mini-select {
+                    background: rgba(0, 0, 0, 0.4);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 6px;
+                    color: #fff;
+                    font-size: 0.8rem;
+                    padding: 4px 8px;
+                    cursor: pointer;
+                }
+
+                .proof-alert-btn {
+                    display: inline-block;
+                    margin-top: 5px;
+                    font-size: 0.7rem;
+                    color: var(--admin-accent-purple);
+                    text-decoration: none;
+                    border-bottom: 1px dashed;
+                }
+
+                .status-container {
+                    position: relative;
+                    margin-bottom: 8px;
+                }
+
+                .status-reveal-box {
+                    display: none;
+                    position: absolute;
+                    bottom: 100%;
+                    left: 0;
+                    width: 250px;
+                    background: #1e293b;
+                    border: 1px solid var(--admin-accent-cyan);
+                    border-radius: 8px;
+                    padding: 12px;
+                    z-index: 10;
+                    /* shadow removed */
+                }
+
+                .status-reveal-box textarea {
+                    width: 100%;
+                    height: 60px;
+                    background: #0f172a;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 4px;
+                    padding: 8px;
+                    color: #fff;
+                    font-size: 0.8rem;
+                }
+
+                .reveal-actions {
+                    display: flex;
+                    gap: 8px;
+                    margin-top: 8px;
+                }
+
+                .status-pill {
+                    display: inline-block;
+                    padding: 4px 10px;
+                    border-radius: 20px;
+                    font-size: 0.7rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                }
+
+                .status-new {
+                    background: rgba(34, 211, 238, 0.1);
+                    color: var(--admin-accent-cyan);
+                }
+
+                .status-delivered {
+                    background: rgba(16, 185, 129, 0.1);
+                    color: var(--admin-accent-green);
+                }
+
+                .status-closed {
+                    background: rgba(255, 255, 255, 0.1);
+                    color: var(--admin-text-muted);
+                }
+
+                .quick-action-group {
+                    display: flex;
+                    gap: 10px;
+                }
+
+                .nexus-btn-circle {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    border: none;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+                    background: rgba(255, 255, 255, 0.05);
+                    color: #fff;
+                }
+
+                .nexus-btn-circle:hover {
+                    transform: scale(1.15) rotate(5deg);
+                }
+
+                .nexus-btn-circle.cyan:hover {
+                    background: var(--admin-accent-cyan);
+                    /* shadow removed */
+                }
+
+                .nexus-btn-circle.green:hover {
+                    background: var(--admin-accent-green);
+                    /* shadow removed */
+                }
+
+                .nexus-btn-circle.red:hover {
+                    background: var(--admin-accent-red);
+                    /* shadow removed */
+                }
+
+                .security-panel-nexus {
+                    background: rgba(34, 211, 238, 0.05);
+                    border: 1px solid rgba(34, 211, 238, 0.1);
+                    border-radius: 12px;
+                    padding: 15px;
+                    margin: 15px 0;
+                }
+
+                .security-toggle {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-bottom: 10px;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                }
+
+                .nexus-switch.mini {
+                    width: 36px;
+                    height: 18px;
+                }
+
+                .nexus-switch.mini .slider:before {
+                    height: 12px;
+                    width: 12px;
+                    left: 3px;
+                    bottom: 3px;
+                }
+
+                .nexus-switch.mini input:checked+.slider:before {
+                    transform: translateX(18px);
+                }
+            </style>

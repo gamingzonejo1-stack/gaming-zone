@@ -1,0 +1,262 @@
+<div class="policies-nexus nexus-view-in">
+  <div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+      <div class="title-cluster">
+        <h1 class="premium-title"
+          data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Directive Array' : 'مصفوفة التوجيهات' %>">
+          <i class="fas fa-file-contract"></i>
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Directive Array' : 'مصفوفة التوجيهات' %>
+        </h1>
+        <div class="title-underline"></div>
+      </div>
+      <p class="premium-subtitle">
+        <%= typeof lang !=='undefined' && lang==='en'
+          ? 'Define the core protocols and legal frameworks governing the Nexus.'
+          : 'تحديد البروتوكولات الأساسية والأطر القانونية التي تحكم Nexus.' %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Protocol Initialization Forge -->
+  <div class="nexus-card directive-forge">
+    <div class="card-header-v2">
+      <i class="fas fa-file-contract"></i>
+      <h3>Initialize New Directive</h3>
+    </div>
+    <form action="/admin/policies/add" method="POST" class="nexus-form">
+      <div class="tri-row">
+        <div class="form-group">
+          <label>Protocol Key (Unique)</label>
+          <input type="text" name="key" pattern="[a-z0-9_-]+" placeholder="e.g., refund" class="nexus-input">
+        </div>
+        <div class="form-group">
+          <label>Neural Slug (URL)</label>
+          <input type="text" name="slug" pattern="[a-z0-9-]+" placeholder="e.g., shipping-policy" class="nexus-input">
+        </div>
+        <div class="form-group flex-center">
+          <label class="nexus-checkbox">
+            <input type="checkbox" name="active" checked>
+            <span class="check-box"></span>
+            <span class="label-text">INITIALIZE AS ACTIVE</span>
+          </label>
+        </div>
+      </div>
+      <div class="dual-row mt-4">
+        <div class="form-group">
+          <label>Directive Title [AR]</label>
+          <input type="text" name="title_ar" required placeholder="العنوان بالعربية" class="nexus-input-ar">
+        </div>
+        <div class="form-group">
+          <label>Directive Title [EN]</label>
+          <input type="text" name="title_en" required placeholder="English Designation" class="nexus-input">
+        </div>
+      </div>
+      <div class="dual-row mt-4">
+        <div class="form-group">
+          <label>Neural Content [AR]</label>
+          <textarea name="content_ar" rows="6" class="nexus-textarea-ar"
+            placeholder="نص السياسة بالعربية..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Neural Content [EN]</label>
+          <textarea name="content_en" rows="6" class="nexus-textarea"
+            placeholder="Policy content in English..."></textarea>
+        </div>
+      </div>
+      <div class="form-footer mt-4">
+        <button type="submit" class="admin-btn-primary full-width">
+          <i class="fas fa-plus-circle"></i> BROADCAST DIRECTIVE
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Active Directive Matrix -->
+  <div class="directive-scroll-area">
+    <% if (typeof policies !=='undefined' && policies && policies.length> 0) { %>
+      <div class="directive-grid">
+        <% policies.forEach((policy, index)=> { %>
+          <div class="nexus-card directive-card animate-slide-up"
+            style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+            <form action="/admin/policies/<%= policy.id %>/update" method="POST">
+              <div class="card-header-v2">
+                <div class="slug-info">
+                  <span class="slug-label">REF:</span>
+                  <span class="slug-value">
+                    <%= policy.slug %>
+                  </span>
+                </div>
+                <div class="card-ops">
+                  <label class="nexus-switch">
+                    <input type="checkbox" name="active" <%=policy.active===1 ? 'checked' : '' %>>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="directive-edit-zone">
+                <div class="field-pair">
+                  <input type="text" name="title_ar" value="<%= policy.title_ar || '' %>" required
+                    class="nexus-input-ar field-title">
+                  <input type="text" name="title_en" value="<%= policy.title_en || '' %>" required
+                    class="nexus-input field-title">
+                </div>
+                <div class="field-pair">
+                  <textarea name="content_ar" rows="8"
+                    class="nexus-textarea-ar field-content"><%= policy.content_ar || '' %></textarea>
+                  <textarea name="content_en" rows="8"
+                    class="nexus-textarea field-content"><%= policy.content_en || '' %></textarea>
+                </div>
+              </div>
+
+              <div class="card-footer-v2">
+                <button type="submit" class="btn-action primary" title="Sync Protocol">
+                  <i class="fas fa-sync-alt"></i> SYNC
+                </button>
+                <a href="/policy/<%= policy.slug %>" target="_blank" class="btn-action secondary"
+                  title="View Transmission">
+                  <i class="fas fa-external-link-alt"></i> VIEW
+                </a>
+                <button type="button" onclick="deletePolicy(<%= policy.id %>)" class="btn-action danger"
+                  title="Purge Directive">
+                  <i class="fas fa-trash-alt"></i> PURGE
+                </button>
+              </div>
+            </form>
+          </div>
+          <% }); %>
+      </div>
+      <% } else { %>
+        <div class="nexus-empty-state">
+          <i class="fas fa-file-shredder"></i>
+          <p>No active directives found in current matrix.</p>
+        </div>
+        <% } %>
+  </div>
+</div>
+
+<style>
+  .directive-forge {
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+
+  .tri-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+  }
+
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+
+  .directive-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .directive-card {
+    padding: 0;
+    transition: 0.3s;
+  }
+
+  .directive-card:hover {
+    border-color: var(--admin-accent-cyan);
+    /* shadow removed */
+  }
+
+  .slug-info {
+    display: flex;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+
+  .slug-label {
+    color: var(--admin-accent-cyan);
+  }
+
+  .slug-value {
+    color: #fff;
+    opacity: 0.8;
+  }
+
+  .directive-edit-zone {
+    padding: 20px;
+  }
+
+  .field-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .field-title {
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .field-content {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .card-footer-v2 {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-action {
+    flex: 1;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn-action:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .btn-action.primary:hover {
+    color: var(--admin-accent-cyan);
+    border-color: var(--admin-accent-cyan);
+  }
+
+  .btn-action.secondary:hover {
+    color: #a855f7;
+    border-color: #a855f7;
+  }
+
+  .btn-action.danger:hover {
+    color: #ef4444;
+    border-color: #ef4444;
+  }
+
+  .nexus-textarea-ar,
+  .nexus-input-ar {
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+  }
+</style>

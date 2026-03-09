@@ -1,0 +1,3 @@
+Unterminated string constant (1854:164) in c:/Users/Lenovo/OneDrive/Desktop/gaming-zone-finalfix - Copy/gaming-zone/views/admin-dashboard.ejs
+                                                                        onclick="changeAdminUsername(<%= admin.id %>, '<%= (admin.username || '').replace(/'/g, "
+                                                                                                                                                                   ^

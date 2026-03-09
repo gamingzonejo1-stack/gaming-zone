@@ -1,0 +1,103 @@
+<a href="/product/<%= product.id %>" class="product-card reveal-on-scroll"
+    style="animation-delay: <%= (index % 6) * 0.08 %>s; text-decoration: none; color: inherit;">
+    <div class="card-inner">
+        <!-- Floating Badges -->
+        <% if (product.is_hot_deal || product.hot_deal) { %>
+            <div class="badge-float badge-hot">
+                <i class="fas fa-fire"></i>
+                <%= lang==='en' ? 'HOT DEAL' : 'عرض ناري' %>
+            </div>
+            <% } %>
+                <% if (product.is_best_seller || product.is_best_seller==='1' ) { %>
+                    <div class="badge-float badge-new"
+                        style="<%= (product.is_hot_deal || product.hot_deal) ? 'top: 50px;' : '' %>">
+                        <i class="fas fa-crown"></i>
+                        <%= lang==='en' ? 'BEST SELLER' : 'الأكثر مبيعاً' %>
+                    </div>
+                    <% } %>
+
+                        <!-- Image Area -->
+                        <div class="product-image">
+                            <% if (product.image_url) { %>
+                                <img src="<%= product.image_url %>"
+                                    alt="<%= lang === 'en' ? product.name_en : product.name_ar %>" loading="lazy"
+                                    onerror="this.src='/images/placeholder.png'">
+                                <% } else { %>
+                                    <div class="placeholder-vortex"
+                                        style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0f172a 0%, #020617 100%);">
+                                        <div class="vortex-core"></div>
+                                        <i class="fas fa-gamepad"
+                                            style="font-size: 2.5rem; color: rgba(6,182,212,0.15); z-index: 2;"></i>
+                                    </div>
+                                    <% } %>
+
+                                        <!-- Platform Badge -->
+                                        <div class="product-badges-row">
+                                            <span class="badge-platform">
+                                                <i
+                                                    class="fas fa-<%= (product.platform || '').toLowerCase().includes('ps') ? 'playstation' : (product.platform || '').toLowerCase().includes('xbox') ? 'xbox' : 'desktop' %>"></i>
+                                                <%= product.platform %>
+                                            </span>
+                                        </div>
+                        </div>
+
+                        <!-- Info Area -->
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                <%= lang==='en' ? (product.name_en || product.name_ar) : (product.name_ar ||
+                                    product.name_en) %>
+                            </h3>
+
+                            <% const avgRating=Number(product.avgRating || 0); %>
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        <% for(let i=1; i<=5; i++) { %>
+                                            <i class="fas fa-star <%= i <= avgRating ? 'filled' : 'empty' %>"></i>
+                                            <% } %>
+                                    </div>
+                                    <span class="rating-count">(<%= product.reviewCount || 0 %>)</span>
+                                </div>
+
+                                <div class="product-card-footer">
+                                    <div class="price-hud">
+                                        <div class="type-badge-glass">
+                                            <span class="type-label">
+                                                <%= lang==='en' ? 'TYPE:' : 'النوع:' %>
+                                            </span>
+                                            <span
+                                                class="account-type-val <%= (product.type || '').toLowerCase() === 'primary' ? 'type-primary' : 'type-secondary' %>">
+                                                <%= typeof translateProductType !=='undefined' ?
+                                                    translateProductType(product.type, lang) : product.type %>
+                                            </span>
+                                        </div>
+                                        <% let currentPrice=(product.on_sale && product.sale_price_jd) ?
+                                            product.sale_price_jd : product.price_jd; let displayPrice=currentPrice
+                                            !==null && currentPrice !==undefined ? Number(currentPrice).toFixed(2)
+                                            : '0.00' ; let onSale=(product.on_sale && product.sale_price_jd); %>
+                                            <span class="current-price <%= onSale ? 'on-sale' : '' %>">
+                                                <%= displayPrice %> <small>JD</small>
+                                            </span>
+                                    </div>
+
+                                    <% if (typeof user !=='undefined' && user) { %>
+                                        <button
+                                            onclick="event.preventDefault(); event.stopPropagation(); addToCart(<%= product.id %>, this)"
+                                            class="btn-add-cart">
+                                            <i class="fas fa-cart-plus"></i>
+                                            <span>
+                                                <%= lang==='en' ? 'ADD' : 'أضف' %>
+                                            </span>
+                                        </button>
+                                        <% } else { %>
+                                            <a href="/login" class="btn-add-cart btn-login-prompt"
+                                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='/login'">
+                                                <i class="fas fa-sign-in-alt"></i>
+                                                <span>
+                                                    <%= lang==='en' ? 'LOGIN' : 'دخول' %>
+                                                </span>
+                                            </a>
+                                            <% } %>
+                                </div>
+                        </div>
+    </div>
+</a>

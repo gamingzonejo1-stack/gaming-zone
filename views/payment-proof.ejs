@@ -1,0 +1,22 @@
+<section class="payment-proof-section">
+  <div class="container">
+    <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Payment Proof' : 'إثبات الدفع' %></h1>
+    
+    <div class="proof-container">
+      <div class="proof-info">
+        <p><strong><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Number:' : 'رقم الطلب:' %></strong> <%= proof.order_number || proof.order_id %></p>
+        <p><strong><%= typeof lang !== 'undefined' && lang === 'en' ? 'Customer:' : 'العميل:' %></strong> <%= proof.user_name %> (<%= proof.user_email %>)</p>
+        <p><strong><%= typeof lang !== 'undefined' && lang === 'en' ? 'Submitted:' : 'تاريخ الإرسال:' %></strong> <%= new Date(proof.created_at).toLocaleString() %></p>
+      </div>
+      
+      <div class="proof-image">
+        <img src="<%= proof.image_url %>" alt="Payment Proof" onerror="this.style.display='none';">
+      </div>
+      
+      <div class="proof-actions">
+        <a href="/admin?view=orders" class="btn-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Orders' : 'العودة للطلبات' %></a>
+      </div>
+    </div>
+  </div>
+</section>
+

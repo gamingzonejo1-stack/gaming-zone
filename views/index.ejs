@@ -1,0 +1,913 @@
+<% if (typeof slideshow !=='undefined' && slideshow && slideshow.length> 0) { %>
+  <section class="slideshow-section">
+    <div class="slideshow-container container">
+      <div class="slideshow-wrapper">
+        <% slideshow.forEach((slide, index)=> { %>
+          <div class="slide <%= index === 0 ? 'active' : '' %>" data-slide-index="<%= index %>">
+            <img src="<%= slide.image_url %>" alt="Slide <%= index + 1 %>" class="slide-image">
+            <div class="slide-overlay"></div>
+            <% if (slide.title_ar || slide.title_en) { %>
+              <div class="slide-content-v2 animate-slide-up">
+                <h2 class="slide-title-v2">
+                  <%= typeof lang !=='undefined' && lang==='en' ? (slide.title_en || slide.title_ar) : (slide.title_ar
+                    || slide.title_en) %>
+                </h2>
+                <% if (slide.link_url && slide.link_url.trim() !=='' ) { %>
+                  <a href="<%= slide.link_url %>" class="slide-cta">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'EXPLORE NOW' : 'اكتشف الآن' %>
+                      <i class="fas fa-arrow-right"></i>
+                  </a>
+                  <% } %>
+              </div>
+              <% } %>
+          </div>
+          <% }); %>
+      </div>
+
+      <% if (slideshow.length> 1) { %>
+        <!-- Navigation Arrows -->
+        <div class="slideshow-arrows">
+          <button class="arrow-btn prev" onclick="changeSlide(-1)" aria-label="Previous">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="arrow-btn next" onclick="changeSlide(1)" aria-label="Next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="slideshow-dots">
+          <% slideshow.forEach((_, index)=> { %>
+            <button class="dot <%= index === 0 ? 'active' : '' %>" onclick="goToSlide(<%= index %>)"
+              aria-label="Go to slide <%= index + 1 %>"></button>
+            <% }); %>
+        </div>
+        <% } %>
+    </div>
+  </section>
+
+  <style>
+    .slideshow-section {
+      margin-top: 30px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .slideshow-container {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      /* shadow removed */
+      background: #0f172a;
+    }
+
+    .slideshow-wrapper {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      /* Increased height for prominence */
+    }
+
+    @media (max-width: 768px) {
+      .slideshow-wrapper {
+        height: 350px;
+      }
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .slide-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform 6s linear;
+    }
+
+    .slide.active .slide-image {
+      transform: scale(1);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 20%, rgba(15, 23, 42, 0.8) 100%);
+      z-index: 2;
+    }
+
+    .slide-content-v2 {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      right: 60px;
+      z-index: 3;
+      max-width: 600px;
+    }
+
+    [dir="rtl"] .slide-content-v2 {
+      left: auto;
+      right: 60px;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .slide-content-v2 {
+        bottom: 40px;
+        left: 30px;
+        right: 30px;
+      }
+
+      [dir="rtl"] .slide-content-v2 {
+        right: 30px;
+      }
+    }
+
+    .slide-title-v2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 25px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      line-height: 1.2;
+    }
+
+    .slide-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.1);
+      /* blur removed for perf */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .slide-cta:hover {
+      background: #fff;
+      color: #0f172a;
+      transform: translateY(-3px);
+      /* shadow removed */
+    }
+
+    /* Arrows Navigation */
+    .slideshow-arrows {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 25px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .arrow-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.4);
+      /* blur removed for perf */
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: all;
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+      font-size: 1.2rem;
+    }
+
+    .arrow-btn:hover {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #0f172a;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      .slideshow-arrows {
+        display: none;
+      }
+    }
+
+    /* Dots Navigation */
+    .slideshow-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .dot.active {
+      width: 30px;
+      background: var(--accent-cyan);
+      /* shadow removed */
+    }
+  </style>
+  <% } %>
+
+    <!-- Hero Section - PRO Aligned -->
+    <section class="hero-section text-center"
+      style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 85vh; padding-top: 100px;">
+
+      <!-- Ambient Background Elements -->
+      <div class="hero-noise-overlay"></div>
+      <div class="hero-mouse-glow" id="mouseGlow"></div>
+
+      <div class="container"
+        style="max-width: 1000px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+
+        <!-- Badge -->
+        <span class="status-badge info animate-slide-up"
+          style="margin-bottom: 24px; padding: 8px 16px; font-size: 0.9rem; letter-spacing: 1px;">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'New Arrivals' : 'وصلنا حديثاً' %>
+        </span>
+
+        <!-- Title -->
+        <h1 class="hero-title animate-slide-up stagger-1"
+          style="font-size: clamp(3rem, 5vw, 5rem); line-height: 1.1; margin-bottom: 24px; font-weight: 800; text-align: center;">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'REDEFINING YOUR' : 'نعيد تعريف تجربة' %>
+            <br>
+            <span class="text-prism"
+              style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+              <%= typeof lang !=='undefined' && lang==='en' ? 'DIGITAL REALITY' : 'الألعاب الرقمية' %>
+            </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle animate-slide-up stagger-2"
+          style="font-size: 1.2rem; color: #94a3b8; max-width: 600px; margin-bottom: 40px; line-height: 1.6; text-align: center;">
+          <%= typeof lang !=='undefined' && lang==='en'
+            ? 'Access premium digital accounts, exclusive game keys, and top-tier memberships at unbeatable prices.'
+            : 'احصل على أرقى الحسابات الرقمية، مفاتيح الألعاب الحصرية، واشتراكات النخبة بأسعار لا تقبل المنافسة.' %>
+        </p>
+
+        <div class="crystal-core-container animate-slide-up stagger-3">
+
+          <!-- Segment 1: Orders -->
+          <div class="crystal-segment seg-cyan">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">500+</div>
+              <div class="crystal-label">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Orders' : 'طلبات' %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segment 2: Delivery -->
+          <div class="crystal-segment seg-purple">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'FAST' : 'سريع' %>
+              </div>
+              <div class="crystal-label">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Fast Delivery' : 'تسليم سريع' %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segment 3: Support -->
+          <div class="crystal-segment seg-pink">
+            <div class="crystal-icon-aura">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="crystal-data">
+              <div class="crystal-value">24/7</div>
+              <div class="crystal-label">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'دعم' %>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Buttons (Premium Redesign) -->
+        <div class="hero-actions-premium animate-slide-up stagger-4">
+          <a href="#hot-deals" class="btn-fire">
+            <i class="fas fa-fire"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'HOT DEALS' : 'عروض نارية' %>
+          </a>
+          <a href="/products" class="btn-outline-glow">
+            <i class="fas fa-compass"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'EXPLORE' : 'تصفح' %>
+          </a>
+        </div>
+
+        <!-- GZ ANIMATED LOGO -->
+        <div class="hero-visual animate-fade-in gz-logo-container"
+          style="position: relative; z-index: 10; margin-top: 40px;">
+
+          <!-- Liquid Portal Aura (Phase 12) -->
+          <div class="hero-liquid-portal"></div>
+
+          <!-- Particle Lines -->
+          <div class="particle-lines">
+            <div class="particle-line pl-1"></div>
+            <div class="particle-line pl-2"></div>
+            <div class="particle-line pl-3"></div>
+            <div class="particle-line pl-4"></div>
+            <div class="particle-line pl-5"></div>
+            <div class="particle-line pl-6"></div>
+            <div class="particle-line pl-7"></div>
+            <div class="particle-line pl-8"></div>
+          </div>
+
+          <div class="hero-liquid-portal"></div>
+
+          <!-- Celestial Orbitals (Phase 15: Floating Ethereal Icons) -->
+          <div class="celestial-nodes">
+            <!-- Node 1: Gaming (Top Left) -->
+            <div class="celestial-node cn-1"
+              title="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Gaming' : 'الألعاب' %>">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v2H6v-2H4v-2h2V9h2v2h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 2: Accounts (Top Right) -->
+            <div class="celestial-node cn-2"
+              title="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Ghost Accounts' : 'حسابات الأشباح' %>">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C7.58 2 4 5.58 4 10v10c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-3h8v3c0 .55.45 1 1 1h2c.55 0 1-.45 1-1V10c0-4.42-3.58-8-8-8zm0 2c3.31 0 6 2.69 6 6h-2c0-2.21-1.79-4-4-4s-4 1.79-4 4H6c0-3.31 2.69-6 6-6zm-3 8c-.83 0-1.5-.67-1.5-1.5S8.17 9 9 9s1.5.67 1.5 1.5S9.83 12 9 12zm6 0c-.83 0-1.5-.67-1.5-1.5S14.17 9 15 9s1.5.67 1.5 1.5S15.83 12 15 12z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 3: Delivery (Bottom Left) -->
+            <div class="celestial-node cn-3"
+              title="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Fast Delivery' : 'تسليم سريع' %>">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 2v11h3v9l7-12h-4l4-8z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+            <!-- Node 4: Support (Bottom Right) -->
+            <div class="celestial-node cn-4"
+              title="<%= typeof lang !== 'undefined' && lang === 'en' ? '24/7 Support' : 'دعم متواصل' %>">
+              <div class="node-glass">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z" />
+                </svg>
+                <div class="node-aura"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Animated SVG Text (Optimized) -->
+          <svg class="gz-animated-logo" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Stroke Gradient matches site theme (Cyan -> Purple) -->
+              <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" /> <!-- Cyan -->
+                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" /> <!-- Purple -->
+              </linearGradient>
+            </defs>
+
+            <!-- The Text Element (Centered) -->
+            <text x="50%" y="65%" text-anchor="middle" class="gz-text">GZ</text>
+
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Activity Feed (Social Proof) -->
+    <div class="activity-feed-container container">
+      <div class="activity-feed-card">
+        <div class="feed-header">
+          <i class="fas fa-satellite-dish pulse-icon"></i>
+          <span>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'LIVE DELIVERY FEED' : 'تحديثات التسليم المباشر' %>
+          </span>
+        </div>
+        <div id="activityFeed" class="feed-items">
+          <div class="feed-item loading">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Connecting to live feed...' : 'جاري الاتصال بالتحديثات...'
+              %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .activity-feed-container {
+        margin: -80px auto 100px;
+        position: relative;
+        z-index: 10;
+        max-width: 600px;
+      }
+
+      .activity-feed-card {
+        background: rgba(15, 23, 42, 0.4);
+        /* blur removed for perf */
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 12px 20px;
+        /* shadow removed */
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .feed-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-right: 15px;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+      }
+
+      .feed-header span {
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #06b6d4;
+      }
+
+      .pulse-icon {
+        color: #ef4444;
+        font-size: 0.8rem;
+        animation: pulse-red 2s infinite;
+      }
+
+      @keyframes pulse-red {
+        0% {
+          transform: scale(0.95);
+          opacity: 0.7;
+        }
+
+        50% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+
+        100% {
+          transform: scale(0.95);
+          opacity: 0.7;
+        }
+      }
+
+      .feed-items {
+        flex: 1;
+        height: 24px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .feed-item {
+        height: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: #cbd5e1;
+        animation: slide-up-feed 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .feed-item .user-name {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .feed-item .product-name {
+        color: #3b82f6;
+        font-weight: 600;
+      }
+
+      .feed-item .time-ago {
+        font-size: 0.65rem;
+        opacity: 0.5;
+        margin-left: auto;
+      }
+
+      @keyframes slide-up-feed {
+        from {
+          transform: translateY(15px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <!-- CATEGORY NEXUS -->
+    <div class="category-section" style="position: relative; z-index: 10; margin-top: 40px; width: 100%;">
+      <div class="category-grid stagger-container"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto;">
+        <a href="/products?category=steam" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #1b2838;"><i class="fab fa-steam"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'STEAM' : 'ستيم' %>
+          </span>
+        </a>
+        <a href="/products?category=playstation" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #003791;"><i class="fab fa-playstation"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'PLAYSTATION' : 'بلايستيشن' %>
+          </span>
+        </a>
+        <a href="/products?category=xbox" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #107c10;"><i class="fab fa-xbox"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'XBOX' : 'إكس بوكس' %>
+          </span>
+        </a>
+        <a href="/products?category=fl" class="category-card-glass"
+          style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); text-decoration: none;">
+          <div class="cat-icon" style="font-size: 1.5rem; color: #06b6d4;"><i class="fas fa-gamepad"></i></div>
+          <span class="cat-name" style="font-size: 0.8rem; font-weight: 700; color: white; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'GAMES' : 'ألعاب' %>
+          </span>
+        </a>
+      </div>
+    </div>
+    </section>
+
+    <!-- NEW: Newsletter Section -->
+    <section class="section newsletter-nexus reveal-on-scroll">
+      <div class="container center-text">
+        <div class="newsletter-box glass-panel">
+          <div class="newsletter-glow"></div>
+          <h2 class="text-prism">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'GZ Newsletter' : 'نشرة التحديثات' %>
+          </h2>
+          <p>
+            <%= typeof lang !=='undefined' && lang==='en'
+              ? 'Get exclusive drops and secret codes delivered to your inbox.'
+              : 'احصل على هدايا حصرية وأكواد سرية مباشرة في بريدك الإلكتروني.' %>
+          </p>
+          <form class="newsletter-form" id="newsletter-form">
+            <div class="input-group-cyber">
+              <input type="email" id="newsletter-email"
+                placeholder="<%= typeof lang !=='undefined' && lang==='en' ? 'Enter your email' : 'أدخل بريدك الإلكتروني' %>"
+                required>
+              <button type="submit" class="btn-crystal primary" id="newsletter-submit-btn">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Subscribe' : 'اشتراك' %>
+              </button>
+            </div>
+            <div id="newsletter-message" style="margin-top: 15px; font-size: 0.9rem; font-weight: bold; display: none;">
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('newsletter-form');
+        const messageDiv = document.getElementById('newsletter-message');
+        const submitBtn = document.getElementById('newsletter-submit-btn');
+
+        if (form) {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+              const res = await fetch('/api/newsletter/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+              });
+
+              const data = await res.json();
+
+              messageDiv.style.display = 'block';
+              if (res.ok && data.success) {
+                messageDiv.style.color = '#10b981'; // Green
+                messageDiv.textContent = data.message || 'Successfully subscribed!';
+                form.reset();
+              } else {
+                messageDiv.style.color = '#ef4444'; // Red
+                messageDiv.textContent = data.error || 'Failed to subscribe.';
+              }
+            } catch (err) {
+              messageDiv.style.display = 'block';
+              messageDiv.style.color = '#ef4444';
+              messageDiv.textContent = 'Network error. Please try again.';
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<%= typeof lang !=="undefined" && lang==="en" ? "Subscribe" : "اشتراك" %>';
+            }
+          });
+        }
+      });
+    </script>
+
+    <div class="divider-neon"></div>
+
+    <!-- Hot Deals Section -->
+    <% if (typeof hotDeals !=='undefined' && hotDeals.length> 0) { %>
+      <section id="hot-deals" class="section">
+        <div class="container">
+          <div class="section-header center-text" style="text-align: center; margin-bottom: 40px;">
+            <h2 class="text-prism"
+              style="font-size: 2.5rem; display: flex; align-items: center; justify-content: center; gap: 15px;">
+              <i class="fas fa-bolt text-secondary"></i>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'Hot Deals Today' : 'عروض نارية' %>
+            </h2>
+            <p style="color: #64748b; font-size: 1.1rem; letter-spacing: 1px;">
+              <%= typeof lang !=='undefined' && lang==='en' ? 'EXCLUSIVE ELITE ACCESS' : 'وصول حصري للنخبة' %>
+            </p>
+          </div>
+
+          <div class="products-grid stagger-container">
+            <% hotDeals.forEach((product, index)=> { %>
+              <%- include('partials/product-card', { product: product, index: index, lang: typeof lang !=='undefined' ?
+                lang : 'en' }) %>
+                <% }); %>
+          </div>
+        </div>
+      </section>
+      <% } %>
+
+        <div class="divider-neon"></div>
+
+        <!-- Best Sellers Section -->
+        <% if (typeof bestSellers !=='undefined' && bestSellers.length> 0) { %>
+          <section class="section">
+            <div class="container">
+              <div class="section-header center-text" style="text-align: center; margin-bottom: 40px;">
+                <h2 class="text-prism" style="font-size: 2.5rem;">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Most Popular' : 'الأكثر شعبية' %>
+                </h2>
+              </div>
+
+              <div class="products-grid stagger-container">
+                <% bestSellers.forEach((product, index)=> { %>
+                  <%- include('partials/product-card', { product: product, index: index, lang: typeof lang
+                    !=='undefined' ? lang : 'en' }) %>
+                    <% }); %>
+              </div>
+            </div>
+          </section>
+          <% } %>
+
+            <!-- Holographic Features -->
+            <section class="section">
+              <div class="container">
+                <div class="holo-feature-grid stagger-container">
+                  <!-- Feature 1: Instant Delivery -->
+                  <div class="feature-card-glass" style="--accent-color: #06b6d4; --accent-rgb: 6, 182, 212;">
+                    <div class="living-shape-container shape-pulse">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <path class="path" pathLength="100" d="M2,16 L8,16 L12,4 L20,28 L24,16 L30,16" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Instant Delivery' : 'تسليم فوري' %>
+                    </h4>
+                    <p class="feature-desc">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Automated system delivers your keys in seconds.'
+                        : 'نظام آلي يسلم مفاتيحك خلال ثوانٍ.' %>
+                    </p>
+                  </div>
+
+                  <!-- Feature 2: Secure Payment -->
+                  <div class="feature-card-glass" style="--accent-color: #8b5cf6; --accent-rgb: 139, 92, 246;">
+                    <div class="living-shape-container shape-shield">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <path class="shield-body" d="M16,4 L26,8 V16 C26,22 22,26 16,28 C10,26 6,22 6,16 V8 L16,4 Z" />
+                        <circle class="lock" cx="16" cy="16" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Secure Payment' : 'دفع آمن' %>
+                    </h4>
+                    <p class="feature-desc">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Encrypted transactions for complete safety.'
+                        : 'معاملات مشفرة لضمان أمانك الكامل.' %>
+                    </p>
+                  </div>
+
+                  <!-- Feature 3: 24/7 Support -->
+                  <div class="feature-card-glass" style="--accent-color: #ec4899; --accent-rgb: 236, 72, 153;">
+                    <div class="living-shape-container shape-user">
+                      <svg class="shape-svg" viewBox="0 0 32 32">
+                        <circle class="head" cx="16" cy="10" r="5" />
+                        <path d="M6,26 C6,20 10,16 16,16 C22,16 26,20 26,26" />
+                      </svg>
+                    </div>
+                    <h4 class="feature-title">
+                      <%= typeof lang !=='undefined' && lang==='en' ? '24/7 Support' : 'دعم متواصل' %>
+                    </h4>
+                    <p class="feature-desc">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Our team is always online to assist you.'
+                        : 'طاقمنا متاح دائماً لمساعدتك.' %>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Custom Scripts for Home -->
+            <script>
+              // Slideshow Script
+              let currentSlide = 0;
+              const slides = document.querySelectorAll('.slide');
+              const dots = document.querySelectorAll('.dot');
+              let slideInterval;
+
+              function showSlide(n) {
+                if (!slides.length) return;
+
+                // Stop any current transitions/animations if possible
+                slides[currentSlide].classList.remove('active');
+                if (dots.length) dots[currentSlide].classList.remove('active');
+
+                currentSlide = (n + slides.length) % slides.length;
+
+                slides[currentSlide].classList.add('active');
+                if (dots.length) dots[currentSlide].classList.add('active');
+
+                // Reset interval
+                startSlideShow();
+              }
+
+              function changeSlide(n) {
+                showSlide(currentSlide + n);
+              }
+
+              function goToSlide(n) {
+                showSlide(n);
+              }
+
+              function startSlideShow() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(() => {
+                  changeSlide(1);
+                }, 6000);
+              }
+
+              // Initialize
+              startSlideShow();
+
+              // Stats Counters (Neural Flux-Web)
+              const statsObserverOptions = { threshold: 0.5 };
+              const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('stat-orders'), 0, 5000, 2500, '+');
+                    statsObserver.unobserve(entry.target);
+                  }
+                });
+              }, statsObserverOptions);
+
+              const statsSection = document.querySelector('.hero-stats-premium');
+              if (statsSection) statsObserver.observe(statsSection);
+
+              function animateCounter(el, start, end, duration, suffix = '') {
+                if (!el) return;
+                let startTime = null;
+                const step = (timestamp) => {
+                  if (!startTime) startTime = timestamp;
+                  const progress = Math.min((timestamp - startTime) / duration, 1);
+                  const easeOut = 1 - Math.pow(1 - progress, 3);
+                  el.innerText = Math.floor(easeOut * (end - start) + start) + suffix;
+                  if (progress < 1) window.requestAnimationFrame(step);
+                };
+                window.requestAnimationFrame(step);
+              }
+
+              // Prism Apex: Subtle Proximity Interaction
+              const tiles = document.querySelectorAll('.prism-tile');
+
+              document.addEventListener('mousemove', (e) => {
+                tiles.forEach(tile => {
+                  const rect = tile.getBoundingClientRect();
+                  const mX = rect.left + rect.width / 2;
+                  const mY = rect.top + rect.height / 2;
+
+                  const distX = e.clientX - mX;
+                  const distY = e.clientY - mY;
+                  const distance = Math.sqrt(distX ** 2 + distY ** 2);
+
+                  if (distance < 500) {
+                    const moveX = (distX / 500) * 10;
+                    const moveY = (distY / 500) * 5;
+                    tile.style.transform = `translateX(${-moveX}px) translateY(${-moveY}px)`;
+                  } else {
+                    tile.style.transform = '';
+                  }
+                });
+              });
+
+              const statsContainer = document.querySelector('.hero-stats-premium');
+              if (statsContainer) {
+                statsContainer.addEventListener('mouseleave', () => {
+                  tiles.forEach(t => t.style.transform = '');
+                });
+              }
+
+              // Global Mouse Glow Overlay
+              const mouseGlow = document.getElementById('mouseGlow');
+              document.addEventListener('mousemove', (e) => {
+                if (mouseGlow) {
+                  const x = e.clientX;
+                  const y = e.clientY;
+                  mouseGlow.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(6, 182, 212, 0.08), transparent 40%)`;
+                }
+              });
+
+              // Live Activity Feed Simulation
+              const activities = [
+                { user: 'Omar***', product: 'PS Plus Deluxe', time: '2m ago' },
+                { user: 'Zaid***', product: 'Game Pass Ult', time: '5m ago' },
+                { user: 'Sara***', product: 'Steam $50', time: '8m ago' },
+                { user: 'Abd***', product: 'Netflix Premium', time: '12m ago' },
+                { user: 'Hant***', product: 'FC 24 Points', time: '15m ago' },
+                { user: 'Mous***', product: 'Spotify 1 Year', time: '20m ago' }
+              ];
+
+              let currentActivity = 0;
+              const feedContainer = document.getElementById('activityFeed');
+
+              function updateFeed() {
+                if (!feedContainer) return;
+                const item = activities[currentActivity];
+                const isEn = '<%= typeof lang !== "undefined" && lang === "en" ? "true" : "false" %>' === 'true';
+
+                const text = isEn
+                  ? `<span><span class="user-name">${item.user}</span> received <span class="product-name">${item.product}</span></span>`
+                  : `<span>استلم <span class="user-name">${item.user}</span> منتج <span class="product-name">${item.product}</span></span>`;
+
+                const html = `
+                  <div class="feed-item">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                    ${text}
+                    <span class="time-ago">${item.time}</span>
+                  </div>
+                `;
+                feedContainer.innerHTML = html;
+                currentActivity = (currentActivity + 1) % activities.length;
+              }
+
+              if (feedContainer) {
+                setTimeout(updateFeed, 1000);
+                setInterval(updateFeed, 4000);
+              }
+            </script>

@@ -1,0 +1,90 @@
+<section class="order-summary-section">
+  <div class="container">
+    <div class="order-summary-card">
+      <div class="success-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h1 class="page-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Completed' : 'تم إكمال الطلب' %></h1>
+      
+      <% if (typeof query !== 'undefined' && query.success) { %>
+        <div class="success-message"><%= decodeURIComponent(query.success) %></div>
+      <% } %>
+      
+      <div class="summary-info">
+        <h2><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Submitted Successfully!' : 'تم إرسال الطلب بنجاح!' %></h2>
+        <p class="info-text">
+          <%= typeof lang !== 'undefined' && lang === 'en' 
+            ? 'You will receive your order details via email. Please check your inbox to see the login email and password.'
+            : 'ستتلقى تفاصيل طلبك عبر البريد الإلكتروني. يرجى التحقق من صندوق الوارد لرؤية البريد الإلكتروني وكلمة المرور لتسجيل الدخول.' %>
+        </p>
+        
+        <div class="important-note">
+          <h3><%= typeof lang !== 'undefined' && lang === 'en' ? 'Important Information' : 'معلومات مهمة' %></h3>
+          <ul>
+            <li>
+              <%= typeof lang !== 'undefined' && lang === 'en' 
+                ? 'Check your email for login credentials (email and password)'
+                : 'تحقق من بريدك الإلكتروني للحصول على بيانات تسجيل الدخول (البريد الإلكتروني وكلمة المرور)' %>
+            </li>
+            <li>
+              <%= typeof lang !== 'undefined' && lang === 'en' 
+                ? 'For 2FA codes, please open a support ticket after receiving the account'
+                : 'لرموز التحقق بخطوتين (2FA)، يرجى فتح تذكرة دعم بعد استلام الحساب' %>
+            </li>
+            <li>
+              <%= typeof lang !== 'undefined' && lang === 'en' 
+                ? 'Delivery time: within 24 hours after payment confirmation'
+                : 'وقت التسليم: خلال 24 ساعة من تأكيد الدفع' %>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="order-details">
+          <h3><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Details' : 'تفاصيل الطلب' %></h3>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Number:' : 'رقم الطلب:' %></span>
+            <span class="detail-value"><%= order.order_number || order.id %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Product:' : 'المنتج:' %></span>
+            <span class="detail-value"><%= typeof lang !== 'undefined' && lang === 'en' ? (order.name_en || order.name_ar) : (order.name_ar || order.name_en) %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Platform:' : 'المنصة:' %></span>
+            <span class="detail-value"><%= order.platform || '—' %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Activation / Account type:' : 'النوع / نوع الحساب:' %></span>
+            <span class="detail-value"><%= typeof translateAccountType !== 'undefined' ? translateAccountType(order.type || '—') : (order.type || '—') %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Quantity:' : 'الكمية:' %></span>
+            <span class="detail-value"><%= order.quantity || 1 %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Total Amount:' : 'المبلغ الإجمالي:' %></span>
+            <span class="detail-value"><%= order.total_jd %> JD</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Status:' : 'الحالة:' %></span>
+            <span class="detail-value status-<%= order.payment_status.toLowerCase().replace(' ', '-') %>"><%= order.payment_status %></span>
+          </div>
+          <% if (order.status) { %>
+            <div class="order-progress-container" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+              <%- include('partials/order-progress', { status: order.status, lang: typeof lang !== 'undefined' ? lang : 'ar' }) %>
+            </div>
+          <% } %>
+        </div>
+        
+        <div class="action-buttons">
+          <a href="/" class="btn-primary btn-full"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Home' : 'العودة للرئيسية' %></a>
+          <a href="/my-orders" class="btn-secondary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'View My Orders' : 'عرض طلباتي' %></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

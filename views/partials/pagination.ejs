@@ -1,0 +1,36 @@
+<div class="nexus-pagination">
+    <div class="nav-cluster">
+        <% if (typeof currentPage !=='undefined' && currentPage> 1) { %>
+            <button data-page="<%= currentPage - 1 %>"
+                onclick="const currUrl = new URL(window.location); currUrl.searchParams.set('page', this.dataset.page); window.location.href = currUrl.toString();"
+                class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'PREV' : 'السابق' %>
+            </button>
+            <% } else { %>
+                <button class="nav-btn disabled">
+                    <i class="fas fa-arrow-left"></i>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'PREV' : 'السابق' %>
+                </button>
+                <% } %>
+
+                    <div class="nav-indicator">
+                        <%= typeof lang !=='undefined' && lang==='en' ? 'PAGE' : 'صفحة' %> [<%= typeof currentPage
+                                !=='undefined' ? currentPage : 1 %>]
+                    </div>
+
+                    <% if (typeof items !=='undefined' && items.length>= 50) { %>
+                        <button data-page="<%= (typeof currentPage !== 'undefined' ? currentPage : 1) + 1 %>"
+                            onclick="const nextUrl = new URL(window.location); nextUrl.searchParams.set('page', this.dataset.page); window.location.href = nextUrl.toString();"
+                            class="nav-btn primary">
+                            <%= typeof lang !=='undefined' && lang==='en' ? 'NEXT' : 'التالي' %> <i
+                                    class="fas fa-arrow-right"></i>
+                        </button>
+                        <% } else { %>
+                            <button class="nav-btn disabled">
+                                <%= typeof lang !=='undefined' && lang==='en' ? 'NEXT' : 'التالي' %> <i
+                                        class="fas fa-arrow-right"></i>
+                            </button>
+                            <% } %>
+    </div>
+</div>

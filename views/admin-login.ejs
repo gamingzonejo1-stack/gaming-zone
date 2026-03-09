@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>"
+  dir="<%= typeof lang !== 'undefined' && lang === 'ar' ? 'rtl' : 'ltr' %>">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMIN CONTROL | Gaming Zone</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-deep: #030712;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --accent-1: #06b6d4;
+      --accent-2: #8b5cf6;
+      --accent-3: #f59e0b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --glow-cyan: rgba(6, 182, 212, 0.15);
+      --glow-purple: rgba(139, 92, 246, 0.15);
+    }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Inter', -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      color: var(--text-primary);
+    }
+
+    /* ═══════ Animated Background ═══════ */
+    .login-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(6, 182, 212, 0.06), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 92, 246, 0.05), transparent),
+        var(--bg-deep);
+      pointer-events: none;
+    }
+
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .scan-line {
+      position: fixed;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-1) 50%, transparent 100%);
+      opacity: 0.08;
+      z-index: 2;
+      animation: scanDown 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanDown {
+      0% {
+        top: -2px;
+      }
+
+      100% {
+        top: 100%;
+      }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 1;
+      animation: orbFloat 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(6, 182, 212, 0.07);
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 250px;
+      height: 250px;
+      background: rgba(139, 92, 246, 0.06);
+      bottom: 10%;
+      right: 10%;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: rgba(245, 158, 11, 0.04);
+      top: 60%;
+      left: 50%;
+      animation-delay: -14s;
+    }
+
+    @keyframes orbFloat {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      25% {
+        transform: translate(30px, -40px) scale(1.1);
+      }
+
+      50% {
+        transform: translate(-20px, 20px) scale(0.9);
+      }
+
+      75% {
+        transform: translate(15px, 35px) scale(1.05);
+      }
+    }
+
+    /* ═══════ Split Layout ═══════ */
+    .login-layout {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Left Panel — Brand Side */
+    .brand-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-panel::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2), transparent);
+    }
+
+    .brand-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      position: relative;
+      animation: iconPulse 4s ease-in-out infinite;
+    }
+
+    .brand-icon::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 30px;
+      background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      z-index: -1;
+      opacity: 0.3;
+      animation: borderSpin 6s linear infinite;
+    }
+
+    @keyframes borderSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes iconPulse {
+
+      0%,
+      100% {
+        /* shadow removed */
+      }
+
+      50% {
+        /* shadow removed */
+      }
+    }
+
+    .brand-icon i {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 50px;
+    }
+
+    /* Status badges on the left panel */
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .status-item:hover {
+      border-color: rgba(6, 182, 212, 0.15);
+      background: rgba(6, 182, 212, 0.03);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green {
+      background: #10b981;
+      /* shadow removed */
+    }
+
+    .dot-cyan {
+      background: #06b6d4;
+      /* shadow removed */
+    }
+
+    .dot-purple {
+      background: #8b5cf6;
+      /* shadow removed */
+    }
+
+    .status-text {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Right Panel — Form Side */
+    .form-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      animation: cardSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      margin-bottom: 40px;
+    }
+
+    .card-header .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-1);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .card-header .label i {
+      font-size: 0.65rem;
+    }
+
+    .card-header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-header p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Error message */
+    .error-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+      animation: shakeIn 0.4s ease;
+    }
+
+    @keyframes shakeIn {
+      0% {
+        transform: translateX(-10px);
+        opacity: 0;
+      }
+
+      25% {
+        transform: translateX(5px);
+      }
+
+      50% {
+        transform: translateX(-3px);
+      }
+
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .error-banner i {
+      color: #ef4444;
+      font-size: 1rem;
+    }
+
+    /* Form */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper i.field-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      z-index: 2;
+    }
+
+    [dir="rtl"] .input-wrapper i.field-icon {
+      left: auto;
+      right: 18px;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 16px 18px 16px 50px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+      outline: none;
+    }
+
+    [dir="rtl"] .input-wrapper input {
+      padding: 16px 50px 16px 18px;
+    }
+
+    .input-wrapper input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .input-wrapper input:focus {
+      border-color: rgba(6, 182, 212, 0.4);
+      background: rgba(6, 182, 212, 0.04);
+      /* shadow removed */
+    }
+
+    .input-wrapper input:focus~i.field-icon {
+      color: var(--accent-1);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      z-index: 2;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    [dir="rtl"] .toggle-pass {
+      right: auto;
+      left: 18px;
+    }
+
+    .toggle-pass:hover {
+      color: var(--accent-1);
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      position: relative;
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-1) 0%, #0891b2 100%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      /* shadow removed */
+    }
+
+    .submit-btn:hover::before {
+      opacity: 1;
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .login-footer {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .login-footer .version {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .login-footer .sep {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      margin: 16px auto;
+    }
+
+    .login-footer .copyright {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ═══════ Responsive ═══════ */
+    @media (max-width: 900px) {
+      .brand-panel {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 40px 24px;
+      }
+
+      .login-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-panel {
+        padding: 30px 20px;
+      }
+
+      .card-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Effects -->
+  <div class="login-backdrop"></div>
+  <div class="grid-pattern"></div>
+  <div class="scan-line"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="login-layout">
+    <!-- Left: Brand Panel -->
+    <div class="brand-panel">
+      <div class="brand-icon">
+        <i class="fas fa-gamepad"></i>
+      </div>
+      <div class="brand-title">
+        <%= typeof lang !=='undefined' && lang==='ar' ? 'جيمينج زون' : 'Gaming Zone' %>
+      </div>
+      <div class="brand-subtitle">
+        <%= typeof lang !=='undefined' && lang==='ar' ? 'مركز التحكم' : 'Control Center' %>
+      </div>
+
+      <div class="status-list">
+        <div class="status-item">
+          <span class="status-dot dot-green"></span>
+          <span class="status-text">
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'النظام متصل — جميع الخدمات تعمل'
+              : 'System Online — All Services Running' %>
+          </span>
+        </div>
+        <div class="status-item">
+          <span class="status-dot dot-cyan"></span>
+          <span class="status-text">
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'اتصال مشفر نشط' : 'Encrypted Connection Active' %>
+          </span>
+        </div>
+        <div class="status-item">
+          <span class="status-dot dot-purple"></span>
+          <span class="status-text">
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'مطلوب صلاحية المسؤول' : 'Admin Access Required' %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Login Form -->
+    <div class="form-panel">
+      <div class="login-card">
+        <div class="card-header">
+          <div class="label">
+            <i class="fas fa-shield-halved"></i>
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'دخول مقيد' : 'RESTRICTED ACCESS' %>
+          </div>
+          <h1>
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'مرحباً بك مجدداً' : 'Welcome Back' %>
+          </h1>
+          <p>
+            <%= typeof lang !=='undefined' && lang==='ar' ? 'قم بتسجيل الدخول إلى لوحة التحكم لإدارة متجرك.'
+              : 'Sign in to your admin dashboard to manage your store.' %>
+          </p>
+        </div>
+
+        <% if (typeof error !=='undefined' && error) { %>
+          <div class="error-banner">
+            <i class="fas fa-circle-exclamation"></i>
+            <span>
+              <%= error %>
+            </span>
+          </div>
+          <% } %>
+
+            <form action="/admin/login" method="POST" class="login-form">
+              <div class="input-wrapper">
+                <i class="fas fa-user field-icon"></i>
+                <input type="text" name="username"
+                  placeholder="<%= typeof lang !== 'undefined' && lang === 'ar' ? 'اسم المستخدم' : 'Username' %>"
+                  required autofocus autocomplete="username">
+              </div>
+
+              <div class="input-wrapper">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="adminPass" name="password"
+                  placeholder="<%= typeof lang !== 'undefined' && lang === 'ar' ? 'كلمة المرور' : 'Password' %>"
+                  required autocomplete="current-password">
+                <button type="button" class="toggle-pass" onclick="togglePass()" aria-label="Toggle password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-arrow-right-to-bracket" style="margin-inline-end: 8px;"></i>
+                <%= typeof lang !=='undefined' && lang==='ar' ? 'تسجيل الدخول' : 'Sign In' %>
+              </button>
+            </form>
+
+            <div class="login-footer">
+              <div class="sep"></div>
+              <div class="version">
+                <%= typeof lang !=='undefined' && lang==='ar' ? 'جيمينج زون أدمن v3.0' : 'Gaming Zone Admin v3.0' %>
+              </div>
+              <div class="sep"></div>
+              <div class="copyright">&copy; <%= new Date().getFullYear() %>
+                  <%= typeof lang !=='undefined' && lang==='ar' ? 'جميع الحقوق محفوظة' : 'All rights reserved' %>
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePass() {
+      const p = document.getElementById('adminPass');
+      const btn = event.currentTarget;
+      const icon = btn.querySelector('i');
+      if (p.type === 'password') {
+        p.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+        btn.style.color = 'var(--accent-1)';
+      } else {
+        p.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+        btn.style.color = 'var(--text-muted)';
+      }
+    }
+  </script>
+</body>
+
+</html>

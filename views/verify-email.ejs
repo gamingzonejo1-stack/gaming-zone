@@ -1,0 +1,34 @@
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <h1 class="auth-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verify Email' : 'التحقق من البريد الإلكتروني' %></h1>
+      
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="error-message"><%= error %></div>
+      <% } %>
+
+      <p class="verify-info">
+        <%= typeof lang !== 'undefined' && lang === 'en' 
+          ? `We've sent a verification code to ${typeof email !== 'undefined' ? email : 'your email'}. Please check your inbox.`
+          : `تم إرسال كود التحقق إلى ${typeof email !== 'undefined' ? email : 'بريدك الإلكتروني'}. يرجى التحقق من صندوق الوارد.` %>
+      </p>
+
+      <div class="verify-form-container">
+        <form action="/verify-email" method="POST" class="auth-form">
+          <div class="form-group">
+            <label for="code"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verification Code' : 'كود التحقق' %></label>
+            <input type="text" id="code" name="code" required placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Enter 6-digit code' : 'أدخل الكود المكون من 6 أرقام' %>" maxlength="6" pattern="[0-9]{6}" class="verify-input">
+          </div>
+          
+          <button type="submit" class="btn-primary btn-verify"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Verify' : 'تحقق' %></button>
+        </form>
+        
+        <a href="/edit-email" class="btn-edit-email"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Edit Email' : 'تعديل البريد الإلكتروني' %></a>
+        
+        <form action="/resend-code" method="POST" class="resend-form">
+          <button type="submit" class="btn-secondary btn-resend"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Resend Code' : 'إعادة إرسال الكود' %></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,755 @@
+<link rel="stylesheet" href="/premium-ui.css">
+<link rel="stylesheet" href="/account.css">
+
+<!-- Google Fonts for Clean Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<section class="cp-dashboard-page current-page-content animate-fade-in">
+    <div class="cp-container">
+
+        <!-- Modern Header -->
+        <header class="cp-header">
+            <div class="cp-user-profile">
+                <div class="cp-avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <div class="cp-user-info">
+                    <h1 class="cp-title">
+                        <%= lang==='en' ? 'Welcome,' : 'مرحباً،' %>
+                            <%= user.name %>
+                    </h1>
+                    <p class="cp-subtitle">
+                        <%= user.email %>
+                    </p>
+                </div>
+            </div>
+            <div class="cp-header-actions">
+                <a href="/logout" class="cp-logout-btn-premium">
+                    <div class="logout-btn-inner">
+                        <i class="fas fa-power-off"></i>
+                        <span>
+                            <%= lang==='en' ? 'TERMINATE SESSION' : 'إنهاء الجلسة' %>
+                        </span>
+                    </div>
+                    <div class="logout-btn-bg"></div>
+                </a>
+            </div>
+        </header>
+
+        <div class="cp-layout">
+
+            <!-- Sidebar Navigation -->
+            <aside class="cp-sidebar">
+                <nav class="cp-nav" id="cp-tab-list" role="tablist">
+                    <button class="cp-nav-item active" id="tab-overview" data-target="pane-overview" type="button"
+                        role="tab" aria-controls="pane-overview" aria-selected="true">
+                        <i class="fas fa-layer-group"></i>
+                        <span>
+                            <%= lang==='en' ? 'Overview' : 'نظرة عامة' %>
+                        </span>
+                    </button>
+                    <button class="cp-nav-item" id="tab-orders" data-target="pane-orders" type="button" role="tab"
+                        aria-controls="pane-orders" aria-selected="false">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>
+                            <%= lang==='en' ? 'Order History' : 'سجل الطلبات' %>
+                        </span>
+                    </button>
+                    <button class="cp-nav-item" id="tab-wallet" data-target="pane-wallet" type="button" role="tab"
+                        aria-controls="pane-wallet" aria-selected="false">
+                        <i class="fas fa-wallet"></i>
+                        <span>
+                            <%= lang==='en' ? 'Wallet' : 'المحفظة' %>
+                        </span>
+                    </button>
+                    <button class="cp-nav-item" id="tab-security" data-target="pane-security" type="button" role="tab"
+                        aria-controls="pane-security" aria-selected="false">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>
+                            <%= lang==='en' ? 'Security' : 'الأمان' %>
+                        </span>
+                    </button>
+                    <button class="cp-nav-item" id="tab-settings" data-target="pane-settings" type="button" role="tab"
+                        aria-controls="pane-settings" aria-selected="false">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>
+                            <%= lang==='en' ? 'Settings' : 'الإعدادات' %>
+                        </span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="cp-content" id="cp-tab-content">
+
+                <!-- OVERVIEW PANE -->
+                <div class="cp-tab-pane active show" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview"
+                    style="display: block; opacity: 1;">
+
+                    <div class="cp-stats-grid mb-5">
+                        <div class="cp-stat-card">
+                            <div class="cp-stat-icon bg-blue-soft text-blue">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="cp-stat-details">
+                                <p class="cp-stat-label">
+                                    <%= lang==='en' ? 'Available Balance' : 'الرصيد المتاح' %>
+                                </p>
+                                <h3 class="cp-stat-value">
+                                    <%= walletBalance %> <span class="cp-currency">JD</span>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="cp-stat-card">
+                            <div class="cp-stat-icon bg-indigo-soft text-indigo">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="cp-stat-details">
+                                <p class="cp-stat-label">
+                                    <%= lang==='en' ? 'Total Orders' : 'إجمالي الطلبات' %>
+                                </p>
+                                <h3 class="cp-stat-value">
+                                    <%= orderCount %>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cp-card">
+                        <div class="cp-card-header">
+                            <h2 class="cp-card-title">
+                                <%= lang==='en' ? 'Recent Activity' : 'النشاط الأخير' %>
+                            </h2>
+                            <button class="cp-btn-link" onclick="document.getElementById('tab-orders').click()">
+                                <%= lang==='en' ? 'View all' : 'عرض الكل' %>
+                            </button>
+                        </div>
+                        <div class="cp-card-body p-0">
+                            <% if (locals.orders && orders.length> 0) { %>
+                                <div class="cp-table-responsive">
+                                    <table class="cp-table">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    <%= lang==='en' ? 'Order ID' : 'رقم الطلب' %>
+                                                </th>
+                                                <th>
+                                                    <%= lang==='en' ? 'Date' : 'التاريخ' %>
+                                                </th>
+                                                <th>
+                                                    <%= lang==='en' ? 'Amount' : 'المبلغ' %>
+                                                </th>
+                                                <th>
+                                                    <%= lang==='en' ? 'Status' : 'الحالة' %>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% orders.slice(0, 3).forEach(order=> { %>
+                                                <tr>
+                                                    <td class="fw-medium text-white">#<%= order.id %>
+                                                    </td>
+                                                    <td class="text-slate-400">
+                                                        <%= new Date(order.created_at).toLocaleDateString() %>
+                                                    </td>
+                                                    <td class="fw-medium text-white">
+                                                        <%= order.total_jd %> JD
+                                                    </td>
+                                                    <td>
+                                                        <span
+                                                            class="cp-badge <%= order.status === 'Completed' ? 'cp-badge-success' : 'cp-badge-primary' %>">
+                                                            <%= order.status || (lang==='en' ? 'Completed' : 'مكتمل' )
+                                                                %>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <% }); %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <% } else { %>
+                                    <div class="cp-empty-state">
+                                        <div class="cp-empty-icon"><i class="fas fa-receipt"></i></div>
+                                        <h4>
+                                            <%= lang==='en' ? 'No recent activity' : 'لا يوجد نشاط حديث' %>
+                                        </h4>
+                                        <p>
+                                            <%= lang==='en' ? 'Your latest orders and transactions will appear here.'
+                                                : 'ستظهر أحدث طلباتك ومعاملاتك هنا.' %>
+                                        </p>
+                                    </div>
+                                    <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORDERS PANE -->
+                <div class="cp-tab-pane" id="pane-orders" role="tabpanel" aria-labelledby="tab-orders">
+                    <div class="cp-card">
+                        <div class="cp-card-header">
+                            <h2 class="cp-card-title">
+                                <%= lang==='en' ? 'Order History' : 'سجل الطلبات' %>
+                            </h2>
+                            <a href="/my-orders" class="cp-btn cp-btn-outline">
+                                <%= lang==='en' ? 'Detailed View' : 'عرض تفصيلي' %>
+                            </a>
+                        </div>
+                        <div class="cp-card-body p-0">
+                            <% if (locals.orders && orders.length> 0) { %>
+                                <div class="cp-list-group">
+                                    <% orders.forEach(order=> { %>
+                                        <div class="cp-list-item">
+                                            <div class="cp-list-item-content">
+                                                <div class="cp-icon-circle bg-slate-800"><i
+                                                        class="fas fa-box text-slate-300"></i></div>
+                                                <div>
+                                                    <h5 class="text-white fw-medium mb-1">
+                                                        <%= lang==='en' ? 'Order' : 'طلب' %> #<%= order.id %>
+                                                    </h5>
+                                                    <p class="text-slate-400 text-sm mb-0">
+                                                        <%= new Date(order.created_at).toLocaleString() %>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="cp-list-item-action text-end">
+                                                <div class="text-white fw-semibold mb-1">
+                                                    <%= order.total_jd %> JD
+                                                </div>
+                                                <span class="cp-badge cp-badge-success">
+                                                    <%= order.status || 'Success' %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <% }); %>
+                                </div>
+                                <% } else { %>
+                                    <div class="cp-empty-state py-5">
+                                        <div class="cp-empty-icon"><i class="fas fa-history"></i></div>
+                                        <h4>
+                                            <%= lang==='en' ? 'No orders yet' : 'ليس لديك طلبات بعد' %>
+                                        </h4>
+                                        <a href="/products" class="cp-btn cp-btn-primary mt-3">
+                                            <%= lang==='en' ? 'Browse Products' : 'تصفح المنتجات' %>
+                                        </a>
+                                    </div>
+                                    <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WALLET PANE -->
+                <div class="cp-tab-pane" id="pane-wallet" role="tabpanel" aria-labelledby="tab-wallet">
+                    <div class="cp-section-header mb-6">
+                        <h2 class="cp-section-title">
+                            <%= lang==='en' ? 'Digital Wallet' : 'المحفظة الرقمية' %>
+                        </h2>
+                        <p class="text-slate-400">
+                            <%= lang==='en' ? 'Manage your store credit and fast-track your future deployments.'
+                                : 'إدارة رصيد المتجر وتسريع طلباتك المستقبلية.' %>
+                        </p>
+                    </div>
+
+                    <div class="wallet-nexus-container" style="margin-bottom: 30px;">
+                        <div class="nexus-card-premium">
+                            <!-- Holographic Overlay Effects -->
+                            <div class="nexus-holo-glare"></div>
+                            <div class="nexus-card-gz-logo">
+                                <span class="gz-logo-text">GZ</span>
+                                <div class="gz-logo-glow"></div>
+                            </div>
+                            <i class="fas fa-wifi nexus-contactless"></i>
+
+                            <div class="nexus-card-content">
+                                <div class="nexus-balance-label">
+                                    <%= lang==='en' ? 'AVAILABLE CREDITS' : 'الرصيد المتاح' %>
+                                </div>
+                                <div class="nexus-balance-value text-glow">
+                                    <%= (Number(walletBalance) || 0).toFixed(2) %> <span
+                                            class="nexus-currency">JD</span>
+                                </div>
+
+                                <div class="nexus-card-footer mt-10 flex justify-between items-end">
+                                    <div class="nexus-user-info">
+                                        <div class="nexus-label">
+                                            <%= lang==='en' ? 'OPERATIVE' : 'العميل' %>
+                                        </div>
+                                        <div class="nexus-value">
+                                            <%= user.name %>
+                                        </div>
+                                    </div>
+                                    <div class="nexus-brand"
+                                        style="display: flex; flex-direction: column; align-items: flex-end;">
+                                        <span class="gz-card-brand">GZ</span>
+                                        <span
+                                            style="font-size: 0.55rem; letter-spacing: 2px; opacity: 0.5; font-weight: 600;">SECURE
+                                            WALLET</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: rgba(15,23,42,0.6); border: 1px solid rgba(6,182,212,0.12); border-left: 4px solid #06b6d4; border-radius: 16px; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 220px;">
+                            <h3
+                                style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; color: #f1f5f9; margin: 0 0 8px 0; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-bolt" style="color: #eab308;"></i>
+                                <%= lang==='en' ? 'Instant Top-Up' : 'شحن فوري' %>
+                            </h3>
+                            <p
+                                style="font-family: 'Inter', sans-serif; color: #64748b; font-size: 0.88rem; margin: 0; line-height: 1.6;">
+                                <%= lang==='en'
+                                    ? 'Add funds to your secure wallet for 1-click checkouts and exclusive digital asset acquisitions.'
+                                    : 'أضف رصيداً لمحفظتك الآمنة لإتمام الدفع بنقرة واحدة والحصول على أصول رقمية حصرية.'
+                                    %>
+                            </p>
+                        </div>
+                        <a href="/wallet/topup"
+                            style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.88rem; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 12px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; /* shadow removed */ white-space: nowrap;">
+                            <i class="fas fa-plus-circle"></i>
+                            <%= lang==='en' ? 'ADD FUNDS' : 'إضافة رصيد' %>
+                        </a>
+                    </div>
+                </div>
+
+                <style>
+                    /* Nexus Wallet Card UI */
+                    .wallet-nexus-container {
+                        perspective: 1000px;
+                        max-width: 500px;
+                    }
+
+                    .nexus-card-premium {
+                        position: relative;
+                        width: 100%;
+                        aspect-ratio: 1.586 / 1;
+                        border-radius: 20px;
+                        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(6, 182, 212, 0.2) 50%, rgba(15, 23, 42, 0.95));
+                        border: 1px solid rgba(6, 182, 212, 0.3);
+                        /* shadow removed */
+                        padding: 30px;
+                        overflow: hidden;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+                        cursor: default;
+                    }
+
+                    .nexus-card-premium:hover {
+                        transform: translateY(-10px) rotateX(5deg) scale(1.02);
+                        /* shadow removed */
+                        border-color: rgba(6, 182, 212, 0.5);
+                    }
+
+                    .nexus-holo-glare {
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 50%;
+                        height: 100%;
+                        background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1) 50%, transparent);
+                        transform: skewX(-20deg);
+                        animation: holoGlare 6s infinite;
+                        pointer-events: none;
+                    }
+
+                    @keyframes holoGlare {
+                        0% {
+                            left: -100%;
+                        }
+
+                        20%,
+                        100% {
+                            left: 200%;
+                        }
+                    }
+
+                    .nexus-chip {
+                        position: absolute;
+                        top: 40px;
+                        right: 40px;
+                        font-size: 2.5rem;
+                        color: #eab308;
+                        filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.3));
+                        opacity: 0.9;
+                    }
+
+                    .nexus-contactless {
+                        position: absolute;
+                        top: 45px;
+                        right: 100px;
+                        font-size: 1.5rem;
+                        color: rgba(255, 255, 255, 0.4);
+                        transform: rotate(90deg);
+                    }
+
+                    .nexus-card-content {
+                        position: relative;
+                        z-index: 2;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: flex-end;
+                    }
+
+                    .nexus-balance-label {
+                        font-size: 0.75rem;
+                        letter-spacing: 3px;
+                        color: rgba(255, 255, 255, 0.5);
+                        margin-bottom: 5px;
+                    }
+
+                    [dir="rtl"] .nexus-balance-label {
+                        letter-spacing: 1px;
+                    }
+
+                    .nexus-balance-value {
+                        font-size: 3.5rem;
+                        font-weight: 900;
+                        line-height: 1;
+                        color: #fff;
+                        font-family: 'Rajdhani', sans-serif;
+                    }
+
+                    .nexus-currency {
+                        font-size: 1.2rem;
+                        color: var(--accent-cyan);
+                        vertical-align: super;
+                    }
+
+                    .nexus-label {
+                        font-size: 0.6rem;
+                        color: rgba(255, 255, 255, 0.4);
+                        text-transform: uppercase;
+                        letter-spacing: 2px;
+                    }
+
+                    .nexus-value {
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                        color: #fff;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                    }
+
+                    .nexus-brand {
+                        font-weight: 800;
+                        letter-spacing: 1px;
+                        color: rgba(255, 255, 255, 0.9);
+                        font-size: 1rem;
+                    }
+
+                    .gz-card-brand {
+                        font-family: 'Outfit', sans-serif;
+                        font-weight: 950;
+                        font-size: 1.4rem;
+                        color: #06b6d4;
+                        letter-spacing: 3px;
+                        line-height: 1;
+                        text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+                    }
+
+                    /* GZ Logo Style for Card */
+                    .nexus-card-gz-logo {
+                        position: absolute;
+                        top: 35px;
+                        right: 35px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .gz-logo-text {
+                        font-family: 'Outfit', sans-serif;
+                        font-weight: 950;
+                        font-size: 3rem;
+                        background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
+                        -webkit-background-clip: text;
+                        background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.6));
+                        line-height: 1;
+                        letter-spacing: -2px;
+                        position: relative;
+                    }
+
+                    .gz-logo-text::after {
+                        content: 'GZ';
+                        position: absolute;
+                        top: 3px;
+                        left: 3px;
+                        z-index: -1;
+                        background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+                        -webkit-background-clip: text;
+                        background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        opacity: 0.4;
+                    }
+
+                    .gz-logo-glow {
+                        position: absolute;
+                        width: 120%;
+                        height: 120%;
+                        background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+                        z-index: -1;
+                        filter: blur(10px);
+                    }
+
+                    /* Premium Logout Button */
+                    .cp-logout-btn-premium {
+                        position: relative;
+                        display: inline-block;
+                        padding: 1px;
+                        border-radius: 12px;
+                        background: linear-gradient(135deg, rgba(239, 68, 68, 0.5), rgba(239, 68, 68, 0.1));
+                        text-decoration: none;
+                        overflow: hidden;
+                        transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+                    }
+
+                    .logout-btn-inner {
+                        position: relative;
+                        z-index: 2;
+                        padding: 10px 20px;
+                        background: #0f172a;
+                        border-radius: 11px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        color: #ef4444;
+                        font-family: 'Outfit', sans-serif;
+                        font-weight: 800;
+                        font-size: 0.8rem;
+                        letter-spacing: 1px;
+                        transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+                    }
+
+                    .logout-btn-bg {
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.2), transparent);
+                        transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+                    }
+
+                    .cp-logout-btn-premium:hover {
+                        transform: translateY(-2px);
+                        background: linear-gradient(135deg, #ef4444, #b91c1c);
+                        /* shadow removed */
+                    }
+
+                    .cp-logout-btn-premium:hover .logout-btn-inner {
+                        background: transparent;
+                        color: #fff;
+                    }
+
+                    .cp-logout-btn-premium:hover .logout-btn-bg {
+                        left: 100%;
+                    }
+                </style>
+
+                <!-- SECURITY PANE -->
+                <div class="cp-tab-pane" id="pane-security" role="tabpanel" aria-labelledby="tab-security">
+                    <h2 class="cp-section-title mb-4">
+                        <%= lang==='en' ? 'Security Settings' : 'إعدادات الأمان' %>
+                    </h2>
+
+                    <div class="cp-grid-2 mb-4">
+                        <div class="cp-card mb-4 h-100">
+                            <div class="cp-card-body">
+                                <h3 class="cp-card-title mb-4">
+                                    <%= lang==='en' ? 'Password Details' : 'تفاصيل كلمة المرور' %>
+                                </h3>
+                                <a href="/account/change-password"
+                                    class="cp-btn cp-btn-outline w-100 justify-content-center">
+                                    <i class="fas fa-key me-2"></i>
+                                    <%= lang==='en' ? 'Change Password' : 'تغيير كلمة المرور' %>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="cp-card mb-4 h-100">
+                            <div class="cp-card-body">
+                                <h3 class="cp-card-title mb-4">
+                                    <%= lang==='en' ? 'Two-Factor Authentication' : 'المصادقة الثنائية' %>
+                                </h3>
+                                <div
+                                    class="cp-alert <%= user.two_factor_enabled ? 'cp-alert-success' : 'cp-alert-warning' %> mb-4">
+                                    <i
+                                        class="fas <%= user.two_factor_enabled ? 'fa-shield-check' : 'fa-exclamation-triangle' %>"></i>
+                                    <p class="mb-0">
+                                        <%= user.two_factor_enabled ? (lang==='en'
+                                            ? 'Two-factor authentication is currently ON. Your account has an extra layer of security.'
+                                            : 'المصادقة الثنائية قيد التشغيل حالياً. حسابك يتمتع بطبقة أمان إضافية.' ) :
+                                            (lang==='en'
+                                            ? 'Two-factor authentication is currently OFF. Enable it for enhanced security.'
+                                            : 'المصادقة الثنائية متوقفة حالياً. قم بتفعيلها لتعزيز الأمان.' ) %>
+                                    </p>
+
+                                    <div class="cp-toggle-row mt-3">
+                                        <div>
+                                            <span class="fw-medium text-white d-block mb-1">
+                                                <%= lang==='en' ? 'Status' : 'الحالة' %>
+                                            </span>
+                                            <span
+                                                class="cp-status-text <%= user.two_factor_enabled ? 'text-emerald' : 'text-slate-500' %>">
+                                                <%= user.two_factor_enabled ? (lang==='en' ? 'Active' : 'نشط' ) :
+                                                    (lang==='en' ? 'Inactive' : 'غير نشط' ) %>
+                                            </span>
+                                        </div>
+                                        <label class="cp-switch">
+                                            <input type="checkbox" <%=user.two_factor_enabled ? 'checked' : '' %>
+                                            onchange="window.location.href='/account/toggle-2fa'">
+                                            <span class="cp-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS PANE -->
+                <div class="cp-tab-pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings">
+                    <h2 class="cp-section-title mb-4">
+                        <%= lang==='en' ? 'Profile Management' : 'إدارة الملف الشخصي' %>
+                    </h2>
+
+                    <div class="cp-card mb-4">
+                        <div class="cp-card-body">
+                            <h3 class="cp-card-title mb-4">
+                                <%= lang==='en' ? 'Personal Information' : 'المعلومات الشخصية' %>
+                            </h3>
+                            <form action="/account/update-name" method="POST">
+                                <div class="cp-form-group mb-4">
+                                    <label class="cp-label">
+                                        <%= lang==='en' ? 'Full Name' : 'الاسم الكامل' %>
+                                    </label>
+                                    <div class="cp-input-group">
+                                        <input type="text" name="name" class="cp-input" value="<%= user.name %>"
+                                            required>
+                                        <button class="cp-btn cp-btn-primary" type="submit">
+                                            <%= lang==='en' ? 'Save Changes' : 'حفظ التغييرات' %>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <hr class="cp-divider my-4">
+
+                            <div class="cp-form-group">
+                                <label class="cp-label">
+                                    <%= lang==='en' ? 'Email Address' : 'البريد الإلكتروني' %>
+                                </label>
+                                <div class="cp-readonly-field">
+                                    <div class="cp-field-data">
+                                        <span class="text-white">
+                                            <%= user.email %>
+                                        </span>
+                                        <span class="cp-badge cp-badge-success cp-badge-sm ms-2">
+                                            <%= lang==='en' ? 'Verified' : 'موثق' %>
+                                        </span>
+                                    </div>
+                                    <a href="/account/change-email" class="cp-btn cp-btn-ghost cp-btn-sm">
+                                        <%= lang==='en' ? 'Change' : 'تغيير' %>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cp-card border-danger-subtle bg-danger-subtle">
+                        <div class="cp-card-body">
+                            <h3 class="cp-card-title text-red-400 mb-2">
+                                <%= lang==='en' ? 'Danger Zone' : 'منطقة الخطر' %>
+                            </h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                <%= lang==='en' ? 'Permanently delete your account and all associated data.'
+                                    : 'حذف حسابك وجميع البيانات المرتبطة به نهائياً.' %>
+                            </p>
+                            <button class="cp-btn cp-btn-danger"
+                                onclick="if(confirm(`<%= lang === 'en' ? 'Are you absolutely sure you want to permanently delete your account?' : 'هل أنت متأكد تماماً من رغبتك في حذف حسابك نهائياً؟' %>`)) window.location.href='/account/delete'">
+                                <%= lang==='en' ? 'Delete Account' : 'حذف الحساب' %>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+</section>
+
+<!-- Unified Premium Tab Controller -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Tab Switching Logic
+        const tabButtons = document.querySelectorAll('.cp-nav-item');
+        const tabPanes = document.querySelectorAll('.cp-tab-pane');
+
+        // Make sure 'Overview' is active by default on load
+        let hasActive = false;
+        tabButtons.forEach(btn => {
+            if (btn.classList.contains('active')) hasActive = true;
+        });
+
+        if (!hasActive && tabButtons.length > 0) {
+            tabButtons[0].classList.add('active');
+            const targetId = tabButtons[0].getAttribute('data-target');
+            const targetPane = document.getElementById(targetId);
+            if (targetPane) {
+                targetPane.style.display = 'block';
+                targetPane.style.opacity = '1';
+                setTimeout(() => { targetPane.style.opacity = '1'; }, 50);
+            }
+        }
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // 1. Remove active state from all buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+
+                // 2. Add active state to clicked button
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+
+                // 3. Hide all panes aggressively
+                const targetId = this.getAttribute('data-target');
+                tabPanes.forEach(pane => {
+                    pane.style.display = 'none';
+                    pane.style.opacity = '0';
+                });
+
+                // 4. Show target pane aggressively
+                const targetPane = document.getElementById(targetId);
+                if (targetPane) {
+                    targetPane.style.display = 'block';
+
+                    // Small delay to allow CSS transition
+                    setTimeout(() => {
+                        targetPane.style.opacity = '1';
+                        targetPane.classList.add('show');
+                    }, 50);
+                }
+            });
+        });
+    });
+
+    // Helper for 'View all' links to switch tabs programmatically
+    function switchAccountTab(tabButtonId) {
+        const btn = document.getElementById(tabButtonId);
+        if (btn) btn.click();
+        window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+</script>

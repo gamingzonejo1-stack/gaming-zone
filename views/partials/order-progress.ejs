@@ -1,0 +1,39 @@
+<% 
+  // Map existing statuses to 3 steps: Submitted, Preparing, Delivered
+  const statusLower = typeof status !== 'undefined' ? status.toLowerCase() : 'new';
+  let stepIndex = 0; // Default to step 0 (Submitted)
+  const isSkeleton = typeof status === 'undefined' || !status;
+  
+  // Determine which step based on status
+  if (!isSkeleton) {
+    if (statusLower.includes('new') || statusLower.includes('submitted') || statusLower.includes('created') || statusLower.includes('unpaid')) {
+      stepIndex = 0; // Submitted
+    } else if (statusLower.includes('processing') || statusLower.includes('preparing') || statusLower.includes('2fa') || statusLower.includes('paid')) {
+      stepIndex = 1; // Preparing
+    } else if (statusLower.includes('delivered') || statusLower.includes('done') || statusLower.includes('completed') || statusLower.includes('closed')) {
+      stepIndex = 2; // Delivered
+    }
+  }
+  
+  const steps = typeof lang !== 'undefined' && lang === 'en' 
+    ? ['Submitted', 'Preparing', 'Delivered']
+    : ['تم الإرسال', 'قيد التحضير', 'تم التسليم'];
+%>
+<div class="order-progress <%= isSkeleton ? 'is-skeleton' : '' %>">
+  <div class="progress-timeline">
+    <% for (let i = 0; i < 3; i++) { %>
+      <div class="timeline-step">
+        <div class="timeline-circle <%= i < stepIndex ? 'completed' : (i === stepIndex ? 'current' : 'pending') %>"></div>
+      </div>
+      <% if (i < 2) { %>
+        <div class="timeline-connector <%= i < stepIndex ? 'completed' : 'pending' %>"></div>
+      <% } %>
+    <% } %>
+  </div>
+  <div class="progress-labels">
+    <% steps.forEach((stepLabel, idx) => { %>
+      <span class="progress-label <%= idx < stepIndex ? 'completed' : (idx === stepIndex ? 'current' : 'pending') %>"><%= stepLabel %></span>
+    <% }); %>
+  </div>
+</div>
+

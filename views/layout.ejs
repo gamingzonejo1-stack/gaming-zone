@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'ar' %>"
+  dir="<%= typeof lang !== 'undefined' && lang === 'en' ? 'ltr' : 'rtl' %>">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= typeof title !=='undefined' ? title : (typeof lang !=='undefined' && lang==='en' ? 'Gaming Zone' : 'جيمنج زون' )
+      %>
+  </title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Cairo:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="/style.css?v=overhaul_v4">
+  <!-- Design Tokens & Visual Foundation -->
+  <link rel="stylesheet" href="/design-tokens.css?v=2">
+  <link rel="stylesheet" href="/visual-effects.css?v=2">
+  <link rel="stylesheet" href="/animations.css?v=2">
+  <link rel="stylesheet" href="/micro-interactions.css?v=2">
+  <!-- UI Components -->
+  <link rel="stylesheet" href="/premium-ui.css?v=3">
+  <link rel="stylesheet" href="/icons.css?v=2">
+  <!-- Homepage Hero & Features -->
+  <link rel="stylesheet" href="/liquid-crystal.css?v=2">
+  <link rel="stylesheet" href="/gz-logo-animation.css?v=2">
+  <link rel="stylesheet" href="/nexus-hero.css?v=2">
+  <link rel="stylesheet" href="/neural-flux.css?v=2">
+  <!-- Product & Page Styles -->
+  <link rel="stylesheet" href="/product-cards.css?v=2">
+  <link rel="stylesheet" href="/product-detail.css?v=2">
+  <link rel="stylesheet" href="/products-overhaul.css?v=2">
+  <link rel="stylesheet" href="/auth-cyber.css?v=2">
+  <link rel="stylesheet" href="/account.css?v=2">
+  <link rel="stylesheet" href="/promo-styles.css?v=2">
+  <!-- Conditionally load only needed CSS -->
+  <% if (typeof view !=='undefined' ) { %>
+    <link rel="stylesheet" href="/admin-premium.css?v=2.0">
+    <% } %>
+      <% if (typeof loadCheckoutCSS !=='undefined' && loadCheckoutCSS) { %>
+        <link rel="stylesheet" href="/checkout.css?v=liquid_chrome_v2">
+        <% } %>
+
+          <!-- Navbar-specific inline critical styles for speed -->
+          <style>
+            /* ═══════ NEW NAVBAR — "Horizon" ═══════ */
+            .hz-navbar {
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              z-index: 1000;
+              height: 70px;
+              display: flex;
+              align-items: center;
+              padding: 0 30px;
+              background: rgba(3, 7, 18, 0.75);
+              backdrop-filter: blur(20px) saturate(1.2);
+              -webkit-backdrop-filter: blur(20px) saturate(1.2);
+              border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+
+            .hz-navbar.scrolled {
+              background: rgba(3, 7, 18, 0.92);
+              /* shadow removed */
+              border-bottom-color: rgba(6, 182, 212, 0.08);
+            }
+
+            .hz-inner {
+              display: flex;
+              align-items: center;
+              width: 100%;
+              max-width: 1400px;
+              margin: 0 auto;
+              gap: 20px;
+            }
+
+            /* Logo */
+            .hz-logo a {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              text-decoration: none;
+              flex-shrink: 0;
+            }
+
+            .hz-logo img {
+              height: 34px;
+              width: auto;
+              border-radius: 6px;
+            }
+
+            .hz-logo .logo-name {
+              font-family: var(--font-heading);
+              font-weight: 800;
+              font-size: 1.1rem;
+              letter-spacing: 1px;
+              background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              white-space: nowrap;
+            }
+
+            /* Nav Links */
+            .hz-links {
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              list-style: none;
+              margin: 0 auto;
+              padding: 0;
+            }
+
+            .hz-links a {
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              padding: 8px 16px;
+              border-radius: 10px;
+              font-size: 0.88rem;
+              font-weight: 500;
+              color: rgba(255, 255, 255, 0.6);
+              text-decoration: none;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+              white-space: nowrap;
+            }
+
+            .hz-links a i {
+              font-size: 0.85rem;
+              opacity: 0.5;
+              transition: opacity 0.3s;
+            }
+
+            .hz-links a:hover {
+              color: #fff;
+              background: rgba(255, 255, 255, 0.05);
+            }
+
+            .hz-links a:hover i {
+              opacity: 1;
+              color: var(--accent-cyan, #06b6d4);
+            }
+
+            /* Right Actions */
+            .hz-actions {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-shrink: 0;
+            }
+
+            /* Premium Language Switcher Ultimate */
+            .hz-lang-ultimate {
+              display: flex;
+              align-items: center;
+              background: rgba(255, 255, 255, 0.03);
+              /* blur removed for perf */
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              border-radius: 14px;
+              padding: 4px;
+              gap: 4px;
+            }
+
+            .lang-node {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 32px;
+              height: 32px;
+              border-radius: 10px;
+              text-decoration: none;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+              position: relative;
+              overflow: hidden;
+            }
+
+            .lang-text {
+              font-size: 0.65rem;
+              font-weight: 800;
+              color: rgba(255, 255, 255, 0.4);
+              letter-spacing: 0.5px;
+              z-index: 2;
+            }
+
+            .lang-node.active {
+              background: rgba(6, 182, 212, 0.15);
+              /* shadow removed */
+            }
+
+            .lang-node.active .lang-text {
+              color: #06b6d4;
+              text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+            }
+
+            .lang-node:hover:not(.active) {
+              background: rgba(255, 255, 255, 0.05);
+            }
+
+            .lang-node:hover:not(.active) .lang-text {
+              color: rgba(255, 255, 255, 0.8);
+            }
+
+            .lang-divider {
+              width: 1px;
+              height: 12px;
+              background: rgba(255, 255, 255, 0.1);
+            }
+
+            /* Cart Button */
+            .hz-cart {
+              position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 40px;
+              height: 40px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              color: rgba(255, 255, 255, 0.6);
+              text-decoration: none;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+              font-size: 1rem;
+            }
+
+            .hz-cart:hover {
+              background: rgba(6, 182, 212, 0.1);
+              border-color: rgba(6, 182, 212, 0.2);
+              color: #06b6d4;
+            }
+
+            .hz-cart-badge {
+              position: absolute;
+              top: -4px;
+              right: -4px;
+              min-width: 18px;
+              height: 18px;
+              padding: 0 5px;
+              border-radius: 100px;
+              background: linear-gradient(135deg, #06b6d4, #0891b2);
+              color: #fff;
+              font-size: 0.65rem;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              line-height: 1;
+              /* shadow removed */
+            }
+
+            [dir="rtl"] .hz-cart-badge {
+              right: auto;
+              left: -4px;
+            }
+
+            /* Ultimate Auth Buttons */
+            .hz-auth-group {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+
+            .hz-btn-ultimate {
+              position: relative;
+              padding: 10px 24px;
+              border-radius: 12px;
+              font-size: 0.75rem;
+              font-weight: 800;
+              letter-spacing: 1.5px;
+              text-decoration: none;
+              text-transform: uppercase;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              border: 1px solid transparent;
+            }
+
+            .hz-btn-ultimate.outline {
+              background: rgba(255, 255, 255, 0.02);
+              border-color: rgba(255, 255, 255, 0.08);
+              color: rgba(255, 255, 255, 0.7);
+            }
+
+            .hz-btn-ultimate.solid {
+              background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+              color: #fff;
+              /* shadow removed */
+            }
+
+            .hz-btn-ultimate.logout {
+              width: 40px;
+              height: 40px;
+              padding: 0;
+              border-radius: 12px;
+              background: rgba(239, 68, 68, 0.05);
+              border-color: rgba(239, 68, 68, 0.1);
+              color: #ef4444;
+            }
+
+            .hz-btn-ultimate:hover {
+              transform: translateY(-2px);
+            }
+
+            .hz-btn-ultimate.outline:hover {
+              background: rgba(255, 255, 255, 0.05);
+              border-color: rgba(6, 182, 212, 0.4);
+              color: #06b6d4;
+              /* shadow removed */
+            }
+
+            .hz-btn-ultimate.solid:hover {
+              /* shadow removed */
+              filter: brightness(1.1);
+            }
+
+            .hz-btn-ultimate.logout:hover {
+              background: #ef4444;
+              color: #fff;
+              /* shadow removed */
+            }
+
+            .btn-text {
+              position: relative;
+              z-index: 2;
+            }
+
+            .btn-glow {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              width: 140%;
+              height: 140%;
+              background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+              transform: translate(-50%, -50%) scale(0);
+              transition: transform 0.6s ease;
+              pointer-events: none;
+            }
+
+            .hz-btn-ultimate:hover .btn-glow {
+              transform: translate(-50%, -50%) scale(1);
+            }
+
+            /* Admin link */
+            .hz-admin-link {
+              padding: 6px 14px;
+              border-radius: 8px;
+              font-size: 0.75rem;
+              font-weight: 600;
+              letter-spacing: 0.5px;
+              text-transform: uppercase;
+              color: var(--accent-cyan, #06b6d4);
+              border: 1px solid rgba(6, 182, 212, 0.2);
+              text-decoration: none;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+
+            .hz-admin-link:hover {
+              background: rgba(6, 182, 212, 0.1);
+              border-color: rgba(6, 182, 212, 0.4);
+            }
+
+            /* Mobile Hamburger */
+            .hz-hamburger {
+              display: none;
+              flex-direction: column;
+              justify-content: center;
+              gap: 5px;
+              width: 36px;
+              height: 36px;
+              cursor: pointer;
+              border: none;
+              background: none;
+              padding: 6px;
+            }
+
+            .hz-hamburger span {
+              display: block;
+              height: 2px;
+              background: rgba(255, 255, 255, 0.7);
+              border-radius: 2px;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+
+            .hz-hamburger.open span:nth-child(1) {
+              transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hz-hamburger.open span:nth-child(2) {
+              opacity: 0;
+            }
+
+            .hz-hamburger.open span:nth-child(3) {
+              transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            /* Mobile Menu */
+            .hz-mobile-overlay {
+              display: none;
+              position: fixed;
+              inset: 0;
+              background: rgba(0, 0, 0, 0.6);
+              z-index: 999;
+              opacity: 0;
+              transition: opacity 0.3s ease;
+            }
+
+            .hz-mobile-overlay.open {
+              opacity: 1;
+            }
+
+            .hz-mobile-menu {
+              display: none;
+              position: fixed;
+              top: 0;
+              right: 0;
+              width: 300px;
+              height: 100%;
+              background: rgba(3, 7, 18, 0.97);
+              /* blur removed for perf */
+              z-index: 1001;
+              padding: 80px 24px 40px;
+              transform: translateX(100%);
+              transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+              overflow-y: auto;
+              border-left: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            [dir="rtl"] .hz-mobile-menu {
+              right: auto;
+              left: 0;
+              transform: translateX(-100%);
+              border-left: none;
+              border-right: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            .hz-mobile-menu.open {
+              transform: translateX(0);
+            }
+
+            .hz-mobile-menu a {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 14px 16px;
+              color: rgba(255, 255, 255, 0.7);
+              text-decoration: none;
+              font-size: 0.95rem;
+              font-weight: 500;
+              border-radius: 10px;
+              transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
+              margin-bottom: 4px;
+            }
+
+            .hz-mobile-menu a:hover {
+              background: rgba(255, 255, 255, 0.05);
+              color: #fff;
+            }
+
+            .hz-mobile-menu a i {
+              width: 20px;
+              text-align: center;
+              opacity: 0.5;
+            }
+
+            .hz-mobile-sep {
+              height: 1px;
+              background: rgba(255, 255, 255, 0.05);
+              margin: 16px 0;
+            }
+
+            /* Scroll progress */
+            .scroll-progress-bar {
+              position: fixed;
+              top: 70px;
+              left: 0;
+              right: 0;
+              height: 2px;
+              background: transparent;
+              z-index: 999;
+            }
+
+            .scroll-progress-bar::after {
+              content: '';
+              display: block;
+              height: 100%;
+              width: var(--scroll-progress, 0%);
+              background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+              transition: width 0.1s linear;
+            }
+
+            /* Responsive */
+            @media (max-width: 900px) {
+              .hz-links {
+                display: none;
+              }
+
+              .hz-hamburger {
+                display: flex;
+              }
+
+              .hz-mobile-menu {
+                display: block;
+              }
+
+              .hz-mobile-overlay {
+                display: block;
+              }
+
+              .hz-navbar {
+                padding: 0 16px;
+              }
+
+              /* Hide some actions on mobile to avoid clutter */
+              .hz-auth-btn.outline {
+                display: none;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .hz-logo .logo-name {
+                display: none;
+              }
+
+              .hz-navbar {
+                height: 60px;
+              }
+
+              .scroll-progress-bar {
+                top: 60px;
+              }
+            }
+
+            /* Body offset for fixed navbar */
+            .main-content {
+              padding-top: 90px;
+            }
+
+            @media (max-width: 600px) {
+              .main-content {
+                padding-top: 75px;
+              }
+            }
+          </style>
+</head>
+
+<body>
+  <!-- Animated Glassmorphism Background -->
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <div class="scroll-progress-bar"></div>
+
+  <!-- ═══════ HORIZON NAVBAR ═══════ -->
+  <nav class="hz-navbar" id="hzNavbar">
+    <div class="hz-inner">
+      <!-- Logo -->
+      <div class="hz-logo">
+        <a href="/">
+          <img src="/images/logo.png" alt="Gaming Zone"
+            onerror="this.onerror=null; this.src='/images/logo.jpg'; this.onerror=function(){this.style.display='none';};">
+          <span class="logo-name">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'GAMING ZONE' : 'جيمنج زون' %>
+          </span>
+        </a>
+      </div>
+
+      <!-- Center Links -->
+      <ul class="hz-links">
+        <li><a href="/"><i class="fas fa-home"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Home' : 'الرئيسية' %>
+          </a></li>
+        <li><a href="/products"><i class="fas fa-th-large"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Products' : 'العروض' %>
+          </a></li>
+        <li><a href="/support"><i class="fas fa-headset"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'الدعم' %>
+          </a></li>
+        <li><a href="/faq"><i class="fas fa-circle-question"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ' : 'الأسئلة الشائعة' %>
+          </a></li>
+        <li><a href="/about"><i class="fas fa-info-circle"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'About' : 'من نحن' %>
+          </a></li>
+        <% if ((typeof user !=='undefined' && user) || (typeof locals !=='undefined' && locals.user)) { %>
+          <li><a href="/account"><i class="fas fa-user-circle"></i>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'My Account' : 'حسابي' %>
+            </a></li>
+          <% } %>
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="hz-actions">
+        <!-- Premium Language Switcher -->
+        <div class="hz-lang-ultimate">
+          <a href="/lang/ar" class="lang-node <%= (typeof lang !== 'undefined' && lang === 'ar') ? 'active' : '' %>"
+            title="العربية">
+            <span class="lang-text">AR</span>
+          </a>
+          <div class="lang-divider"></div>
+          <a href="/lang/en" class="lang-node <%= (typeof lang !== 'undefined' && lang === 'en') ? 'active' : '' %>"
+            title="English">
+            <span class="lang-text">EN</span>
+          </a>
+        </div>
+
+        <!-- Cart -->
+        <a href="/cart" class="hz-cart" title="<%= typeof lang !=='undefined' && lang==='en' ? 'Cart' : 'السلة' %>">
+          <i class="fas fa-bag-shopping"></i>
+          <span id="cart-badge" class="hz-cart-badge">0</span>
+        </a>
+
+        <!-- Admin Link -->
+        <% if (typeof isAdmin !=='undefined' && isAdmin) { %>
+          <a href="/admin" class="hz-admin-link">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Admin' : 'الأدمن' %>
+          </a>
+          <% } %>
+
+            <!-- Ultimate Auth -->
+            <% if (typeof user !=='undefined' && user) { %>
+              <div class="hz-user-actions">
+                <a href="/logout" class="hz-btn-ultimate logout"
+                  title="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Logout' : 'خروج' %>">
+                  <i class="fas fa-power-off"></i>
+                </a>
+              </div>
+              <% } else { %>
+                <div class="hz-auth-group">
+                  <a href="/login" class="hz-btn-ultimate outline">
+                    <span class="btn-glow"></span>
+                    <span class="btn-text">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'LOGIN' : 'دخول' %>
+                    </span>
+                  </a>
+                  <a href="/register" class="hz-btn-ultimate solid">
+                    <span class="btn-glow"></span>
+                    <span class="btn-text">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'JOIN' : 'انضمام' %>
+                    </span>
+                  </a>
+                </div>
+                <% } %>
+
+                  <!-- Mobile Hamburger -->
+                  <button class="hz-hamburger" id="hzHamburger" aria-label="Menu" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="hz-mobile-overlay" id="hzOverlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- Mobile Menu -->
+  <div class="hz-mobile-menu" id="hzMobileMenu">
+    <a href="/"><i class="fas fa-home"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Home' : 'الرئيسية' %>
+    </a>
+    <a href="/products"><i class="fas fa-th-large"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Products' : 'العروض' %>
+    </a>
+    <a href="/support"><i class="fas fa-headset"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'الدعم' %>
+    </a>
+    <a href="/faq"><i class="fas fa-circle-question"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ' : 'الأسئلة الشائعة' %>
+    </a>
+    <a href="/about"><i class="fas fa-info-circle"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'About' : 'من نحن' %>
+    </a>
+    <div class="hz-mobile-sep"></div>
+    <a href="/cart"><i class="fas fa-bag-shopping"></i>
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Cart' : 'السلة' %>
+    </a>
+    <% if ((typeof user !=='undefined' && user) || (typeof locals !=='undefined' && locals.user)) { %>
+      <a href="/account"><i class="fas fa-user-circle"></i>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'My Account' : 'حسابي' %>
+      </a>
+      <% } %>
+        <div class="hz-mobile-sep"></div>
+        <% if (typeof user !=='undefined' && user) { %>
+          <a href="/logout"><i class="fas fa-right-from-bracket"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Logout' : 'تسجيل خروج' %>
+          </a>
+          <% } else { %>
+            <a href="/login"><i class="fas fa-right-to-bracket"></i>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'Login' : 'دخول' %>
+            </a>
+            <a href="/register"><i class="fas fa-user-plus"></i>
+              <%= typeof lang !=='undefined' && lang==='en' ? 'Register' : 'تسجيل' %>
+            </a>
+            <% } %>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="main-content" style="">
+    <%- body %>
+  </main>
+
+  <footer class="nexus-footer"
+    style="position: relative; overflow: hidden; margin-top: 80px; padding-top: 60px; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05);  ">
+    <div class="container">
+      <div class="footer-grid"
+        style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+
+        <!-- Column 1: Brand -->
+        <div class="footer-col brand-col">
+          <a href="/" class="footer-logo"
+            style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; text-decoration: none;">
+            <img src="/images/logo.png" alt="Gaming Zone" class="logo-img" style="height: 40px; width: auto;"
+              onerror="this.style.display='none'">
+            <span class="logo-text-bold"
+              style="font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; letter-spacing: 1px; color: white;">
+              <%= typeof lang !=='undefined' && lang==='en' ? 'GAMING ZONE' : 'جيمنج زون' %>
+            </span>
+          </a>
+          <p
+            style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 25px; opacity: 0.8; max-width: 300px;">
+            <%= typeof lang !=='undefined' && lang==='en'
+              ? 'Your premier destination into the digital dimension. Official keys, instant delivery, and elite status.'
+              : 'وجهتك الأولى نحو البعد الرقمي. مفاتيح رسمية، تسليم فوري، وعضوية النخبة.' %>
+          </p>
+          <div class="social-icons" style="display: flex; gap: 15px;">
+            <a href="https://www.instagram.com/GamingZoneJo/" target="_blank" class="social-btn"><i
+                class="fab fa-instagram"></i></a>
+            <a href="mailto:support@gamingzone.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div class="footer-col" style="animation-delay: 0.1s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Explore' : 'اكتشف' %>
+          </h4>
+          <ul class="footer-links">
+            <li><a href="/products">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Products' : 'مكتبة الألعاب' %>
+              </a></li>
+            <li><a href="/#hot-deals">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Hot Deals' : 'عروض نارية' %>
+              </a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Support -->
+        <div class="footer-col" style="animation-delay: 0.2s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'مركز الدعم' %>
+          </h4>
+          <ul class="footer-links">
+            <li><a href="/support">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Support' : 'مركز المساعدة' %>
+              </a></li>
+            <li><a href="/faq">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'FAQ' : 'الأسئلة الشائعة' %>
+              </a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Account/Legal -->
+        <div class="footer-col" style="animation-delay: 0.3s;">
+          <h4 class="text-prism"
+            style="margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Account' : 'الحساب' %>
+          </h4>
+          <ul class="footer-links">
+            <% if (typeof user !=='undefined' && user) { %>
+              <li><a href="/account">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'My Dashboard' : 'لوحة التحكم' %>
+                </a></li>
+              <% } else { %>
+                <li><a href="/login">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Login' : 'تسجيل الدخول' %>
+                  </a></li>
+                <li><a href="/register">
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Register' : 'إنشاء حساب' %>
+                  </a></li>
+                <% } %>
+                  <li style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                    <a href="/policy/terms">
+                      <%= typeof lang !=='undefined' && lang==='en' ? 'Terms' : 'الشروط' %>
+                    </a>
+                  </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="footer-bottom"
+        style="border-top: 1px solid rgba(255,255,255,0.05); padding: 30px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+          &copy; <%= new Date().getFullYear() %> Gaming Zone. <%= typeof lang !=='undefined' && lang==='en'
+              ? 'All rights reserved.' : 'جميع الحقوق محفوظة.' %>
+        </p>
+        <div class="footer-trust" style="display: flex; gap: 20px; align-items: center;">
+          <div class="secure-badge"
+            style="display: flex; align-items: center; gap: 8px; color: var(--color-secondary); opacity: 0.8; font-size: 0.9rem;">
+            <i class="fas fa-shield-alt"></i>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'SSL Secure Payment' : 'دفع آمن ومحمي' %>
+          </div>
+          <div class="payment-icons" style="display: flex; gap: 10px; opacity: 0.5;">
+            <i class="fab fa-cc-visa fa-lg"></i>
+            <i class="fab fa-cc-mastercard fa-lg"></i>
+            <i class="fab fa-cc-paypal fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="/app.js"></script>
+  <script src="/cart.js"></script>
+
+  <!-- Flash Notifications -->
+  <script>
+    (function () {
+      try {
+        const flashData = <% - JSON.stringify(locals.flash || null) %>;
+        if (flashData && typeof showToast === 'function') {
+          if (flashData.success) showToast(flashData.success, 'success');
+          if (flashData.error) showToast(flashData.error, 'error');
+          if (flashData.info) showToast(flashData.info, 'info');
+        }
+      } catch (e) {
+        console.error('Flash notification error:', e);
+      }
+    })();
+  </script>
+
+  <!-- Navbar scroll effect + mobile menu -->
+  <script>
+    // Scroll effect
+    const navbar = document.getElementById('hzNavbar');
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    if (navbar && progressBar) {
+      window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+        const scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        progressBar.style.setProperty('--scroll-progress', Math.min(scrollPct, 100) + '%');
+      });
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('hzMobileMenu');
+      const overlay = document.getElementById('hzOverlay');
+      const hamburger = document.getElementById('hzHamburger');
+      if (!menu) return;
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('open');
+      if (overlay) overlay.classList.toggle('open');
+      if (hamburger) hamburger.classList.toggle('open');
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+  </script>
+
+  <!-- Global Utility Scripts -->
+  <script>
+    function togglePass(id) {
+      const p = document.getElementById(id);
+      if (!p) return;
+      const icon = event.currentTarget;
+      if (p.type === 'password') {
+        p.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+        icon.style.color = 'var(--accent-cyan)';
+        icon.style.opacity = '1';
+      } else {
+        p.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+        icon.style.color = '#fff';
+        icon.style.opacity = '0.5';
+      }
+    }
+  </script>
+
+  <!-- Reveal on Scroll Observer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            // Once revealed, we can stop observing it
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+  <!-- Analytics & Memory -->
+  <script src="/analytics.js"></script>
+
+  <%- include('partials/chatbot-ui', { lang: typeof lang !=='undefined' ? lang : 'ar' }) %>
+</body>
+
+</html>

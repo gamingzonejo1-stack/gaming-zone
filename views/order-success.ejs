@@ -1,0 +1,17 @@
+<section class="success-section">
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">✅</div>
+      <h1 class="success-title"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Order Received' : 'تم استلام طلبك' %></h1>
+      <p class="success-message">
+        <%= typeof lang !== 'undefined' && lang === 'en' 
+          ? 'We will contact you soon via WhatsApp or email'
+          : 'رح نتواصل معك قريباً على واتساب أو الإيميل' %>
+      </p>
+      <div class="success-actions">
+        <a href="/products" class="btn-primary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'Back to Products' : 'العودة للعروض' %></a>
+        <a href="/my-orders" class="btn-secondary"><%= typeof lang !== 'undefined' && lang === 'en' ? 'View My Orders' : 'شوف طلباتي' %></a>
+      </div>
+    </div>
+  </div>
+</section>

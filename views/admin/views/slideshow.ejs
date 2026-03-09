@@ -1,0 +1,156 @@
+<div class="nexus-glass-header animate-fade-in">
+  <div class="header-content">
+    <div class="title-cluster">
+      <h1 class="premium-title"
+        data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Visual Stream' : 'البث المرئي' %>">
+        <i class="fas fa-images"></i>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'Visual Stream' : 'البث المرئي' %>
+      </h1>
+      <div class="title-underline"></div>
+    </div>
+    <p class="premium-subtitle">
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Architect the primary visual narrative for the citizen terminal.'
+        : 'معمارية السرد البصري الأساسي لمحطة المواطنين.' %>
+    </p>
+  </div>
+</div>
+
+<div class="add-product-card">
+  <h2>
+    <%= typeof lang !=='undefined' && lang==='en' ? 'Add New Slide' : 'إضافة شريحة جديدة' %>
+  </h2>
+  <form action="/admin/slideshow/add" method="POST" enctype="multipart/form-data" class="product-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="slide_image">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Image' : 'الصورة' %> *
+        </label>
+        <input type="file" id="slide_image" name="image" accept="image/*" required>
+      </div>
+      <div class="form-group">
+        <label for="slide_title_ar">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Title (Arabic)' : 'العنوان (عربي)' %>
+        </label>
+        <input type="text" id="slide_title_ar" name="title_ar">
+      </div>
+      <div class="form-group">
+        <label for="slide_title_en">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Title (English)' : 'العنوان (إنجليزي)' %>
+        </label>
+        <input type="text" id="slide_title_en" name="title_en">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="slide_link">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Link URL (optional)' : 'رابط (اختياري)' %>
+        </label>
+        <input type="url" id="slide_link" name="link_url" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label for="slide_order">
+          <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+        </label>
+        <input type="number" id="slide_order" name="display_order" value="0" min="0">
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="active" checked>
+          <span>
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+          </span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn-primary">
+      <%= typeof lang !=='undefined' && lang==='en' ? 'Add Slide' : 'إضافة شريحة' %>
+    </button>
+  </form>
+</div>
+
+<div class="products-list">
+  <h2>
+    <%= typeof lang !=='undefined' && lang==='en' ? 'Current Slides' : 'الشرائح الحالية' %>
+  </h2>
+  <% if (typeof slideshow !=='undefined' && slideshow && slideshow.length> 0) { %>
+    <div class="products-table">
+      <% slideshow.forEach((slide, index)=> { %>
+        <div class="product-row animate-slide-up" data-id="<%= slide.id %>"
+          style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+          <form action="/admin/slideshow/<%= slide.id %>/update" method="POST" enctype="multipart/form-data"
+            class="edit-product-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Current Image' : 'الصورة الحالية' %>
+                </label>
+                <img src="<%= slide.image_url %>" alt="Slide"
+                  style="max-width: 200px; max-height: 100px; object-fit: cover; border-radius: 8px; margin-top: 0.5rem;">
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Change Image' : 'تغيير الصورة' %>
+                </label>
+                <input type="file" name="image" accept="image/*">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Title (AR)' : 'العنوان (عربي)' %>
+                </label>
+                <input type="text" name="title_ar" value="<%= slide.title_ar || '' %>">
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Title (EN)' : 'العنوان (إنجليزي)' %>
+                </label>
+                <input type="text" name="title_en" value="<%= slide.title_en || '' %>">
+              </div>
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Link URL' : 'رابط' %>
+                </label>
+                <input type="url" name="link_url" value="<%= slide.link_url || '' %>">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Display Order' : 'ترتيب العرض' %>
+                </label>
+                <input type="number" name="display_order" value="<%= slide.display_order || 0 %>" min="0">
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="active" <%=slide.active===1 ? 'checked' : '' %>>
+                  <span>
+                    <%= typeof lang !=='undefined' && lang==='en' ? 'Active' : 'نشط' %>
+                  </span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-save">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Save' : 'حفظ' %>
+                </button>
+                <button type="button" class="btn-delete" onclick="deleteSlide(<%= slide.id %>)">
+                  <%= typeof lang !=='undefined' && lang==='en' ? 'Delete' : 'حذف' %>
+                </button>
+                <form action="/admin/slideshow/<%= slide.id %>/toggle" method="POST" style="display: inline;">
+                  <button type="submit" class="btn-secondary">
+                    <%= slide.active===1 ? (typeof lang !=='undefined' && lang==='en' ? 'Disable' : 'تعطيل' ) : (typeof
+                      lang !=='undefined' && lang==='en' ? 'Enable' : 'تفعيل' ) %>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </form>
+        </div>
+        <% }); %>
+    </div>
+    <% } else { %>
+      <p>
+        <%= typeof lang !=='undefined' && lang==='en' ? 'No slides added yet.' : 'لم تتم إضافة شرائح بعد.' %>
+      </p>
+      <% } %>
+</div>

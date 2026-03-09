@@ -1,0 +1,425 @@
+<div class="nexus-glass-header animate-fade-in">
+    <div class="header-content">
+        <div class="title-cluster">
+            <h1 class="premium-title"
+                data-text="<%= typeof lang !=='undefined' && lang==='en' ? 'Fiscal Gateway' : 'البوابة المالية' %>">
+                <i class="fas fa-vault"></i>
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Fiscal Gateway' : 'البوابة المالية' %>
+            </h1>
+            <div class="title-underline"></div>
+        </div>
+        <p class="premium-subtitle">
+            <%= typeof lang !=='undefined' && lang==='en' ? 'Authorize and audit capital flow through the system\' s
+                ledger.' : 'اعتماد وتدقيق تدفق رأس المال من خلال سجل النظام.' %>
+        </p>
+    </div>
+    <div class="header-controls">
+        <form method="GET" action="/admin" class="search-orb">
+            <input type="hidden" name="view" value="topups">
+            <input type="text" name="q"
+                placeholder="<%= typeof lang !== 'undefined' && lang === 'en' ? 'Search transactions...' : 'بحث في المعاملات...' %>"
+                value="<%= typeof search !== 'undefined' ? search : '' %>">
+            <button type="submit" style="background:none; border:none; color:inherit; cursor:pointer;"><i
+                    class="fas fa-search"></i></button>
+        </form>
+    </div>
+</div>
+
+<!-- Quick Stats Corridor -->
+<div class="finance-stats-row">
+    <div class="nexus-mini-stat">
+        <div class="stat-icon yellow"><i class="fas fa-hourglass-half"></i></div>
+        <div class="stat-data">
+            <span class="stat-label">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Pending Liquidity' : 'السيولة المعلقة' %>
+            </span>
+            <span class="stat-value">
+                <%= typeof topupRequests !=='undefined' ? topupRequests.filter(r=> r.status === 'Pending').length :
+                    0 %>
+            </span>
+        </div>
+    </div>
+    <div class="nexus-mini-stat">
+        <div class="stat-icon green"><i class="fas fa-check-double"></i></div>
+        <div class="stat-data">
+            <span class="stat-label">
+                <%= typeof lang !=='undefined' && lang==='en' ? 'Authorized Success' : 'الاعتمادات الناجحة' %>
+            </span>
+            <span class="stat-value">
+                <%= typeof topupRequests !=='undefined' ? topupRequests.filter(r=> r.status === 'Approved').length :
+                    0 %>
+            </span>
+        </div>
+    </div>
+</div>
+
+<% if (typeof success !=='undefined' && success) { %>
+    <div class="nexus-alert neon-green">
+        <i class="fas fa-check-circle"></i>
+        <%= success %>
+    </div>
+    <% } %>
+        <% if (typeof error !=='undefined' && error) { %>
+            <div class="nexus-alert neon-red">
+                <i class="fas fa-exclamation-triangle"></i>
+                <%= error %>
+            </div>
+            <% } %>
+
+                <% if (typeof topupRequests !=='undefined' && topupRequests.length> 0) { %>
+                    <div class="ledger-grid">
+                        <% topupRequests.forEach((request, index)=> { %>
+                            <div class="ledger-card status-<%= request.status.toLowerCase() %> animate-slide-up"
+                                style="animation-delay: <%= (index * 0.05).toFixed(2) %>s;">
+                                <div class="card-inner">
+                                    <div class="ledger-meta">
+                                        <span class="tx-id">TX#<%= request.id %></span>
+                                        <span class="tx-date">
+                                            <%= new Date(request.created_at).toLocaleString('en-GB', { hour12: true })
+                                                %>
+                                        </span>
+                                    </div>
+
+                                    <div class="ledger-principal">
+                                        <div class="user-intel">
+                                            <h4 class="user-display">
+                                                <%= request.user_name %>
+                                            </h4>
+                                            <p class="user-subtext">
+                                                <%= request.user_email %>
+                                            </p>
+                                        </div>
+                                        <div class="amount-intel">
+                                            <span class="currency-tag">JD</span>
+                                            <span class="amount-value">
+                                                <%= Number(request.amount).toFixed(2) %>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="ledger-details">
+                                        <div class="detail-bit">
+                                            <label>Gateway</label>
+                                            <span>
+                                                <%= request.payment_method || 'Internal' %>
+                                            </span>
+                                        </div>
+                                        <% if (request.proof_image || request.proof_path) { %>
+                                            <div class="detail-bit">
+                                                <label>Verification</label>
+                                                <a href="<%= request.proof_image || request.proof_path %>"
+                                                    target="_blank" class="proof-link">
+                                                    <i class="fas fa-file-invoice-dollar"></i> AUDIT IMAGE
+                                                </a>
+                                            </div>
+                                            <% } %>
+                                                <% if (request.admin_notes) { %>
+                                                    <div class="detail-bit wide">
+                                                        <label>System Memo</label>
+                                                        <span class="memo-text">
+                                                            <%= request.admin_notes %>
+                                                        </span>
+                                                    </div>
+                                                    <% } %>
+                                    </div>
+
+                                    <% if (request.status==='Pending' ) { %>
+                                        <div class="ledger-actions">
+                                            <form action="/admin/topups/<%= request.id %>/status" method="POST"
+                                                class="auth-form">
+                                                <input type="text" name="admin_notes"
+                                                    placeholder="Authorization memo..." class="memo-input">
+                                                <div class="action-buttons">
+                                                    <button type="submit" name="status" value="Approved"
+                                                        class="btn-authorize">
+                                                        <i class="fas fa-shield-check"></i> APPROVE
+                                                    </button>
+                                                    <button type="submit" name="status" value="Rejected"
+                                                        class="btn-deny">
+                                                        <i class="fas fa-shield-times"></i> DENY
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <% } else { %>
+                                            <div class="status-indicator-nexus">
+                                                <div class="status-dot"></div>
+                                                <span>Transaction <%= request.status %></span>
+                                            </div>
+                                            <% } %>
+                                </div>
+                            </div>
+                            <% }); %>
+                    </div>
+                    <% } else { %>
+                        <div class="nexus-empty-state">
+                            <div class="empty-glow"></div>
+                            <i class="fas fa-vault"></i>
+                            <h3>Ledger Transparent</h3>
+                            <p>No new fiscal authorization requests detected in the stream.</p>
+                        </div>
+                        <% } %>
+                            </div>
+
+                            <style>
+                                .finance-stats-row {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                                    gap: 20px;
+                                    margin-bottom: 30px;
+                                }
+
+                                .nexus-mini-stat {
+                                    background: rgba(15, 23, 42, 0.4);
+                                    border: 1px solid rgba(255, 255, 255, 0.05);
+                                    border-radius: 16px;
+                                    padding: 20px;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 15px;
+                                }
+
+                                .stat-icon {
+                                    width: 45px;
+                                    height: 45px;
+                                    border-radius: 12px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 1.2rem;
+                                }
+
+                                .stat-icon.yellow {
+                                    background: rgba(245, 158, 11, 0.1);
+                                    color: #f59e0b;
+                                }
+
+                                .stat-icon.green {
+                                    background: rgba(16, 185, 129, 0.1);
+                                    color: #10b981;
+                                }
+
+                                .stat-label {
+                                    display: block;
+                                    font-size: 0.75rem;
+                                    color: var(--admin-text-muted);
+                                    font-weight: 700;
+                                    text-transform: uppercase;
+                                }
+
+                                .stat-value {
+                                    font-size: 1.5rem;
+                                    font-weight: 900;
+                                    color: #fff;
+                                }
+
+                                .ledger-grid {
+                                    display: grid;
+                                    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+                                    gap: 25px;
+                                }
+
+                                .ledger-card {
+                                    position: relative;
+                                    background: rgba(30, 41, 59, 0.4);
+                                    border: 1px solid rgba(255, 255, 255, 0.05);
+                                    border-radius: 20px;
+                                    overflow: hidden;
+                                    transition: 0.3s;
+                                    /* blur removed for perf */
+                                }
+
+                                .ledger-card:hover {
+                                    border-color: rgba(255, 255, 255, 0.1);
+                                    transform: translateY(-5px);
+                                }
+
+                                .card-inner {
+                                    padding: 25px;
+                                }
+
+                                .ledger-meta {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    margin-bottom: 20px;
+                                    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+                                    padding-bottom: 10px;
+                                }
+
+                                .tx-id {
+                                    color: var(--admin-accent-cyan);
+                                    font-weight: 900;
+                                    font-family: monospace;
+                                }
+
+                                .tx-date {
+                                    font-size: 0.75rem;
+                                    color: var(--admin-text-muted);
+                                }
+
+                                .ledger-principal {
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    margin-bottom: 25px;
+                                }
+
+                                .user-display {
+                                    font-size: 1.1rem;
+                                    color: #fff;
+                                    font-weight: 800;
+                                }
+
+                                .user-subtext {
+                                    font-size: 0.8rem;
+                                    color: var(--admin-text-secondary);
+                                }
+
+                                .amount-intel {
+                                    text-align: right;
+                                }
+
+                                .currency-tag {
+                                    font-size: 0.8rem;
+                                    font-weight: 900;
+                                    color: var(--admin-accent-cyan);
+                                    margin-right: 4px;
+                                }
+
+                                .amount-value {
+                                    font-size: 1.8rem;
+                                    font-weight: 900;
+                                    color: #fff;
+                                    letter-spacing: -1px;
+                                }
+
+                                .ledger-details {
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 15px;
+                                    margin-bottom: 25px;
+                                }
+
+                                .detail-bit label {
+                                    display: block;
+                                    font-size: 0.65rem;
+                                    font-weight: 900;
+                                    color: var(--admin-text-muted);
+                                    text-transform: uppercase;
+                                    margin-bottom: 4px;
+                                }
+
+                                .detail-bit span {
+                                    color: #fff;
+                                    font-weight: 700;
+                                    font-size: 0.9rem;
+                                }
+
+                                .detail-bit.wide {
+                                    grid-column: 1 / -1;
+                                }
+
+                                .proof-link {
+                                    color: var(--admin-accent-cyan);
+                                    text-decoration: none;
+                                    font-weight: 800;
+                                    font-size: 0.85rem;
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                }
+
+                                .memo-text {
+                                    font-style: italic;
+                                    color: var(--admin-text-secondary) !important;
+                                    font-size: 0.85rem !important;
+                                }
+
+                                .ledger-actions {
+                                    margin-top: 20px;
+                                    padding-top: 20px;
+                                    border-top: 1px solid rgba(255, 255, 255, 0.03);
+                                }
+
+                                .memo-input {
+                                    width: 100%;
+                                    background: rgba(0, 0, 0, 0.2);
+                                    border: 1px solid rgba(255, 255, 255, 0.05);
+                                    border-radius: 10px;
+                                    padding: 12px;
+                                    color: #fff;
+                                    font-size: 0.85rem;
+                                    margin-bottom: 15px;
+                                }
+
+                                .action-buttons {
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 15px;
+                                }
+
+                                .btn-authorize,
+                                .btn-deny {
+                                    border: none;
+                                    border-radius: 10px;
+                                    padding: 12px;
+                                    color: #fff;
+                                    font-weight: 900;
+                                    cursor: pointer;
+                                    transition: 0.3s;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    gap: 8px;
+                                }
+
+                                .btn-authorize {
+                                    background: rgba(16, 185, 129, 0.1);
+                                    color: #10b981;
+                                    border: 1px solid rgba(16, 185, 129, 0.2);
+                                }
+
+                                .btn-authorize:hover {
+                                    background: #10b981;
+                                    color: #fff;
+                                    /* shadow removed */
+                                }
+
+                                .btn-deny {
+                                    background: rgba(239, 68, 68, 0.1);
+                                    color: #ef4444;
+                                    border: 1px solid rgba(239, 68, 68, 0.2);
+                                }
+
+                                .btn-deny:hover {
+                                    background: #ef4444;
+                                    color: #fff;
+                                    /* shadow removed */
+                                }
+
+                                .status-indicator-nexus {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    font-size: 0.8rem;
+                                    font-weight: 800;
+                                    text-transform: uppercase;
+                                    color: var(--admin-text-muted);
+                                }
+
+                                .status-dot {
+                                    width: 8px;
+                                    height: 8px;
+                                    border-radius: 50%;
+                                }
+
+                                .status-approved .status-dot {
+                                    background: #10b981;
+                                    /* shadow removed */
+                                }
+
+                                .status-rejected .status-dot {
+                                    background: #ef4444;
+                                    /* shadow removed */
+                                }
+                            </style>
